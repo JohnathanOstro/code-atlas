@@ -1,6 +1,10 @@
-# Demo Project and Tests
+# Local Demo Project and Tests
 
-Include `steg` as a complete but lightweight demo project. It must be editable like any other project.
+Include `steg` as a complete but lightweight demo project for the local application only. It must be editable like any other project.
+
+Seed it automatically on first local application startup, or provide it through a local development seed action. Do not include the seeded `steg` data in the public GitHub repository, production repository assets, README examples, or exported default fixtures.
+
+The demo project must remain removable and restorable from the application. Restoring it creates a fresh local copy.
 
 Seed it with:
 
