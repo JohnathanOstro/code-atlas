@@ -1,5 +1,0 @@
-Build a desktop-first personal programming-project management application. It helps one user plan, learn for, develop, track, and release independent programming projects; it is not a coding IDE and it is not a teaching platform.
-
-The full product specification is split across the other Markdown files in this folder. Read every specification file before implementing anything, and treat all of them as one source of truth. Do not invent missing major features, alter unrelated behavior, add a server, user accounts, cloud sync, GitHub API access, or external analytics.
-
-The application must be local-first, bilingual in Hebrew and English, fully RTL/LTR aware, keyboard accessible, and persist its data locally. Every required feature, data rule, visual rule, schema, test, and seed-data requirement is defined in the accompanying files.
