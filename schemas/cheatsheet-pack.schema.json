@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/JohnathanOstro/code-atlas/blob/main/schemas/cheatsheet-pack.schema.json",
+  "title": "Code Atlas cheat sheet pack",
+  "description": "A cheat sheet pack: entries are displayed and copied, never executed.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tab": {
+      "type": "string",
+      "enum": [
+        "pl",
+        "cli"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string"
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "language",
+        "library",
+        "framework",
+        "tool"
+      ]
+    },
+    "version": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "description": {
+      "type": "string"
+    },
+    "entries": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "syntax": {
+            "type": "string",
+            "minLength": 1
+          },
+          "short": {
+            "default": "",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "type": "string"
+          },
+          "category": {
+            "default": "General",
+            "type": "string"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "core",
+              "stdlib"
+            ]
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "docsUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "dangerous": {
+            "default": false,
+            "type": "boolean"
+          },
+          "danger": {
+            "type": "string"
+          },
+          "examples": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mistakes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "syntax"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "tab",
+    "name",
+    "layer",
+    "entries"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "roadmap": {
+    "title": "Example: a small command-line tool",
+    "description": "A starter roadmap. Replace the content with your own plan."
+  },
+  "milestones": [
+    {
+      "id": "ms-setup",
+      "title": "Project setup",
+      "description": "Repository, tooling and a first running version.",
+      "targetDate": "2026-03-31",
+      "tasks": [
+        { "id": "t-repo", "title": "Create the repository", "priority": "high", "status": "todo", "tags": ["setup"] },
+        { "id": "t-cli-skeleton", "title": "Add a minimal command with --help", "priority": "normal", "dueDate": "2026-03-15" }
+      ]
+    },
+    {
+      "id": "ms-core",
+      "title": "Core features",
+      "tasks": [
+        { "id": "t-main-command", "title": "Implement the main command", "priority": "high", "description": "Keep it small and testable." },
+        { "id": "t-tests", "title": "Write the first tests", "priority": "normal", "tags": ["testing"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "plan": {
+    "title": "Example: learning plan for a small command-line tool",
+    "description": "Study topics in the order you want to learn them."
+  },
+  "lessons": [
+    {
+      "id": "l-cli-basics",
+      "title": "Command-line interface basics",
+      "topics": ["arguments", "flags", "exit codes"],
+      "status": "not_started",
+      "resources": [{ "title": "Language documentation", "url": "https://example.com/docs" }],
+      "exercises": ["Write a program that prints its first argument"],
+      "estimatedMinutes": 90,
+      "linkedTaskIds": []
+    },
+    {
+      "id": "l-testing",
+      "title": "Testing your code",
+      "topics": ["unit tests", "fixtures"],
+      "exercises": ["Add a test for one function"],
+      "estimatedMinutes": 60
+    }
+  ]
+}
