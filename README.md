@@ -29,16 +29,16 @@ _Screenshots use a generic sample project._
 
 Choose the interface language from the menu in the header (or in Settings). The change applies immediately, without reloading, and is remembered on this device.
 
-| Language | Code | Locale used for dates | Direction |
-| --- | --- | --- | --- |
-| עברית | `he` | `he-IL` | RTL |
-| العربية | `ar` | `ar-SA` (Gregorian calendar, Latin digits) | RTL |
-| English (US) | `en-US` | `en-US` | LTR |
-| English (UK) | `en-GB` | `en-GB` | LTR |
-| Deutsch | `de` | `de-DE` | LTR |
-| Français | `fr` | `fr-FR` | LTR |
-| Italiano | `it` | `it-IT` | LTR |
-| Español | `es` | `es-ES` | LTR |
+| Language | Code | Locale used for dates |
+| --- | --- | --- |
+| עברית | `he` | `he-IL` |
+| العربية | `ar` | `ar-SA` (Gregorian calendar, Latin digits) |
+| English (US) | `en-US` | `en-US` |
+| English (UK) | `en-GB` | `en-GB` |
+| Deutsch | `de` | `de-DE` |
+| Français | `fr` | `fr-FR` |
+| Italiano | `it` | `it-IT` |
+| Español | `es` | `es-ES` |
 
 Identifiers follow ISO 639-1 (language), ISO 3166-1 alpha-2 (region) and BCP 47 (combined). A region is only part of the identifier where a regional variant is needed. The flags in the menu are bundled SVG images and are purely decorative; the language name is the label.
 
