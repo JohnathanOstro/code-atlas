@@ -1,6 +1,6 @@
 {
   "name": "code-atlas",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A local-first platform for project management and learning tracking for independent software development.",
@@ -24,7 +24,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "schemas": "tsx scripts/generate-schemas.ts"
+    "schemas": "tsx scripts/generate-schemas.ts",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install --with-deps chromium firefox webkit"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -33,8 +35,10 @@
     "@fontsource-variable/heebo": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.1",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
+    "flag-icons": "^7.8.0",
     "i18next": "^27.2.12",
     "lucide-react": "^1.89.0",
     "react": "^19.3.1",
@@ -45,6 +49,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
