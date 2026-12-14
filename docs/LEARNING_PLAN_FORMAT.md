@@ -43,6 +43,10 @@ A learning plan is a numbered list of lessons. Code Atlas tracks study you do **
 | `estimatedMinutes` | no | Whole number of minutes. |
 | `linkedTaskIds` | no | IDs of existing project tasks. Unknown IDs are skipped with a warning. |
 
+## Dates and times
+
+Learning plan files contain no calendar dates. Study sessions record ISO UTC timestamps inside the app (they are not part of the plan file) and are displayed in the selected language's date format and your device's local time zone.
+
 ## Merge and Replace
 
 - **Merge** adds new lessons and refreshes title, topics, resources, exercises and estimate for lessons with matching IDs. **Status, notes, confidence and study sessions are preserved.**
