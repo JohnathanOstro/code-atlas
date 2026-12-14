@@ -20,16 +20,63 @@ _Screenshots use a generic sample project._
 - **Learning** – a numbered lesson plan with topics, resources, exercises, confidence, estimates and study sessions (start and finish). Import and export as JSON.
 - **Notes** – typed notes (technical decision, problem and solution, research, idea, …) with automatic local saving.
 - **Releases** – versions with status, planned date, checklist, linked tasks and Alpha / Beta / Release Candidate prereleases. Completing tasks never publishes a release by itself.
-- **Cheat sheets** – searchable packs for Python, Pillow, pytest and Git. Commands are displayed and copied, **never executed**; dangerous ones are clearly marked. Per-project packs, hidden entries, favorites and custom entries.
+- **Cheat sheets** – searchable packs for programming languages and command-line tools (see [Cheat sheet packs](#cheat-sheet-packs)). Commands are displayed and copied, **never executed**; dangerous ones are clearly marked. Per-project packs, hidden entries, favorites and custom entries.
 - **Global search** – `Ctrl+K` (Windows/Linux) or `Cmd+K` (macOS) searches projects, tasks, roadmaps, lessons, notes, releases and cheat sheet entries.
-- **Hebrew and English** – the whole interface, with immediate RTL/LTR switching. Code, commands, URLs, IDs and JSON always stay left-to-right.
-- **Accessible, desktop-first** – keyboard operable, visible focus, accessible dialogs, reduced-motion support, and a complete dark (default) and light theme (the *Graphite Blue* design system).
+- **Eight interface locales** with immediate RTL/LTR switching and locale-aware dates (see [Languages](#languages-and-dates)). Code, commands, URLs, IDs and JSON always stay left-to-right.
+- **Accessible, desktop-first** – keyboard operable, visible focus, accessible dialogs and menus, reduced-motion support, and a complete dark (default) and light theme (the *Graphite Blue* design system).
+
+## Languages and dates
+
+Choose the interface language from the menu in the header (or in Settings). The change applies immediately, without reloading, and is remembered on this device.
+
+| Language | Code | Locale used for dates | Direction |
+| --- | --- | --- | --- |
+| עברית | `he` | `he-IL` | RTL |
+| العربية | `ar` | `ar-SA` (Gregorian calendar, Latin digits) | RTL |
+| English (US) | `en-US` | `en-US` | LTR |
+| English (UK) | `en-GB` | `en-GB` | LTR |
+| Deutsch | `de` | `de-DE` | LTR |
+| Français | `fr` | `fr-FR` | LTR |
+| Italiano | `it` | `it-IT` | LTR |
+| Español | `es` | `es-ES` | LTR |
+
+Identifiers follow ISO 639-1 (language), ISO 3166-1 alpha-2 (region) and BCP 47 (combined). A region is only part of the identifier where a regional variant is needed. The flags in the menu are bundled SVG images and are purely decorative; the language name is the label.
+
+**Fonts:** Inter for Latin text, Heebo for Hebrew, Noto Sans Arabic for Arabic (downloaded by the browser only when Arabic text is shown) and JetBrains Mono for code, commands, URLs, IDs and JSON. All fonts are bundled; nothing is loaded from the network.
+
+**Dates and times**
+
+- Calendar dates (task due dates, milestone target dates, planned release dates) are stored and exchanged as date-only `YYYY-MM-DD` values. They are never converted to UTC and never get a time.
+- They are *displayed* in the selected locale's format. For example `2026-03-05` is shown as `03/05/2026` in English (US); as `05/03/2026` in English (UK), Français, Italiano, Español and العربية; and as `05.03.2026` in עברית and Deutsch.
+- Activity timestamps are stored as full ISO UTC strings and displayed in the selected locale and your device's local time zone.
+- "Due today" uses your device's local calendar date.
+
+> The translations for the newer languages were prepared with AI assistance and have not yet been reviewed by native speakers. Corrections are very welcome as pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Cheat sheet packs
+
+| Tab | Packs |
+| --- | --- |
+| **PL** (programming languages) | Python, Pillow, pytest · C · C++ · C# Language, .NET Base Class Library |
+| **CLI Tools** | Git · .NET CLI · Docker · pip · uv |
+
+The C pack covers `stdio.h`, `stdlib.h`, `string.h`, `stdbool.h`, `stdint.h`, `stddef.h`, `time.h`, `math.h`, `ctype.h`, `assert.h` and `errno.h`, plus GCC and Clang commands. The C++ pack covers the common standard library headers (`iostream`, `string`, `vector`, `array`, `map`, `unordered_map`, `set`, `algorithm`, `filesystem`, `fstream`, `sstream`, `memory`, `thread`, `mutex`, `chrono`) and `g++` / `clang++` with `-I` and `-l`. Packs are plain JSON in [`src/content/packs/`](src/content/packs), validated against [`schemas/cheatsheet-pack.schema.json`](schemas/cheatsheet-pack.schema.json). Existing projects keep their current pack selection; add the new packs in Project Settings.
 
 ## Tech stack
 
-React · TypeScript · Vite · Tailwind CSS · React Router · Dexie (IndexedDB) · Zod · dnd-kit · Lucide icons · i18next · Vitest and React Testing Library.
+React · TypeScript · Vite · Tailwind CSS · React Router · Dexie (IndexedDB) · Zod · dnd-kit · Lucide icons · i18next · Vitest and React Testing Library · Playwright.
 
-Fonts (Inter, Heebo, JetBrains Mono) are bundled with the app. Nothing is loaded from the network at runtime.
+## Supported browsers
+
+Code Atlas only uses standard browser features (IndexedDB, `localStorage`, modern CSS and standard Web APIs).
+
+| Browser | Status |
+| --- | --- |
+| Firefox | Supported, covered by the Playwright smoke tests |
+| Chromium-based browsers (Chrome, Edge, …) | Supported, covered by the Playwright smoke tests |
+| Safari / WebKit | Supported where practical; covered by the WebKit smoke tests in CI (reported, but a WebKit-only failure does not block a release) |
+
+Private-browsing modes that disable IndexedDB are not supported: the app shows a clear message instead of starting.
 
 ## Prerequisites
 
@@ -55,14 +102,19 @@ Open the address that Vite prints (by default <http://localhost:5173>).
 | `npm run dev` | Start the development server |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Type-check with TypeScript |
-| `npm test` | Run all tests once (`npm run test:watch` to watch) |
+| `npm test` | Run the unit and component tests once (`npm run test:watch` to watch) |
+| `npm run test:e2e:install` | Install the Playwright browsers (Chromium, Firefox, WebKit) once |
+| `npm run test:e2e` | Run the cross-browser smoke tests (add `-- --project=firefox` for one browser) |
 | `npm run build` | Type-check and create the production build in `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run schemas` | Regenerate the JSON Schemas in `schemas/` from the Zod schemas |
 
 ### Tests
 
-The suite focuses on failure-prone behavior: project creation and persistence after a reload, task creation, Kanban movement, completion and reopening, task consistency between Kanban and Roadmap, Trash and restore, JSON import in Merge / Replace / Create copy modes, project export and re-import without broken relationships, Hebrew/English switching with RTL/LTR direction, and invalid Roadmap and Learning JSON leaving existing data unchanged. Tests run against an in-memory IndexedDB (`fake-indexeddb`).
+- **Unit and component tests (Vitest)** focus on failure-prone behavior: project creation and persistence after a reload, task creation, Kanban movement, completion and reopening, task consistency between Kanban and Roadmap, Trash and restore, JSON import in Merge / Replace / Create copy modes, project export and re-import without broken relationships, invalid Roadmap and Learning JSON leaving existing data unchanged, locale switching with RTL/LTR direction for all eight locales, translation completeness, the language menu's keyboard behavior, locale-specific date and time display, the new cheat sheet packs, and the optional backup reminder. They run against an in-memory IndexedDB (`fake-indexeddb`).
+- **Playwright smoke tests** (`e2e/`) run against the production build in Chromium, Firefox and WebKit: startup, navigation, language switching, RTL/LTR direction, the Arabic font, locale-specific dates, project persistence across a reload and representative local-data interactions. They always start from an empty browser profile and ignore any local demo data.
+
+CI (GitHub Actions) runs lint, type check, unit tests and the build, and then the smoke tests in each browser.
 
 ### Build
 
@@ -77,7 +129,8 @@ The output in `dist/` is a static site that uses hash-based routing, so it can b
 - All data (projects, tasks, roadmaps, milestones, learning plans, lessons, sessions, notes, releases, prereleases, cheat sheet packs, trash, activity and snapshots) is stored in **IndexedDB** in your browser.
 - `localStorage` holds only small preferences: language, theme, motion preference, sidebar state and the last-opened project.
 - There is no server, no account, no cloud sync, no GitHub API access and no analytics. A project's GitHub URL is stored as a plain link.
-- **Clearing browser site data or the browser profile may erase everything.** Export a backup regularly.
+- Where the browser supports it, Code Atlas asks for **persistent storage** so the browser is less likely to remove your data when disk space is low. This is only a request and **not a backup**.
+- **Clearing browser site data or the browser profile may erase everything.** Export a backup regularly. An optional, dismissible reminder appears on the Dashboard when you have never exported a backup or the last one is older than 30 days; you can snooze it or turn it off in Settings.
 
 ## Backup, import and snapshots
 
@@ -85,7 +138,7 @@ The output in `dist/` is a static site that uses hash-based routing, so it can b
 - **Import** validates the file, shows a preview, and then lets you choose **Create copy** (new IDs), **Merge** (keeps local progress, notes, history and completion dates for matching IDs) or **Replace**.
 - Imports are atomic: if validation or any write fails, existing data is unchanged.
 - Before **Replace**, before a roadmap or learning-plan replacement and before permanently deleting a project, a local **snapshot** is created. If the snapshot cannot be created, nothing is replaced. The latest ten snapshots per project are kept and can be restored from Settings.
-- Dates such as due, target and planned dates are date-only (`YYYY-MM-DD`) and are never converted to UTC. Activity timestamps are ISO UTC and are shown in your local timezone.
+- Backups from earlier versions keep working: the file format and schema version are unchanged.
 
 ### Schemas, templates and format guides
 
@@ -104,19 +157,20 @@ The same files, plus a copyable AI prompt for generating valid roadmap and learn
 
 ## Local demo data (optional, never committed)
 
-The repository contains no demo project. To get a local demo, export any project from the app and save it as `demo-data/<name>.local.json`. On the first local start Code Atlas imports it once; **Settings → Restore demo project** creates a fresh copy later. The `demo-data/` folder and `*.local.json` files are listed in `.gitignore`, and CI builds never contain them.
+The repository contains no demo project. To get a local demo, export any project from the app and save it as `demo-data/<name>.local.json`. On the first local start Code Atlas imports it once; **Settings → Restore demo project** creates a fresh copy later. The `demo-data/` folder and `*.local.json` files are listed in `.gitignore`, and CI builds and the Playwright tests never include them.
 
 ## Project structure
 
 ```
 src/
-  components/   UI primitives, layout, task/project components
-  content/      premade cheat sheet packs, roadmap templates, formats, catalogs
+  components/   UI primitives, layout (including the language menu), task/project components
+  content/      premade cheat sheet packs (JSON), roadmap templates, formats, catalogs
   db/           Dexie database and all data services (tasks, roadmap, import, trash, …)
   domain/       Zod schemas, types and pure helpers
-  i18n/         English and Hebrew strings
-  lib/          small utilities, dates, hooks, preferences
+  i18n/         locale registry and translations, one folder per locale
+  lib/          small utilities, locale-aware dates, hooks, preferences
   pages/        route-level pages
+e2e/            Playwright smoke tests
 schemas/        JSON Schemas (generated from the Zod schemas)
 templates/      roadmap and learning plan templates
 docs/           format guides and screenshots
@@ -126,10 +180,12 @@ docs/           format guides and screenshots
 
 - Desktop-first: there is no dedicated mobile layout.
 - Data lives in one browser profile. There is no sync between devices; use export and import to move data.
-- Premade cheat sheet packs and roadmap templates are written in English only; the interface around them is bilingual.
+- Premade cheat sheet packs and roadmap templates are written in English only; the interface around them is available in all eight locales.
+- The Arabic, German, French, Italian and Spanish translations have not been reviewed by native speakers yet.
 - Each project has one roadmap and one learning plan.
 - Release file uploads are intentionally not supported.
 - Drag and drop has keyboard support and explicit move buttons. Pointer drag-and-drop itself is not covered by automated tests.
+- WebKit on Linux (used in CI) only approximates Safari; test in real Safari before relying on it.
 - The icon editor stores uploaded logos as local data (limit 1 MB).
 
 ## Contributing and security
