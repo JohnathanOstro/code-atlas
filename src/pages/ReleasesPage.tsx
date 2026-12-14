@@ -13,7 +13,7 @@ import { addPrerelease, createRelease, deletePrerelease, deleteRelease, isVersio
 import { updateTask } from '@/db/tasks'
 import { checklistProgress, releaseCounts } from '@/domain/helpers'
 import { PRERELEASE_KINDS, RELEASE_STATUSES, type ChecklistItem, type Prerelease, type PrereleaseKind, type Release, type ReleaseStatus } from '@/domain/schemas'
-import { formatDateOnly, formatDateTime } from '@/lib/dates'
+import { formatDate, formatDateTime } from '@/lib/dates'
 import { useMilestones, usePrereleases, useReleases, useTasks } from '@/lib/hooks'
 import { cx, errorMessage } from '@/lib/utils'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -41,7 +41,7 @@ function ReleaseDialog({ projectId, open, onClose, onCreated }: { projectId: str
         <Field label={t('release.version')} error={err}><input className="input code" dir="ltr" placeholder="0.1.0" value={f.version} aria-invalid={!!err} onChange={(e) => setF({ ...f, version: e.target.value })} /></Field>
         <Field label={t('release.name')}><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label={t('common.description')} className="col-span-2"><textarea className="input" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
-        <Field label={`${t('release.plannedDate')}${f.plannedDate ? ` · ${formatDateOnly(f.plannedDate)}` : ''}`}><input type="date" className="input" value={f.plannedDate} onChange={(e) => setF({ ...f, plannedDate: e.target.value })} /></Field>
+        <Field label={`${t('release.plannedDate')}${f.plannedDate ? ` · ${formatDate(f.plannedDate)}` : ''}`}><input type="date" className="input" value={f.plannedDate} onChange={(e) => setF({ ...f, plannedDate: e.target.value })} /></Field>
         <Field label={t('task.milestone')}><select className="input" value={f.milestoneId} onChange={(e) => setF({ ...f, milestoneId: e.target.value })}><option value="">{t('common.none')}</option>{milestones.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></Field>
       </form>
     </Modal>
@@ -78,7 +78,7 @@ function PrereleaseDialog({ release, siblings, value, copyDefault, onClose }: { 
         <Field label={t('common.type')}><select className="input" value={f.kind} onChange={(e) => { const k = e.target.value as PrereleaseKind; setF({ ...f, kind: k, version: isNew ? suggestPrereleaseVersion(release.version, k, siblings) : f.version }) }}>{PRERELEASE_KINDS.map((k) => <option key={k} value={k}>{t(`prerelease.${k}`)}</option>)}</select></Field>
         <Field label={t('release.versionLabel')} error={err}><input className="input code" dir="ltr" value={f.version} aria-invalid={!!err} onChange={(e) => setF({ ...f, version: e.target.value })} /></Field>
         {!isNew && <Field label={t('common.status')}><select className="input" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value as ReleaseStatus })}>{RELEASE_STATUSES.map((s) => <option key={s} value={s}>{t(`releaseStatus.${s}`)}</option>)}</select></Field>}
-        <Field label={`${t('release.plannedDate')}${f.plannedDate ? ` · ${formatDateOnly(f.plannedDate)}` : ''}`}><input type="date" className="input" value={f.plannedDate} onChange={(e) => setF({ ...f, plannedDate: e.target.value })} /></Field>
+        <Field label={`${t('release.plannedDate')}${f.plannedDate ? ` · ${formatDate(f.plannedDate)}` : ''}`}><input type="date" className="input" value={f.plannedDate} onChange={(e) => setF({ ...f, plannedDate: e.target.value })} /></Field>
         <Field label={t('common.notes')} className="col-span-2"><textarea className="input" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>
         {isNew ? <label className="check col-span-2"><input type="checkbox" checked={f.copy} onChange={(e) => setF({ ...f, copy: e.target.checked })} />{t('release.copyChecklist')}</label>
           : <div className="col-span-2"><span className="label">{t('release.checklist')}</span><ChecklistEditor items={list} onChange={setList} /></div>}
@@ -129,7 +129,7 @@ function ReleasePanel({ id, projectId, onClose }: { id: string | null; projectId
             <Field label={t('release.name')}><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
             <Field label={t('common.description')} className="col-span-2"><textarea className="input" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
             <Field label={t('common.status')}><select className="input" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value as ReleaseStatus })}>{RELEASE_STATUSES.map((s) => <option key={s} value={s}>{t(`releaseStatus.${s}`)}</option>)}</select></Field>
-            <Field label={`${t('release.plannedDate')}${f.plannedDate ? ` · ${formatDateOnly(f.plannedDate)}` : ''}`}><input type="date" className="input" value={f.plannedDate} onChange={(e) => setF({ ...f, plannedDate: e.target.value })} /></Field>
+            <Field label={`${t('release.plannedDate')}${f.plannedDate ? ` · ${formatDate(f.plannedDate)}` : ''}`}><input type="date" className="input" value={f.plannedDate} onChange={(e) => setF({ ...f, plannedDate: e.target.value })} /></Field>
             <Field label={t('task.milestone')}><select className="input" value={f.milestoneId} onChange={(e) => setF({ ...f, milestoneId: e.target.value })}><option value="">{t('common.none')}</option>{milestones.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></Field>
             <div><span className="label">{t('release.releasedAt')}</span><p className="flex h-9 items-center">{release.releasedAt ? formatDateTime(release.releasedAt, i18n.language) : '—'}</p></div>
             <p className="small muted col-span-2">{t('release.manualHint')}</p>
@@ -163,7 +163,7 @@ function ReleasePanel({ id, projectId, onClose }: { id: string | null; projectId
                   <div className="flex items-center gap-2"><span className="chip">{t(`prerelease.${p.kind}`)}</span><span className="code font-medium">{p.version}</span><span className={statusClass(p.status)}>{t(`releaseStatus.${p.status}`)}</span>
                     <span className="ms-auto flex"><IconButton size="sm" label={t('common.edit')} onClick={() => setPre(p)}><Pencil size={16} aria-hidden /></IconButton>
                       <IconButton size="sm" label={t('common.delete')} onClick={async () => { if (await confirm({ title: t('release.deletePrerelease'), danger: true, confirmLabel: t('common.delete') })) await deletePrerelease(p.id) }}><Trash2 size={16} aria-hidden /></IconButton></span></div>
-                  <p className="small muted">{p.plannedDate ? `${t('release.plannedDate')}: ${formatDateOnly(p.plannedDate)}` : ''}{p.releasedAt ? ` · ${t('release.releasedAt')}: ${formatDateTime(p.releasedAt, i18n.language)}` : ''}</p>
+                  <p className="small muted">{p.plannedDate ? `${t('release.plannedDate')}: ${formatDate(p.plannedDate)}` : ''}{p.releasedAt ? ` · ${t('release.releasedAt')}: ${formatDateTime(p.releasedAt, i18n.language)}` : ''}</p>
                   {p.notes && <p>{p.notes}</p>}
                   {!!p.checklist.length && <ProgressBar value={checklistProgress(p.checklist).percent} label={t('release.checklist')} />}
                 </li>
@@ -204,7 +204,7 @@ export default function ReleasesPage() {
                 <div className="flex items-center gap-2"><span className="code text-[15px] font-semibold">{r.version}</span>{r.name && <span className="muted truncate">{r.name}</span>}<span className={cx(statusClass(r.status), 'ms-auto')}>{t(`releaseStatus.${r.status}`)}</span></div>
                 {r.description && <p className="muted line-clamp-2">{r.description}</p>}
                 <div className="small muted flex flex-wrap gap-x-4">
-                  <span>{t('release.plannedDate')}: <span dir="ltr">{formatDateOnly(r.plannedDate) || '—'}</span></span>
+                  <span>{t('release.plannedDate')}: <span dir="ltr">{formatDate(r.plannedDate) || '—'}</span></span>
                   <span>{t('release.taskSummary', c)}</span>
                   <span>{t('release.prereleaseCount', { count: pres.filter((p) => p.releaseId === r.id).length })}</span>
                 </div>

@@ -15,7 +15,7 @@ import { addMilestone, applyRoadmapImport, applyRoadmapTemplate, deleteMilestone
 import { updateTask } from '@/db/tasks'
 import { buildRoadmapView, isOverdue, type MilestoneView } from '@/domain/helpers'
 import type { Milestone, RoadmapFile } from '@/domain/schemas'
-import { formatDateOnly, todayLocal } from '@/lib/dates'
+import { formatDate, todayLocal } from '@/lib/dates'
 import { useMilestones, useTasks } from '@/lib/hooks'
 import { cx, downloadText, errorMessage, slugify } from '@/lib/utils'
 
@@ -47,7 +47,7 @@ function MilestoneDialog({ projectId, value, onClose }: { projectId: string; val
       <form id="ms-form" onSubmit={submit} className="space-y-3 pt-2">
         <Field label={t('common.title')} error={err}><input className="input" value={f.title} aria-invalid={!!err} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field>
         <Field label={t('common.description')}><textarea className="input" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
-        <Field label={`${t('roadmap.targetDate')}${f.targetDate ? ` · ${formatDateOnly(f.targetDate)}` : ''}`}><input type="date" className="input" value={f.targetDate} onChange={(e) => setF({ ...f, targetDate: e.target.value })} /></Field>
+        <Field label={`${t('roadmap.targetDate')}${f.targetDate ? ` · ${formatDate(f.targetDate)}` : ''}`}><input type="date" className="input" value={f.targetDate} onChange={(e) => setF({ ...f, targetDate: e.target.value })} /></Field>
       </form>
     </Modal>
   )
@@ -66,7 +66,7 @@ function TemplateDialog({ projectId, open, onClose }: { projectId: string; open:
         {ROADMAP_TEMPLATES.map((x) => (
           <label key={x.id} className="card flex cursor-pointer items-start gap-3">
             <input type="radio" name="tpl" className="mt-1" checked={id === x.id} onChange={() => setId(x.id)} />
-            <span><span className="block font-medium">{x.name}</span><span className="small muted">{x.description} · {x.milestones.length} {t('roadmap.milestones')}</span></span>
+            <span><span className="block font-medium">{x.name}</span><span className="small muted">{x.description} · {t('roadmap.milestones')}: {x.milestones.length}</span></span>
           </label>
         ))}
       </div>
@@ -126,7 +126,7 @@ export default function RoadmapPage() {
       <span className={cx('chip', r.status === 'completed' && 'chip-success', r.status === 'in_progress' && 'chip-info')}>
         {r.status === 'completed' && <Check size={12} aria-hidden />}{t(`milestoneStatus.${r.status}`)}
       </span>
-      {r.milestone.targetDate && <span className="small muted tabular-nums" dir="ltr">{formatDateOnly(r.milestone.targetDate)}</span>}
+      {r.milestone.targetDate && <span className="small muted tabular-nums" dir="ltr">{formatDate(r.milestone.targetDate)}</span>}
       <div className="ms-auto flex">
         <IconButton size="sm" label={t('roadmap.moveUp')} disabled={i === 0} onClick={() => moveMilestone(r.milestone.id, -1)}><ArrowUp size={16} aria-hidden /></IconButton>
         <IconButton size="sm" label={t('roadmap.moveDown')} disabled={i === rows.length - 1} onClick={() => moveMilestone(r.milestone.id, 1)}><ArrowDown size={16} aria-hidden /></IconButton>
@@ -183,7 +183,7 @@ export default function RoadmapPage() {
                           {project.settings.showOverdue && isOverdue(x, today) && <OverdueChip />}</td>
                         <td className="px-4 py-2">{t(`status.${x.status}`)}</td>
                         <td className="px-4 py-2"><PriorityChip priority={x.priority} /></td>
-                        <td className="px-4 py-2 tabular-nums" dir="ltr">{formatDateOnly(x.dueDate)}</td>
+                        <td className="px-4 py-2 tabular-nums" dir="ltr">{formatDate(x.dueDate)}</td>
                       </tr>
                     )
                   })}

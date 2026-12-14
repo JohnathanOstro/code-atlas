@@ -1,0 +1,15 @@
+export default {
+  'settings.languageHint': 'בחרו את שפת הממשק. תאריכים ושעות עוקבים אחרי השפה והאזור שנבחרו.',
+  'settings.backupReminders': 'להציג מדי פעם תזכורות לגיבוי',
+  'backup.reminder.never': 'עדיין לא ייצאתם גיבוי. הכול נשמר רק בדפדפן הזה.',
+  'backup.reminder.old': 'הגיבוי האחרון שלכם ישן מ-30 יום. הכול נשמר רק בדפדפן הזה.',
+  'backup.reminder.export': 'ייצוא עכשיו',
+  'backup.reminder.later': 'להזכיר לי מאוחר יותר',
+  'backup.reminder.off': 'לא להזכיר שוב',
+  'storage.persistent': 'אחסון קבוע',
+  'storage.persistent.yes': 'אושר: סביר פחות שהדפדפן ימחק את הנתונים האלה אוטומטית.',
+  'storage.persistent.no': 'לא אושר: הדפדפן עלול למחוק נתונים כשחסר מקום בדיסק. רק גיבוי מגן באמת.',
+  'storage.persistent.unsupported': 'לא נתמך בדפדפן הזה.',
+  'storage.lastBackup': 'גיבוי מלא אחרון',
+  'storage.never': 'אף פעם',
+} as Record<string, string>

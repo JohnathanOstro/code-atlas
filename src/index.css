@@ -58,8 +58,12 @@
   --disabled-bg: #27272a; --disabled-text: #a8b1c1; --disabled-border: #52525b;
   --font-ui: 'Inter Variable', 'Heebo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-:root[lang='he'] {
+:root[lang^='he'] {
   --font-ui: 'Heebo Variable', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+/* Noto Sans Arabic is bundled and, through unicode-range, only downloaded when Arabic text is on screen. */
+:root[lang^='ar'] {
+  --font-ui: 'Noto Sans Arabic Variable', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @layer base {

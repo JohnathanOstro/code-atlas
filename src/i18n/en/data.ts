@@ -16,7 +16,7 @@ export default {
   'settings.demoRestored': 'A fresh copy of the demo project was created.', 'settings.formats': 'Roadmap and learning formats',
   'settings.formatsHint': 'Download the schema, a template and the format guide, or copy a prompt that helps an AI assistant write a valid file for you.', 'settings.otherSchemas': 'Other schemas',
   'settings.cheatSheets': 'Cheat sheet packs', 'settings.importPack': 'Import pack', 'settings.packHint': 'Import a pack as JSON. It is validated against cheatsheet-pack.schema.json before anything is saved.',
-  'settings.premade': 'Built-in', 'settings.imported': 'Imported', 'settings.entries': '{{count}} entries', 'settings.removePack': 'Remove the “{{name}}” pack?', 'settings.snapshots': 'Local snapshots',
+  'settings.premade': 'Built-in', 'settings.imported': 'Imported', 'settings.entries': 'Entries: {{count}}', 'settings.removePack': 'Remove the “{{name}}” pack?', 'settings.snapshots': 'Local snapshots',
   'formats.schema': 'JSON schema', 'formats.template': 'Template', 'formats.guide': 'Format guide', 'formats.aiPrompt': 'Copy AI prompt', 'formats.promptCopied': 'Prompt copied. Paste it into your AI assistant.',
 
   'projectSettings.details': 'Project details', 'projectSettings.plans': 'Roadmap and learning plans', 'projectSettings.plansHint': 'Import, replace and edit them on the Roadmap and Learning pages. Replacing always takes a snapshot first.',
@@ -37,7 +37,7 @@ export default {
   'import.done': 'Import complete.', 'import.failed': 'Import failed. Nothing was changed.', 'import.snapshotNote': 'A local snapshot will be created before replacing.',
   'import.previewMilestones': 'Milestones: {{added}} new, {{updated}} updated, {{removed}} removed', 'import.previewTasks': 'Tasks: {{added}} new, {{updated}} updated, {{removed}} moved to Trash',
   'import.previewLessons': 'Lessons: {{added}} new, {{updated}} updated, {{removed}} removed', 'import.previewLinks': 'Task links to set: {{count}}',
-  'import.previewProject': '{{name}} ({{state}}): {{tasks}} tasks, {{notes}} notes', 'import.previewPacks': 'Cheat sheet packs: {{count}}', 'import.previewPack': 'Pack “{{name}}” with {{count}} entries',
+  'import.previewProject': '{{name}} ({{state}}): tasks {{tasks}}, notes {{notes}}', 'import.previewPacks': 'Cheat sheet packs: {{count}}', 'import.previewPack': 'Pack “{{name}}” with {{count}} entries',
   'import.exists': 'already exists', 'import.new': 'new', 'import.copySuffix': 'copy', 'backup.importHint': 'Choose a backup or project file exported from Code Atlas. It is validated and previewed before anything is written.',
   'storage.total': 'Estimated storage used by this app', 'storage.project': 'Estimated size of this project', 'storage.unknown': 'not available in this browser',
   'storage.warning': 'Everything is stored only in this browser. Clearing site data or the browser profile may erase it, so export a backup regularly.',

@@ -16,7 +16,7 @@ export default {
   'settings.demoRestored': 'נוצר עותק חדש של פרויקט ההדגמה.', 'settings.formats': 'פורמטים של מפת דרכים ולמידה',
   'settings.formatsHint': 'הורידו את הסכמה, תבנית ומדריך פורמט, או העתיקו הנחיה שעוזרת לעוזר בינה מלאכותית לכתוב עבורכם קובץ תקין.', 'settings.otherSchemas': 'סכמות נוספות',
   'settings.cheatSheets': 'חבילות דף עזר', 'settings.importPack': 'ייבוא חבילה', 'settings.packHint': 'ייבאו חבילה כ-JSON. היא נבדקת מול cheatsheet-pack.schema.json לפני שמירה.',
-  'settings.premade': 'מובנית', 'settings.imported': 'מיובאת', 'settings.entries': '{{count}} ערכים', 'settings.removePack': 'להסיר את החבילה “{{name}}”?', 'settings.snapshots': 'תמונות מצב מקומיות',
+  'settings.premade': 'מובנית', 'settings.imported': 'מיובאת', 'settings.entries': 'ערכים: {{count}}', 'settings.removePack': 'להסיר את החבילה “{{name}}”?', 'settings.snapshots': 'תמונות מצב מקומיות',
   'formats.schema': 'סכמת JSON', 'formats.template': 'תבנית', 'formats.guide': 'מדריך פורמט', 'formats.aiPrompt': 'העתקת הנחיה ל-AI', 'formats.promptCopied': 'ההנחיה הועתקה. הדביקו אותה בעוזר הבינה המלאכותית שלכם.',
 
   'projectSettings.details': 'פרטי הפרויקט', 'projectSettings.plans': 'מפת דרכים ותוכניות למידה', 'projectSettings.plansHint': 'ייבוא, החלפה ועריכה מתבצעים בעמודי מפת הדרכים והלמידה. לפני החלפה נוצרת תמיד תמונת מצב.',
@@ -37,7 +37,7 @@ export default {
   'import.done': 'הייבוא הושלם.', 'import.failed': 'הייבוא נכשל. שום דבר לא שונה.', 'import.snapshotNote': 'לפני ההחלפה תיווצר תמונת מצב מקומית.',
   'import.previewMilestones': 'אבני דרך: {{added}} חדשות, {{updated}} עודכנו, {{removed}} הוסרו', 'import.previewTasks': 'משימות: {{added}} חדשות, {{updated}} עודכנו, {{removed}} הועברו לסל המחזור',
   'import.previewLessons': 'שיעורים: {{added}} חדשים, {{updated}} עודכנו, {{removed}} הוסרו', 'import.previewLinks': 'קישורי משימות שיוגדרו: {{count}}',
-  'import.previewProject': '{{name}} ({{state}}): {{tasks}} משימות, {{notes}} הערות', 'import.previewPacks': 'חבילות דף עזר: {{count}}', 'import.previewPack': 'חבילה “{{name}}” עם {{count}} ערכים',
+  'import.previewProject': '{{name}} ({{state}}): משימות {{tasks}}, הערות {{notes}}', 'import.previewPacks': 'חבילות דף עזר: {{count}}', 'import.previewPack': 'חבילה “{{name}}” עם {{count}} ערכים',
   'import.exists': 'כבר קיים', 'import.new': 'חדש', 'import.copySuffix': 'עותק', 'backup.importHint': 'בחרו קובץ גיבוי או פרויקט שיוצא מ-Code Atlas. הוא נבדק ומוצג בתצוגה מקדימה לפני כל כתיבה.',
   'storage.total': 'אחסון משוער בשימוש האפליקציה', 'storage.project': 'גודל משוער של הפרויקט', 'storage.unknown': 'לא זמין בדפדפן הזה',
   'storage.warning': 'הכול נשמר רק בדפדפן הזה. ניקוי נתוני אתר או פרופיל הדפדפן עלול למחוק אותו, לכן כדאי לייצא גיבוי באופן קבוע.',

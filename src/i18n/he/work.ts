@@ -11,7 +11,7 @@ export default {
   'tasks.sort.priority': 'עדיפות', 'tasks.sort.due': 'תאריך יעד', 'tasks.sort.created': 'תאריך יצירה',
   'tasks.quick.blocked': 'חסומות', 'tasks.quick.noDue': 'ללא תאריך יעד', 'tasks.quick.lesson': 'מקושרות לשיעור',
   'tasks.due.overdue': 'באיחור', 'tasks.due.today': 'לביצוע היום', 'tasks.due.week': '7 הימים הקרובים', 'tasks.due.has': 'יש תאריך יעד', 'tasks.due.none': 'ללא תאריך יעד',
-  'tasks.blockedOnly': 'חסומות בלבד', 'tasks.notBlocked': 'לא חסומות', 'tasks.anyLesson': 'כל שיעור', 'tasks.count': 'מוצגות {{shown}} מתוך {{total}} משימות',
+  'tasks.blockedOnly': 'חסומות בלבד', 'tasks.notBlocked': 'לא חסומות', 'tasks.anyLesson': 'כל שיעור', 'tasks.count': 'מוצגות {{shown}} מתוך {{total}}',
   'tasks.empty': 'עדיין אין משימות', 'tasks.noMatch': 'אין משימות שתואמות למסננים',
 
   'activity.task.created': 'נוצרה', 'activity.task.status_changed': 'עברה מ-{{from}} אל {{to}}', 'activity.task.priority_changed': 'העדיפות שונתה מ-{{from}} ל-{{to}}',
@@ -27,7 +27,7 @@ export default {
 
   'notes.create': 'יצירת הערה חדשה', 'notes.created': 'ההערה נוצרה.', 'notes.edit': 'הערה', 'notes.body': 'תוכן', 'notes.links': 'קישורי משאבים', 'notes.linkTask': 'משימה',
   'notes.search': 'חיפוש הערות', 'notes.allTypes': 'כל הסוגים', 'notes.allTags': 'כל התגיות', 'notes.sort.updated': 'עודכנו לאחרונה', 'notes.sort.created': 'תאריך יצירה',
-  'notes.empty': 'עדיין אין הערות', 'notes.noMatch': 'אין הערות שתואמות לחיפוש', 'notes.linkCount': '{{count}} קישורים', 'notes.saved': 'כל השינויים נשמרו במכשיר הזה.',
+  'notes.empty': 'עדיין אין הערות', 'notes.noMatch': 'אין הערות שתואמות לחיפוש', 'notes.linkCount': 'קישורים: {{count}}', 'notes.saved': 'כל השינויים נשמרו במכשיר הזה.',
   'notes.saving': 'שומר…', 'notes.notSaved': 'עדיין לא נשמר: נדרשים כותרת ותוכן, והקישורים חייבים להיות כתובות אינטרנט תקינות.',
   'notes.moveToTrash': 'העברה לסל המחזור', 'notes.movedToTrash': 'ההערה הועברה לסל המחזור.',
   'noteType.general': 'הערה כללית', 'noteType.technical_decision': 'החלטה טכנית', 'noteType.problem_solution': 'בעיה ופתרון',
@@ -62,7 +62,7 @@ export default {
   'release.linkedTasks': 'משימות מקושרות', 'release.taskCounts': 'ספירת משימות מקושרות', 'release.taskSummary': '{{open}} פתוחות · {{completed}} הושלמו · {{blocked}} חסומות',
   'release.linkTask': 'קישור משימה…', 'release.unlink': 'ניתוק משימה', 'release.checklist': 'רשימת בדיקה', 'release.prereleases': 'גרסאות מקדימות',
   'release.addPrerelease': 'הוספת גרסה מקדימה', 'release.editPrerelease': 'עריכת גרסה מקדימה', 'release.copyChecklist': 'להתחיל מעותק של רשימת הבדיקה של הגרסה',
-  'release.noPrereleases': 'עדיין אין גרסאות מקדימות.', 'release.prereleaseCount': '{{count}} גרסאות מקדימות', 'release.deletePrerelease': 'למחוק את הגרסה המקדימה?',
+  'release.noPrereleases': 'עדיין אין גרסאות מקדימות.', 'release.prereleaseCount': 'גרסאות מקדימות: {{count}}', 'release.deletePrerelease': 'למחוק את הגרסה המקדימה?',
   'release.delete': 'מחיקת גרסה', 'release.deleteHint': 'משימות מקושרות נשמרות ורק מאבדות את הקישור.', 'release.empty': 'עדיין אין גרסאות',
   'release.emptyHint': 'תכננו גרסה, קשרו אליה משימות ושמרו כאן את רשימת הבדיקה שלה.',
   'release.default.tests': 'כל הבדיקות עוברות', 'release.default.version': 'מספר הגרסה עודכן', 'release.default.docs': 'README ויומן השינויים עודכנו',

@@ -3,12 +3,20 @@ import python from '@/content/packs/python.json'
 import pillow from '@/content/packs/pillow.json'
 import pytest from '@/content/packs/pytest.json'
 import git from '@/content/packs/git.json'
+import c from '@/content/packs/c.json'
+import cpp from '@/content/packs/cpp.json'
+import csharp from '@/content/packs/csharp.json'
+import dotnetBcl from '@/content/packs/dotnet-bcl.json'
+import dotnetCli from '@/content/packs/dotnet-cli.json'
+import docker from '@/content/packs/docker.json'
+import pip from '@/content/packs/pip.json'
+import uv from '@/content/packs/uv.json'
 import { packFileSchema, type CheatEntry, type PackFile } from '@/domain/schemas'
 import { nowIso, slugify, uid, uniq } from '@/lib/utils'
 import { parseJsonText, validate, type Result } from '@/lib/validation'
 
 /** Premade pack data lives in src/content/packs, separate from UI code. */
-export const PREMADE_PACKS: PackFile[] = [python, pillow, pytest, git].map((p) => packFileSchema.parse(p))
+export const PREMADE_PACKS: PackFile[] = [python, pillow, pytest, git, c, cpp, csharp, dotnetBcl, dotnetCli, docker, pip, uv].map((p) => packFileSchema.parse(p))
 
 export const CUSTOM_PACK_IDS = { pl: 'custom-pl', cli: 'custom-cli' } as const
 
@@ -133,13 +141,15 @@ export async function toggleFavorite(entryId: string, projectId?: string): Promi
   await db.meta.put({ key: 'favorites', value: cur.includes(entryId) ? cur.filter((i) => i !== entryId) : [...cur, entryId] })
 }
 
-/** Suggest packs for a technology stack (languages, libraries, frameworks, tools). */
+/** Technology names (lower case) mapped to the packs that fit them. */
+const STACK_PACKS: Record<string, string[]> = {
+  python: ['python'], pillow: ['pillow'], pytest: ['pytest'], git: ['git'],
+  c: ['c'], 'c++': ['cpp'], 'c#': ['csharp', 'dotnet-bcl', 'dotnet-cli'], '.net': ['csharp', 'dotnet-bcl', 'dotnet-cli'],
+  'asp.net core': ['dotnet-bcl', 'dotnet-cli'], docker: ['docker'], pip: ['pip'], uv: ['uv'],
+}
+
+/** Suggest packs for a technology stack (languages, libraries, frameworks, tools). Only packs that exist are returned. */
 export function suggestPackIds(names: string[]): string[] {
-  const lower = names.map((n) => n.toLowerCase())
-  const ids: string[] = []
-  for (const p of PREMADE_PACKS) {
-    const keys = [p.name.toLowerCase(), p.language?.toLowerCase()].filter(Boolean)
-    if (lower.some((n) => keys.includes(n))) ids.push(p.id)
-  }
-  return ids
+  const known = new Set(PREMADE_PACKS.map((p) => p.id))
+  return uniq(names.flatMap((n) => STACK_PACKS[n.trim().toLowerCase()] ?? []).filter((id) => known.has(id)))
 }

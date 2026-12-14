@@ -6,20 +6,20 @@ import { useTranslation } from 'react-i18next'
 import { backupStrategy } from '@/components/projects/backupImport'
 import { FormatTools } from '@/components/projects/FormatTools'
 import { ImportDialog, type ImportStrategy } from '@/components/projects/ImportDialog'
+import { exportAllData } from '@/components/projects/BackupReminder'
 import { StorageInfo } from '@/components/projects/StorageInfo'
 import { Button } from '@/components/ui/Button'
 import { Section } from '@/components/ui/Bits'
 import { useConfirm, useToast } from '@/components/ui/Feedback'
 import { EXTRA_SCHEMAS } from '@/content/formats'
 import { db } from '@/db/db'
-import { buildBackupFile } from '@/db/bundle'
 import { deleteUserPack, importPack, parsePackJson } from '@/db/cheatsheet'
 import { demoAvailable, restoreDemo } from '@/db/seed'
 import { listSnapshots, deleteSnapshot } from '@/db/snapshots'
 import { restoreSnapshot } from '@/db/importer'
 import type { PackFile } from '@/domain/schemas'
-import { setLanguage, type Lang } from '@/i18n'
-import { formatDateTime, todayLocal } from '@/lib/dates'
+import { LanguageMenu } from '@/components/layout/LanguageMenu'
+import { formatDateTime } from '@/lib/dates'
 import { usePrefs, type Motion } from '@/lib/prefs'
 import { downloadText, errorMessage } from '@/lib/utils'
 import type { Snapshot } from '@/db/db'
@@ -45,7 +45,7 @@ export function SnapshotList({ projectId }: { projectId?: string }) {
 }
 
 export default function SettingsPage() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const toast = useToast()
   const confirm = useConfirm()
   const { theme, setTheme, motion, setMotion } = usePrefs()
@@ -66,8 +66,7 @@ export default function SettingsPage() {
     <div className="mx-auto max-w-4xl space-y-4 p-6">
       <Section title={t('settings.appearance')}>
         <div className="grid grid-cols-3 gap-4">
-          <label className="block"><span className="label">{t('settings.language')}</span>
-            <select className="input" value={i18n.language} onChange={(e) => setLanguage(e.target.value as Lang)}><option value="en">English</option><option value="he">עברית</option></select></label>
+          <div><span className="label">{t('settings.language')}</span><LanguageMenu /></div>
           <label className="block"><span className="label">{t('settings.theme')}</span>
             <select className="input" value={theme} onChange={(e) => setTheme(e.target.value as 'dark' | 'light')}><option value="dark">{t('settings.dark')}</option><option value="light">{t('settings.light')}</option></select></label>
           <label className="block"><span className="label">{t('settings.motion')}</span>
@@ -78,7 +77,7 @@ export default function SettingsPage() {
 
       <Section title={t('settings.data')}>
         <div className="flex flex-wrap gap-2">
-          <Button onClick={async () => downloadText(`code-atlas-backup-${todayLocal()}.json`, JSON.stringify(await buildBackupFile('backup'), null, 2))}><Download size={16} aria-hidden />{t('settings.exportAll')}</Button>
+          <Button onClick={() => exportAllData().catch((e) => toast(errorMessage(e), { kind: 'error' }))}><Download size={16} aria-hidden />{t('settings.exportAll')}</Button>
           <Button onClick={() => setImporting(true)}><FileUp size={16} aria-hidden />{t('settings.importData')}</Button>
           <Link to="/trash" className="btn"><Trash2 size={16} aria-hidden />{t('nav.trash')}</Link>
           {demoAvailable() && <Button onClick={async () => { try { await restoreDemo(` (${t('import.copySuffix')})`); toast(t('settings.demoRestored'), { kind: 'success' }) } catch (e) { toast(errorMessage(e), { kind: 'error' }) } }}><RotateCcw size={16} aria-hidden />{t('settings.restoreDemo')}</Button>}

@@ -11,7 +11,7 @@ export default {
   'tasks.sort.priority': 'Priority', 'tasks.sort.due': 'Due date', 'tasks.sort.created': 'Creation date',
   'tasks.quick.blocked': 'Blocked', 'tasks.quick.noDue': 'No due date', 'tasks.quick.lesson': 'Linked to a lesson',
   'tasks.due.overdue': 'Overdue', 'tasks.due.today': 'Due today', 'tasks.due.week': 'Next 7 days', 'tasks.due.has': 'Has a due date', 'tasks.due.none': 'No due date',
-  'tasks.blockedOnly': 'Blocked only', 'tasks.notBlocked': 'Not blocked', 'tasks.anyLesson': 'Any lesson', 'tasks.count': 'Showing {{shown}} of {{total}} tasks',
+  'tasks.blockedOnly': 'Blocked only', 'tasks.notBlocked': 'Not blocked', 'tasks.anyLesson': 'Any lesson', 'tasks.count': 'Showing {{shown}} of {{total}}',
   'tasks.empty': 'No tasks yet', 'tasks.noMatch': 'No tasks match these filters',
 
   'activity.task.created': 'was created', 'activity.task.status_changed': 'moved from {{from}} to {{to}}', 'activity.task.priority_changed': 'priority changed from {{from}} to {{to}}',
@@ -27,13 +27,13 @@ export default {
 
   'notes.create': 'Create new note', 'notes.created': 'Note created.', 'notes.edit': 'Note', 'notes.body': 'Content', 'notes.links': 'Resource links', 'notes.linkTask': 'Task',
   'notes.search': 'Search notes', 'notes.allTypes': 'All types', 'notes.allTags': 'All tags', 'notes.sort.updated': 'Last updated', 'notes.sort.created': 'Date created',
-  'notes.empty': 'No notes yet', 'notes.noMatch': 'No notes match your search', 'notes.linkCount': '{{count}} links', 'notes.saved': 'All changes saved on this device.',
+  'notes.empty': 'No notes yet', 'notes.noMatch': 'No notes match your search', 'notes.linkCount': 'Links: {{count}}', 'notes.saved': 'All changes saved on this device.',
   'notes.saving': 'Saving…', 'notes.notSaved': 'Not saved yet: a title and content are required, and links must be valid web addresses.',
   'notes.moveToTrash': 'Move to Trash', 'notes.movedToTrash': 'Note moved to Trash.',
   'noteType.general': 'General Note', 'noteType.technical_decision': 'Technical Decision', 'noteType.problem_solution': 'Problem and Solution',
   'noteType.research': 'Research', 'noteType.idea': 'Idea', 'noteType.release_note': 'Release Note',
 
-  'roadmap.view': 'Roadmap view', 'roadmap.timeline': 'Timeline', 'roadmap.table': 'Table', 'roadmap.milestones': 'milestones', 'roadmap.targetDate': 'Target date',
+  'roadmap.view': 'Roadmap view', 'roadmap.timeline': 'Timeline', 'roadmap.table': 'Table', 'roadmap.milestones': 'Milestones', 'roadmap.targetDate': 'Target date',
   'roadmap.addMilestone': 'Add milestone', 'roadmap.editMilestone': 'Edit milestone', 'roadmap.deleteMilestone': 'Delete this milestone?',
   'roadmap.deleteMilestoneHint': 'Its tasks are kept on the board; they are only unlinked from the roadmap.', 'roadmap.moveUp': 'Move up', 'roadmap.moveDown': 'Move down',
   'roadmap.import': 'Import roadmap', 'roadmap.importHint': 'Import a roadmap from JSON or CSV. You will see a preview before anything changes.',
@@ -62,7 +62,7 @@ export default {
   'release.linkedTasks': 'Linked tasks', 'release.taskCounts': 'Linked task counts', 'release.taskSummary': '{{open}} open · {{completed}} completed · {{blocked}} blocked',
   'release.linkTask': 'Link a task…', 'release.unlink': 'Unlink task', 'release.checklist': 'Checklist', 'release.prereleases': 'Prereleases',
   'release.addPrerelease': 'Add prerelease', 'release.editPrerelease': 'Edit prerelease', 'release.copyChecklist': 'Start with a copy of the release checklist',
-  'release.noPrereleases': 'No prereleases yet.', 'release.prereleaseCount': '{{count}} prereleases', 'release.deletePrerelease': 'Delete this prerelease?',
+  'release.noPrereleases': 'No prereleases yet.', 'release.prereleaseCount': 'Prereleases: {{count}}', 'release.deletePrerelease': 'Delete this prerelease?',
   'release.delete': 'Delete release', 'release.deleteHint': 'Linked tasks are kept and only lose the link.', 'release.empty': 'No releases yet',
   'release.emptyHint': 'Plan a version, link tasks to it and keep its checklist here.',
   'release.default.tests': 'All tests pass', 'release.default.version': 'Version number updated', 'release.default.docs': 'README and changelog updated',

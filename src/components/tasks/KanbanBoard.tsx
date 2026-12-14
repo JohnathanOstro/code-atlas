@@ -12,7 +12,7 @@ import { IconButton } from '@/components/ui/Button'
 import { placeTask } from '@/db/tasks'
 import { isOverdue, sortByPriority } from '@/domain/helpers'
 import { TASK_STATUSES, type Task, type TaskStatus } from '@/domain/schemas'
-import { formatDateOnly, todayLocal } from '@/lib/dates'
+import { formatDate, todayLocal } from '@/lib/dates'
 import { cx } from '@/lib/utils'
 
 interface CardProps {
@@ -42,7 +42,7 @@ function CardBody({ task, onOpen, showOverdue, handle }: CardProps & { handle?: 
         <PriorityChip priority={task.priority} />
         {task.blocked && !done && <BlockedChip reason={task.blockedReason} />}
         {overdue && <OverdueChip />}
-        {task.dueDate && <span className="small muted tabular-nums" dir="ltr">{formatDateOnly(task.dueDate)}</span>}
+        {task.dueDate && <span className="small muted tabular-nums" dir="ltr">{formatDate(task.dueDate)}</span>}
         <TagChips tags={task.tags} max={2} />
         <div className="card-actions ms-auto flex gap-1">
           {prev && (

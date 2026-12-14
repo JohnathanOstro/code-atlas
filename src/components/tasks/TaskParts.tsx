@@ -6,7 +6,7 @@ import { useToast } from '@/components/ui/Feedback'
 import { updateTask } from '@/db/tasks'
 import { isOverdue } from '@/domain/helpers'
 import type { ActivityEvent, Task } from '@/domain/schemas'
-import { formatDateOnly, todayLocal } from '@/lib/dates'
+import { formatDate, todayLocal } from '@/lib/dates'
 import { cx, errorMessage } from '@/lib/utils'
 
 /** One line for a task in lists (Tasks page, Roadmap, Learning, Releases). It always edits the canonical task. */
@@ -43,7 +43,7 @@ export function TaskRow({ task, onOpen, showOverdue = true, extra }: { task: Tas
         <TagChips tags={task.tags} max={2} />
         {task.blocked && !done && <BlockedChip reason={task.blockedReason} />}
         {overdue && <OverdueChip />}
-        {task.dueDate && <span className="small muted tabular-nums" dir="ltr">{formatDateOnly(task.dueDate)}</span>}
+        {task.dueDate && <span className="small muted tabular-nums" dir="ltr">{formatDate(task.dueDate)}</span>}
         <PriorityChip priority={task.priority} />
       </div>
     </div>

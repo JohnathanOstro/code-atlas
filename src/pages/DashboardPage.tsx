@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Archive, ArchiveRestore, FolderPlus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { BackupReminder } from '@/components/projects/BackupReminder'
 import { ProjectIcon } from '@/components/projects/ProjectIcon'
 import { Button } from '@/components/ui/Button'
 import { EmptyState, ProgressBar, Skeleton } from '@/components/ui/Bits'
@@ -101,6 +102,7 @@ export default function DashboardPage({ archive }: { archive?: boolean }) {
         <EmptyState icon={FolderPlus} title={t('dashboard.empty')} hint={t('dashboard.emptyHint')} action={<Button variant="primary" onClick={() => nav('/new')}>{t('project.new')}</Button>} />
       ) : (
         <>
+          <BackupReminder />
           <section aria-label={t('dashboard.summary')} className="grid grid-cols-4 gap-4">
             {([['projects', totals.projects], ['open', totals.open], ['blocked', totals.blocked], ['today', totals.today]] as const).map(([k, v]) => (
               <div key={k} className="panel">

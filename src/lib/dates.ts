@@ -1,3 +1,5 @@
+import { intlTag } from '@/i18n/locales'
+
 const RE = /^(\d{4})-(\d{2})-(\d{2})$/
 
 /** True for a real calendar date written as YYYY-MM-DD (no time, no timezone). */
@@ -19,11 +21,14 @@ export function todayLocal(now: Date = new Date()): string {
   return `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`
 }
 
-/** Display a date-only value as DD/MM/YY without any timezone conversion. */
-export function formatDateOnly(s?: string | null): string {
+/**
+ * Display a date-only value (YYYY-MM-DD) using the selected locale. The value is formatted as a plain calendar
+ * date in UTC, so it never shifts with the device time zone and is never converted.
+ */
+export function formatDate(s?: string | null, locale?: string): string {
   if (!s || !isDateOnly(s)) return ''
-  const [y, m, d] = s.split('-')
-  return `${d}/${m}/${y.slice(2)}`
+  const [y, m, d] = s.split('-').map(Number)
+  return new Intl.DateTimeFormat(intlTag(locale), { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)))
 }
 
 export function addDays(s: string, n: number): string {
@@ -31,19 +36,17 @@ export function addDays(s: string, n: number): string {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)
 }
 
-const locale = (lang: string) => (lang === 'he' ? 'he-IL' : 'en-GB')
-
-/** Display a stored ISO UTC timestamp in the device's local timezone. */
-export function formatDateTime(iso: string, lang: string): string {
+/** Display a stored ISO UTC timestamp using the selected locale in the device's local time zone (or an explicit one). */
+export function formatDateTime(iso: string, locale?: string, timeZone?: string): string {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return ''
-  return new Intl.DateTimeFormat(locale(lang), { dateStyle: 'short', timeStyle: 'short' }).format(d)
+  return new Intl.DateTimeFormat(intlTag(locale), { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', timeZone }).format(d)
 }
 
-export function relativeTime(iso: string, lang: string, now: number = Date.now()): string {
+export function relativeTime(iso: string, locale?: string, now: number = Date.now()): string {
   const diff = new Date(iso).getTime() - now
   if (Number.isNaN(diff)) return ''
-  const rtf = new Intl.RelativeTimeFormat(locale(lang), { numeric: 'auto' })
+  const rtf = new Intl.RelativeTimeFormat(intlTag(locale), { numeric: 'auto' })
   const abs = Math.abs(diff)
   const units: Array<[Intl.RelativeTimeFormatUnit, number]> = [
     ['day', 86_400_000],
@@ -54,8 +57,8 @@ export function relativeTime(iso: string, lang: string, now: number = Date.now()
   return rtf.format(0, 'minute')
 }
 
-/** The local calendar date of a stored UTC timestamp, shown as DD/MM/YY. */
-export function formatLocalDate(iso: string): string {
+/** The local calendar date of a stored UTC timestamp, formatted for the selected locale. */
+export function formatLocalDate(iso: string, locale?: string): string {
   const d = new Date(iso)
-  return Number.isNaN(d.getTime()) ? '' : formatDateOnly(todayLocal(d))
+  return Number.isNaN(d.getTime()) ? '' : formatDate(todayLocal(d), locale)
 }

@@ -11,7 +11,7 @@ import { db } from '@/db/db'
 import { restoreFromTrash, trashTask } from '@/db/trash'
 import { updateTask } from '@/db/tasks'
 import { PRIORITIES, TASK_STATUSES, type Priority, type Task, type TaskStatus } from '@/domain/schemas'
-import { formatDateOnly, formatDateTime } from '@/lib/dates'
+import { formatDate, formatDateTime } from '@/lib/dates'
 import { useActivity, useLessons, useMilestones, useReleases } from '@/lib/hooks'
 import { errorMessage, isHttpUrl, splitLines, splitList } from '@/lib/utils'
 import { describeActivity } from './TaskParts'
@@ -78,7 +78,7 @@ function TaskForm({ task, projectId, onClose }: { task: Task; projectId: string;
             {PRIORITIES.map((p) => <option key={p} value={p}>{t(`priority.${p}`)}</option>)}
           </select>
         </Field>
-        <Field label={`${t('common.dueDate')}${f.dueDate ? ` · ${formatDateOnly(f.dueDate)}` : ''}`}>
+        <Field label={`${t('common.dueDate')}${f.dueDate ? ` · ${formatDate(f.dueDate)}` : ''}`}>
           <input type="date" className="input" value={f.dueDate} onChange={(e) => set('dueDate', e.target.value)} />
         </Field>
         <Field label={t('common.tags')} hint={t('common.commaSeparated')}>

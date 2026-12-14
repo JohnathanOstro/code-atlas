@@ -21,7 +21,7 @@ describe('shipped schemas, templates and packs', () => {
     }
     expect(Object.keys(read('schemas/roadmap.schema.json').properties)).toEqual(['schemaVersion', 'roadmap', 'milestones'])
   })
-  it('premade packs are valid, unique and include Python, Pillow, pytest and Git', () => {
+  it('premade packs are valid, unique and include the v0.1 packs', () => {
     const ids = PREMADE_PACKS.map((p) => p.id)
     expect(ids).toEqual(expect.arrayContaining(['python', 'pillow', 'pytest', 'git']))
     expect(new Set(ids).size).toBe(ids.length)

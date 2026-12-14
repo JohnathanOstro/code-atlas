@@ -9,7 +9,7 @@ import { makeProject, resetDb } from '@/test/helpers'
 
 beforeEach(async () => {
   await resetDb()
-  await setLanguage('en')
+  await setLanguage('en-US')
 })
 
 describe('Kanban board', () => {

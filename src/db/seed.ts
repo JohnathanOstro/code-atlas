@@ -9,7 +9,8 @@ import { nowIso } from '@/lib/utils'
  */
 const demoFiles = import.meta.glob('../../demo-data/*.local.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
 
-export const demoAvailable = (): boolean => Object.keys(demoFiles).length > 0
+/** Set VITE_DISABLE_DEMO=1 (the end-to-end tests do) to ignore any local demo file. */
+export const demoAvailable = (): boolean => import.meta.env.VITE_DISABLE_DEMO !== '1' && Object.keys(demoFiles).length > 0
 
 async function loadDemo() {
   const load = Object.values(demoFiles)[0]

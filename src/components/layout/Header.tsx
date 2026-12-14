@@ -3,7 +3,7 @@ import { LayoutDashboard, Moon, Search, Sun } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button, IconButton, LinkButton } from '@/components/ui/Button'
 import { ProjectIcon } from '@/components/projects/ProjectIcon'
-import { setLanguage } from '@/i18n'
+import { LanguageMenu } from './LanguageMenu'
 import { useProject } from '@/lib/hooks'
 import { usePrefs } from '@/lib/prefs'
 
@@ -13,12 +13,11 @@ const PAGES: Record<string, string> = { '/': 'dashboard', '/archive': 'archive',
 export const isMac = () => typeof navigator !== 'undefined' && /mac/i.test(navigator.platform)
 
 export function Header({ onSearch }: { onSearch: () => void }) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { pathname } = useLocation()
   const projectId = useMatch('/p/:projectId/*')?.params.projectId
   const project = useProject(projectId)
   const { theme, setTheme } = usePrefs()
-  const other = i18n.language === 'he' ? 'en' : 'he'
   const section = SECTIONS[pathname.split('/')[3] ?? ''] ?? 'overview'
 
   return (
@@ -45,9 +44,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
           <span className="flex items-center gap-2 muted"><Search size={16} aria-hidden />{t('search.placeholder')}</span>
           <kbd className="small muted">{isMac() ? '⌘K' : 'Ctrl+K'}</kbd>
         </Button>
-        <Button onClick={() => setLanguage(other)} lang={other} aria-label={t('settings.switchLanguage')}>
-          {other === 'he' ? 'עברית' : 'English'}
-        </Button>
+        <LanguageMenu />
         <IconButton label={theme === 'dark' ? t('settings.themeLight') : t('settings.themeDark')} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
           {theme === 'dark' ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
         </IconButton>

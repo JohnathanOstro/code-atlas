@@ -7,7 +7,7 @@ export const TECH_BY_LANGUAGE: Record<string, string[]> = {
   TypeScript: ['React', 'Vite', 'Node.js', 'Vitest', 'Zod', 'Tailwind CSS', 'Next.js', 'Electron'],
   C: ['libc', 'POSIX', 'CMake', 'Make', 'SDL2', 'GTK'],
   'C++': ['STL', 'Boost', 'Qt', 'CMake', 'SFML', 'Catch2', 'GoogleTest'],
-  'C#': ['.NET', 'ASP.NET Core', 'WPF', 'Unity', 'xUnit', 'Entity Framework'],
+  'C#': ['.NET',  'ASP.NET Core', 'WPF', 'Unity', 'xUnit', 'Entity Framework'],
   Java: ['Spring Boot', 'JavaFX', 'JUnit', 'Maven', 'Gradle'],
   Go: ['net/http', 'Cobra', 'Gin', 'testing'],
   Rust: ['Cargo', 'clap', 'Tokio', 'serde', 'Bevy'],
@@ -23,4 +23,4 @@ export const TECH_BY_LANGUAGE: Record<string, string[]> = {
   SQL: ['SQLite', 'PostgreSQL', 'MySQL'],
 }
 
-export const TOOLS = ['Git', 'GitHub', 'Docker', 'VS Code', 'npm', 'pip', 'Make', 'CMake', 'Cargo', 'GitHub Actions', 'QEMU', 'GDB', 'Valgrind']
+export const TOOLS = ['Git', 'GitHub', 'Docker', 'VS Code', 'npm', 'pip', 'uv', 'Make', 'CMake', 'Cargo', 'GitHub Actions', 'QEMU', 'GDB', 'Valgrind']
