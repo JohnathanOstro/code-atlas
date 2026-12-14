@@ -44,6 +44,10 @@ Code Atlas imports roadmaps from **JSON** or **CSV**. Every file is validated an
 
 IDs must be unique across the whole file. If an ID already belongs to a task in *another* project, the imported task receives a new ID (the preview tells you).
 
+## Dates
+
+Files always use the date-only format `YYYY-MM-DD` (for example `2026-03-31`), whatever interface language you use. Code Atlas stores these values unchanged and only *displays* them in the selected language's date format (for example `03/31/2026` in English (US), `31/03/2026` in English (UK), `31.03.2026` in Deutsch). Importing and exporting never converts them or adds a time or timezone.
+
 ## CSV structure
 
 The first row is a header. Only `milestone_title` is required.
