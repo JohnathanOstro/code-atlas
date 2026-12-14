@@ -9,19 +9,50 @@ permissions:
 
 jobs:
   check:
+    name: Lint, type check, unit tests, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 26
+          node-version: 22
           cache: npm
       - run: npm ci
       - name: Lint
         run: npm run lint
       - name: Type check
         run: npm run typecheck
-      - name: Test
+      - name: Unit tests
         run: npm test
       - name: Build
         run: npm run build
+
+  e2e:
+    name: Smoke tests (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    # WebKit on Linux is only an approximation of Safari, so a WebKit failure is reported but does not fail the run.
+    continue-on-error: ${{ matrix.browser == 'webkit' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install ${{ matrix.browser }}
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Playwright smoke tests
+        run: npx playwright test --project=${{ matrix.browser }}
+      - name: Upload report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ matrix.browser }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
