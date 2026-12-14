@@ -14,8 +14,11 @@ dist/
 *.log
 npm-debug.log*
 
-# Test coverage
+# Test coverage and reports
 coverage/
+playwright-report/
+test-results/
+blob-report/
 
 # Editor and OS files
 .DS_Store
