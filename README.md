@@ -1,16 +1,126 @@
-# code-atlas
+<div align="center">
 
-A local-first platform for project management and learning tracking for independent software development.
+  <!-- Logo -->
+  <img src="public/favicon.svg" width="120" alt="Code Atlas Logo">
 
-Code Atlas helps one person plan, learn for, develop, track and release their own programming projects. It is **not** a coding IDE and **not** a teaching platform: studying happens outside the app, and Code Atlas keeps the plan, the progress and the notes in one calm place. Everything runs in your browser and stays on your device.
+  <!-- Title -->
+  <h1>Code Atlas</h1>
 
-| | |
-| --- | --- |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Kanban board](docs/screenshots/board.png) |
-| ![Roadmap timeline](docs/screenshots/roadmap.png) | ![Learning plan](docs/screenshots/learning.png) |
-| ![Cheat sheet](docs/screenshots/cheatsheet.png) | ![Hebrew, RTL, light theme](docs/screenshots/roadmap-hebrew-light.png) |
+  <!-- Tagline -->
+  <h3>Plan. Learn. Build. Track.</h3>
 
-_Screenshots use a generic sample project._
+  <!-- Description -->
+  <p>
+    A local-first workspace for independent developers.
+    <br>
+    Plan projects, structure your learning, and track your development journey.
+  </p>
+
+  <br>
+
+  <!-- Technology Badges -->
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white">
+
+  <br><br>
+
+  <!-- Project Badges -->
+  <img src="https://img.shields.io/badge/Local--First-181717?style=flat-square">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square">
+  <img src="https://img.shields.io/badge/Contributions-Welcome-brightgreen?style=flat-square">
+
+  <br><br>
+
+<!-- README Navigation -->
+<div align="center">
+  <a href="#features">Features</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#tech-stack">Tech Stack</a> ·
+  <a href="#setup">Installation</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="#license">License</a>
+</div>
+
+<br>
+
+<!-- GitHub Links -->
+<div align="center">
+  <a href="https://github.com/JohnathanOstro/code-atlas/issues">Issues</a> ·
+  <a href="https://github.com/JohnathanOstro/code-atlas/pulls">Pull Requests</a> ·
+  <a href="https://github.com/JohnathanOstro/code-atlas/releases">Releases</a>
+</div>
+
+  <br><br>
+
+  <!-- Hero Image -->
+  <img src="docs/screenshots/dashboard.png" width="95%" alt="Code Atlas Dashboard">
+
+  <sub>Organize your projects, learning and progress in one place.</sub>
+
+</div>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/board.png" width="100%" alt="Kanban Board">
+      <br>
+      <strong>Kanban Board</strong>
+      <br>
+      <sub>Manage tasks and track development progress.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/roadmap.png" width="100%" alt="Roadmap Timeline">
+      <br>
+      <strong>Roadmap</strong>
+      <br>
+      <sub>Plan milestones and visualize project timelines.</sub>
+    </td>
+  </tr>
+
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/learning.png" width="100%" alt="Learning Plan">
+      <br>
+      <strong>Learning Plan</strong>
+      <br>
+      <sub>Organize lessons, resources and study progress.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/cheatsheet.png" width="100%" alt="Cheat Sheets">
+      <br>
+      <strong>Cheat Sheets</strong>
+      <br>
+      <sub>Quick access to programming and CLI references.</sub>
+    </td>
+  </tr>
+
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/roadmap-hebrew-light.png" width="100%" alt="Hebrew Interface">
+      <br>
+      <strong>Localization</strong>
+      <br>
+      <sub>RTL support and multiple interface languages.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/dashboard.png" width="100%" alt="Dashboard">
+      <br>
+      <strong>Dashboard</strong>
+      <br>
+      <sub>A centralized overview of your projects.</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <sub>All screenshots use a generic sample project.</sub>
+</p>
+
+---
 
 ## Features
 
@@ -188,9 +298,9 @@ docs/           format guides and screenshots
 - WebKit on Linux (used in CI) only approximates Safari; test in real Safari before relying on it.
 - The icon editor stores uploaded logos as local data (limit 1 MB).
 
-## Contributing and security
+## Release history
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Release history is in [CHANGELOG.md](CHANGELOG.md).
+See full release history in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
