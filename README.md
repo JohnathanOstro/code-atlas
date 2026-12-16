@@ -19,16 +19,39 @@
   <br>
 
   <!-- Technology Badges -->
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white">
+<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React">
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+<img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite">
 
-  <br><br>
+<br><br>
 
-  <!-- Project Badges -->
-  <img src="https://img.shields.io/badge/Local--First-181717?style=flat-square">
-  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square">
-  <img src="https://img.shields.io/badge/Contributions-Welcome-brightgreen?style=flat-square">
+<!-- Project Badges -->
+<img src="https://img.shields.io/badge/Local--First-181717?style=flat-square" alt="Local First">
+
+<a href="LICENSE">
+  <img src="https://img.shields.io/github/license/JohnathanOstro/code-atlas?style=flat-square" alt="License">
+</a>
+
+<img src="https://img.shields.io/badge/Contributions-Welcome-brightgreen?style=flat-square" alt="Contributions Welcome">
+
+<br><br>
+
+<!-- Repository Badges -->
+<a href="https://github.com/JohnathanOstro/code-atlas/actions">
+  <img src="https://github.com/JohnathanOstro/code-atlas/actions/workflows/ci.yml/badge.svg" alt="CI Status">
+</a>
+
+<a href="https://github.com/JohnathanOstro/code-atlas/stargazers">
+  <img src="https://img.shields.io/github/stars/JohnathanOstro/code-atlas?style=flat-square" alt="GitHub Stars">
+</a>
+
+<a href="https://github.com/JohnathanOstro/code-atlas/forks">
+  <img src="https://img.shields.io/github/forks/JohnathanOstro/code-atlas?style=flat-square" alt="GitHub Forks">
+</a>
+
+<a href="https://github.com/JohnathanOstro/code-atlas/issues">
+  <img src="https://img.shields.io/github/issues/JohnathanOstro/code-atlas?style=flat-square" alt="Open Issues">
+</a>
 
   <br><br>
 
