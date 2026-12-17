@@ -37,20 +37,18 @@
 <br><br>
 
 <!-- Repository Badges -->
-<a href="https://github.com/JohnathanOstro/code-atlas/actions">
-  <img src="https://github.com/JohnathanOstro/code-atlas/actions/workflows/ci.yml/badge.svg" alt="CI Status">
-</a>
+<img src="https://img.shields.io/github/actions/workflow/status/JohnathanOstro/code-atlas/ci.yml?style=flat-square&logo=github&logoColor=white" alt="CI Status">
 
 <a href="https://github.com/JohnathanOstro/code-atlas/stargazers">
-  <img src="https://img.shields.io/github/stars/JohnathanOstro/code-atlas?style=flat-square" alt="GitHub Stars">
+  <img src="https://img.shields.io/github/stars/JohnathanOstro/code-atlas?style=flat-square&logo=github&logoColor=white" alt="GitHub Stars">
 </a>
 
 <a href="https://github.com/JohnathanOstro/code-atlas/forks">
-  <img src="https://img.shields.io/github/forks/JohnathanOstro/code-atlas?style=flat-square" alt="GitHub Forks">
+  <img src="https://img.shields.io/github/forks/JohnathanOstro/code-atlas?style=flat-square&logo=github&logoColor=white" alt="GitHub Forks">
 </a>
 
 <a href="https://github.com/JohnathanOstro/code-atlas/issues">
-  <img src="https://img.shields.io/github/issues/JohnathanOstro/code-atlas?style=flat-square" alt="Open Issues">
+  <img src="https://img.shields.io/github/issues/JohnathanOstro/code-atlas?style=flat-square&logo=github&logoColor=white" alt="Open Issues">
 </a>
 
   <br><br>
