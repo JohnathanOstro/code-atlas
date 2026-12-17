@@ -7,7 +7,7 @@
   <h1>Code Atlas</h1>
 
   <!-- Tagline -->
-  <h3>Plan. Learn. Build. Track.</h3>
+  <h3>Plan. Organize. Build. Track.</h3>
 
   <!-- Description -->
   <p>
