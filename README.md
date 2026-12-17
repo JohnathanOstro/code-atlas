@@ -213,7 +213,7 @@ Private-browsing modes that disable IndexedDB are not supported: the app shows a
 
 - [Node.js](https://nodejs.org/) 20.19 or newer (22 recommended)
 - npm (comes with Node.js)
-- A current Chromium-based browser, Firefox or Safari
+- A current supported browser
 
 ## Setup
 
