@@ -79,7 +79,9 @@
   <img src="docs/screenshots/dashboard.png" width="95%" alt="Code Atlas Dashboard">
 
   <sub>Organize your projects, learning and progress in one place.</sub>
-
+  <sub>
+  Code Atlas is <b>not</b> a code editor or a teaching platform. Learning happens independently; Code Atlas helps you organize your plans, progress and notes. All data stays in your browser, on your device.
+  </sub>
 </div>
 
 ## Screenshots
