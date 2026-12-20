@@ -2,7 +2,25 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] - 2026-15-12
+## [Unreleased]
+
+Planned for **v0.2.1**.
+
+### Added
+
+- **Language-aware date picker.** Dates (task due dates, milestone target dates, planned release dates) are now chosen in Code Atlas's own accessible calendar instead of the browser's native picker, which cannot follow the app's language. In Hebrew the weekend is shown as **Friday and Saturday**, as in Israel (Arabic, whose locale is Saudi Arabia, does the same); in the other languages it is Saturday and Sunday. The first day of the week also follows the language (Sunday for English US, Hebrew and Arabic; Monday for English UK, Deutsch, Français, Italiano and Español).
+- The picker works with the keyboard (arrow keys, Page Up/Down, Home/End, Enter, Escape, mirrored in right-to-left languages), has Today and Clear buttons, and works inside dialogs and side panels.
+- Locale registry entries now define `firstDay` and `weekend` for every language.
+- Tests for the picker (weekend, first day, keyboard, dialogs), the Frozen wording and the wizard, plus a Playwright test for the Hebrew and English weekends.
+
+### Changed
+
+- **"Blocked" is now "Frozen"** everywhere in the interface (status chip, filters, counts, activity history and release summaries) in all eight languages, because "blocked" can sound like you lack access to something. The chip uses a snowflake instead of a lock. Stored data, backups, import files and schemas are **unchanged** (`blocked` and `blockedReason` keep their names), so existing data and files keep working.
+- **New project wizard:** the project type picker was removed from the first step. The type is chosen on the second step, "Type and template".
+- Dates in the interface still follow the selected locale; the stored format is still `YYYY-MM-DD`.
+- README screenshots updated.
+
+## [0.2.0] - 2026-12-15
 
 ### Added
 
@@ -47,5 +65,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - JSON Schemas, templates, format guides and an AI prompt for roadmap and learning-plan files.
 - Automated tests, ESLint, TypeScript checks and a GitHub Actions CI workflow.
 
-[0.2.0]: https://github.com/JohnathanOstro/code-atlas/releases/tag/v0.2.0rc1
+[Unreleased]: https://github.com/JohnathanOstro/code-atlas/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/JohnathanOstro/code-atlas/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/JohnathanOstro/code-atlas/releases/tag/v0.1.0
