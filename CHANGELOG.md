@@ -20,6 +20,11 @@ Planned for **v0.2.1**.
 - Dates in the interface still follow the selected locale; the stored format is still `YYYY-MM-DD`.
 - README screenshots updated.
 
+### Notes
+
+- No change to entity IDs, relationships, import/export behavior, snapshots or schema versions. Existing v0.1.0 projects and backups remain usable.
+- The Arabic, German, French, Italian and Spanish translations have not been reviewed by native speakers yet.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
