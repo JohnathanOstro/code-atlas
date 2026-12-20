@@ -8,6 +8,7 @@ import { Button, IconButton } from '@/components/ui/Button'
 import { EmptyState, Field, ProgressBar } from '@/components/ui/Bits'
 import { useConfirm, useToast } from '@/components/ui/Feedback'
 import { Modal } from '@/components/ui/Modal'
+import { DatePicker } from '@/components/ui/DatePicker'
 import { TaskRow } from '@/components/tasks/TaskParts'
 import { addPrerelease, createRelease, deletePrerelease, deleteRelease, isVersionTaken, suggestPrereleaseVersion, updatePrerelease, updateRelease } from '@/db/releases'
 import { updateTask } from '@/db/tasks'
@@ -41,7 +42,7 @@ function ReleaseDialog({ projectId, open, onClose, onCreated }: { projectId: str
         <Field label={t('release.version')} error={err}><input className="input code" dir="ltr" placeholder="0.1.0" value={f.version} aria-invalid={!!err} onChange={(e) => setF({ ...f, version: e.target.value })} /></Field>
         <Field label={t('release.name')}><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label={t('common.description')} className="col-span-2"><textarea className="input" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
-        <Field label={`${t('release.plannedDate')}${f.plannedDate ? ` · ${formatDate(f.plannedDate)}` : ''}`}><input type="date" className="input" value={f.plannedDate} onChange={(e) => setF({ ...f, plannedDate: e.target.value })} /></Field>
+        <Field label={t('release.plannedDate')}><DatePicker value={f.plannedDate} onChange={(v) => setF({ ...f, plannedDate: v })} /></Field>
         <Field label={t('task.milestone')}><select className="input" value={f.milestoneId} onChange={(e) => setF({ ...f, milestoneId: e.target.value })}><option value="">{t('common.none')}</option>{milestones.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></Field>
       </form>
     </Modal>
@@ -78,7 +79,7 @@ function PrereleaseDialog({ release, siblings, value, copyDefault, onClose }: { 
         <Field label={t('common.type')}><select className="input" value={f.kind} onChange={(e) => { const k = e.target.value as PrereleaseKind; setF({ ...f, kind: k, version: isNew ? suggestPrereleaseVersion(release.version, k, siblings) : f.version }) }}>{PRERELEASE_KINDS.map((k) => <option key={k} value={k}>{t(`prerelease.${k}`)}</option>)}</select></Field>
         <Field label={t('release.versionLabel')} error={err}><input className="input code" dir="ltr" value={f.version} aria-invalid={!!err} onChange={(e) => setF({ ...f, version: e.target.value })} /></Field>
         {!isNew && <Field label={t('common.status')}><select className="input" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value as ReleaseStatus })}>{RELEASE_STATUSES.map((s) => <option key={s} value={s}>{t(`releaseStatus.${s}`)}</option>)}</select></Field>}
-        <Field label={`${t('release.plannedDate')}${f.plannedDate ? ` · ${formatDate(f.plannedDate)}` : ''}`}><input type="date" className="input" value={f.plannedDate} onChange={(e) => setF({ ...f, plannedDate: e.target.value })} /></Field>
+        <Field label={t('release.plannedDate')}><DatePicker value={f.plannedDate} onChange={(v) => setF({ ...f, plannedDate: v })} /></Field>
         <Field label={t('common.notes')} className="col-span-2"><textarea className="input" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>
         {isNew ? <label className="check col-span-2"><input type="checkbox" checked={f.copy} onChange={(e) => setF({ ...f, copy: e.target.checked })} />{t('release.copyChecklist')}</label>
           : <div className="col-span-2"><span className="label">{t('release.checklist')}</span><ChecklistEditor items={list} onChange={setList} /></div>}
@@ -129,7 +130,7 @@ function ReleasePanel({ id, projectId, onClose }: { id: string | null; projectId
             <Field label={t('release.name')}><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
             <Field label={t('common.description')} className="col-span-2"><textarea className="input" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
             <Field label={t('common.status')}><select className="input" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value as ReleaseStatus })}>{RELEASE_STATUSES.map((s) => <option key={s} value={s}>{t(`releaseStatus.${s}`)}</option>)}</select></Field>
-            <Field label={`${t('release.plannedDate')}${f.plannedDate ? ` · ${formatDate(f.plannedDate)}` : ''}`}><input type="date" className="input" value={f.plannedDate} onChange={(e) => setF({ ...f, plannedDate: e.target.value })} /></Field>
+            <Field label={t('release.plannedDate')}><DatePicker value={f.plannedDate} onChange={(v) => setF({ ...f, plannedDate: v })} /></Field>
             <Field label={t('task.milestone')}><select className="input" value={f.milestoneId} onChange={(e) => setF({ ...f, milestoneId: e.target.value })}><option value="">{t('common.none')}</option>{milestones.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></Field>
             <div><span className="label">{t('release.releasedAt')}</span><p className="flex h-9 items-center">{release.releasedAt ? formatDateTime(release.releasedAt, i18n.language) : '—'}</p></div>
             <p className="small muted col-span-2">{t('release.manualHint')}</p>

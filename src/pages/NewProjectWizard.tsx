@@ -143,10 +143,7 @@ export default function NewProjectWizard() {
             <Field label={`${t('project.name')} *`} error={errors.name}><input className="input" data-autofocus value={d.name} aria-invalid={!!errors.name} onChange={(e) => set({ name: e.target.value })} /></Field>
             <Field label={t('common.description')}><textarea className="input" value={d.description} onChange={(e) => set({ description: e.target.value })} /></Field>
             <Field label={t('project.goal')}><input className="input" value={d.goal} onChange={(e) => set({ goal: e.target.value })} /></Field>
-            <div className="grid grid-cols-2 gap-3">
-              <Field label={t('project.type')}><select className="input" value={d.type} onChange={(e) => set({ type: e.target.value as ProjectType })}>{PROJECT_TYPES.map((x) => <option key={x} value={x}>{t(`projectType.${x}`)}</option>)}</select></Field>
-              <Field label={t('project.accent')}><input type="color" className="input p-1" value={d.accent} onChange={(e) => set({ accent: e.target.value })} /></Field>
-            </div>
+            <Field label={t('project.accent')} className="max-w-48"><input type="color" className="input p-1" value={d.accent} onChange={(e) => set({ accent: e.target.value })} /></Field>
             <div><span className="label">{t('project.icon')}</span><IconEditor name={d.name || '?'} value={d.icon} onChange={(icon) => set({ icon })} /></div>
           </div>
         )}

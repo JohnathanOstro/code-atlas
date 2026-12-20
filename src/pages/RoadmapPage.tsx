@@ -9,6 +9,7 @@ import { Button, IconButton } from '@/components/ui/Button'
 import { BlockedChip, EmptyState, Field, OverdueChip, PriorityChip, ProgressBar, Tabs } from '@/components/ui/Bits'
 import { useConfirm, useToast } from '@/components/ui/Feedback'
 import { Modal } from '@/components/ui/Modal'
+import { DatePicker } from '@/components/ui/DatePicker'
 import { TaskRow } from '@/components/tasks/TaskParts'
 import { ROADMAP_TEMPLATES } from '@/content/roadmapTemplates'
 import { addMilestone, applyRoadmapImport, applyRoadmapTemplate, deleteMilestone, exportRoadmapFile, moveMilestone, parseRoadmapText, previewRoadmapImport, updateMilestone, type RoadmapImportMode } from '@/db/roadmap'
@@ -47,7 +48,7 @@ function MilestoneDialog({ projectId, value, onClose }: { projectId: string; val
       <form id="ms-form" onSubmit={submit} className="space-y-3 pt-2">
         <Field label={t('common.title')} error={err}><input className="input" value={f.title} aria-invalid={!!err} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field>
         <Field label={t('common.description')}><textarea className="input" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
-        <Field label={`${t('roadmap.targetDate')}${f.targetDate ? ` · ${formatDate(f.targetDate)}` : ''}`}><input type="date" className="input" value={f.targetDate} onChange={(e) => setF({ ...f, targetDate: e.target.value })} /></Field>
+        <Field label={t('roadmap.targetDate')}><DatePicker value={f.targetDate} onChange={(v) => setF({ ...f, targetDate: v })} /></Field>
       </form>
     </Modal>
   )
