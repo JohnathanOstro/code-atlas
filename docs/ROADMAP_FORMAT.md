@@ -40,7 +40,7 @@ Code Atlas imports roadmaps from **JSON** or **CSV**. Every file is validated an
 | `tasks[].priority` | no | `low`, `normal`, `high` or `critical`. Defaults to `normal` for imported tasks. |
 | `tasks[].dueDate` | no | Date only, `YYYY-MM-DD`. |
 | `tasks[].tags` | no | Array of strings. |
-| `tasks[].description`, `note`, `blocked`, `blockedReason` | no | |
+| `tasks[].description`, `note`, `blocked`, `blockedReason` | no | A task with `blocked: true` is shown as **Frozen** in the app. The field names stay `blocked` and `blockedReason`. |
 
 IDs must be unique across the whole file. If an ID already belongs to a task in *another* project, the imported task receives a new ID (the preview tells you).
 
