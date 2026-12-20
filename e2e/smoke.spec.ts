@@ -16,6 +16,12 @@ async function closeTaskPanel(page: Page) {
   await expect(page.getByRole('dialog')).toHaveCount(0)
 }
 
+async function addTask(page: Page, title: string) {
+  await page.getByRole('button', { name: 'Add task' }).first().click()
+  await page.getByLabel('Title', { exact: true }).fill(title)
+  await page.getByRole('dialog').getByRole('button', { name: 'Add task' }).click()
+}
+
 async function chooseLanguage(page: Page, label: string | RegExp) {
   await page.getByRole('button', { name: /^(Language|שפה|اللغة|Sprache|Langue|Lingua|Idioma):/ }).click()
   await page.getByRole('menuitemradio', { name: label }).click()
@@ -143,17 +149,19 @@ test.describe('languages, direction and dates', () => {
   test('dates follow the selected locale while storage stays YYYY-MM-DD', async ({ page }) => {
     await createProject(page, 'Date sample')
     await page.getByRole('navigation', { name: 'Project sections' }).getByRole('link', { name: 'Tasks' }).click()
-    await page.getByRole('button', { name: 'Add task' }).first().click()
-    await page.getByLabel('Title', { exact: true }).fill('Dated task')
-    await page.getByRole('dialog').getByRole('button', { name: 'Add task' }).click()
-    await page.getByRole('dialog').getByLabel('Due date').fill('2030-03-05') // the task panel opens after creating a task
-    await page.getByRole('dialog').getByRole('button', { name: 'Save changes' }).click()
+    await addTask(page, 'Dated task') // the task panel opens after creating a task
+    await page.getByRole('dialog', { name: 'Task details' }).getByLabel('Due date').click()
+    const day = page.getByRole('dialog', { name: 'Calendar' }).locator('[data-date$="-15"]')
+    const iso = (await day.getAttribute('data-date'))!
+    const [y, m, d] = iso.split('-')
+    await day.click()
+    await page.getByRole('dialog', { name: 'Task details' }).getByRole('button', { name: 'Save changes' }).click()
     await closeTaskPanel(page)
-    await expect(page.getByText('03/05/2030').first()).toBeVisible() // en-US: month/day/year
+    await expect(page.getByText(`${m}/${d}/${y}`).first()).toBeVisible() // en-US: month/day/year
     await chooseLanguage(page, 'English (UK)')
-    await expect(page.getByText('05/03/2030').first()).toBeVisible()
+    await expect(page.getByText(`${d}/${m}/${y}`).first()).toBeVisible()
     await chooseLanguage(page, 'Deutsch')
-    await expect(page.getByText('05.03.2030').first()).toBeVisible()
+    await expect(page.getByText(`${d}.${m}.${y}`).first()).toBeVisible()
     const stored = await page.evaluate(
       () => new Promise<string | null>((resolve) => {
         const open = indexedDB.open('code-atlas')
@@ -163,7 +171,26 @@ test.describe('languages, direction and dates', () => {
         }
       }),
     )
-    expect(stored).toBe('2030-03-05')
+    expect(stored).toBe(iso)
+  })
+
+  test('the date picker has a Friday–Saturday weekend in Hebrew and Saturday–Sunday in English (US)', async ({ page }) => {
+    await createProject(page, 'Weekend sample')
+    await addTask(page, 'Weekend task')
+    const flags = (name: string) => page.getByRole('dialog', { name }).locator('[role=columnheader]').evaluateAll((els) => els.map((e) => e.getAttribute('data-weekend')))
+    await page.getByRole('dialog', { name: 'Task details' }).getByLabel('Due date').click()
+    expect(await flags('Calendar')).toEqual(['true', 'false', 'false', 'false', 'false', 'false', 'true'])
+    await page.keyboard.press('Escape') // calendar
+    await closeTaskPanel(page)
+
+    await chooseLanguage(page, 'עברית')
+    await page.getByRole('button', { name: 'Weekend task', exact: true }).click()
+    await page.getByRole('dialog', { name: 'פרטי משימה' }).getByLabel('תאריך יעד').click()
+    expect(await flags('לוח שנה')).toEqual(['false', 'false', 'false', 'false', 'false', 'true', 'true'])
+    const heads = page.getByRole('dialog', { name: 'לוח שנה' }).locator('[role=columnheader]')
+    await expect(heads.nth(0)).toHaveAttribute('aria-label', /ראשון/)
+    await expect(heads.nth(5)).toHaveAttribute('aria-label', /שישי/)
+    await expect(heads.nth(6)).toHaveAttribute('aria-label', /שבת/)
   })
 
   test('the language menu is keyboard operable', async ({ page }) => {
