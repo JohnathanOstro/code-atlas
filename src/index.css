@@ -158,6 +158,14 @@
   .task-card .card-actions { opacity: 0; }
   .task-card:hover .card-actions, .task-card:focus-within .card-actions { opacity: 1; }
 
+  .datepicker { position: fixed; z-index: 60; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.3); }
+  .dp-head { text-align: center; font-size: 12px; line-height: 28px; color: var(--muted-text); }
+  .dp-head[data-weekend='true'] { color: var(--primary); font-weight: 600; }
+  .dp-day { width: 100%; height: 34px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--text); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .dp-day[data-weekend='true'] { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+  .dp-day:hover { background: color-mix(in srgb, var(--text) 12%, transparent); }
+  .dp-day[data-today='true'] { border-color: var(--primary); }
+  .dp-day[aria-pressed='true'] { background: var(--btn-primary-bg); color: var(--btn-primary-text); font-weight: 600; }
   .skeleton { background: var(--elevated); border-radius: 8px; animation: pulse 1.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.55; } }
   .code-block { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; overflow-x: auto; white-space: pre; }
