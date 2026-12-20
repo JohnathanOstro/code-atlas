@@ -33,7 +33,7 @@ Keep changes focused: one idea per commit and per pull request, with a clear mes
 
 - **Local-first.** Do not add a backend, accounts, cloud sync, analytics, GitHub API access or runtime font loading. User data never leaves the browser.
 - **One canonical task.** Kanban, Roadmap, Learning and Releases all work on the same task record. Never copy task data into another structure; link by ID.
-- **Dates.** Due, target and planned dates are date-only `YYYY-MM-DD` strings and are never converted to UTC. Activity timestamps are ISO UTC. Always show them through `formatDate` and `formatDateTime` in `src/lib/dates.ts`, so they follow the selected locale.
+- **Dates.** Due, target and planned dates are date-only `YYYY-MM-DD` strings and are never converted to UTC. Activity timestamps are ISO UTC. Always show them through `formatDate` and `formatDateTime` in `src/lib/dates.ts`, so they follow the selected locale. Pick dates with the `DatePicker` component (not `<input type="date">`), which knows each language's first day of the week and weekend; set them in `src/i18n/locales.ts` when adding a language.
 - **Change data through `src/db/`.** Services there enforce task rules, write activity events and keep imports atomic. UI code should not write to Dexie tables directly for those entities.
 - **Imports must be atomic.** Validate first, preview, snapshot before Replace, and leave existing data unchanged on failure.
 - **Never execute cheat sheet commands.** They are displayed and copied only.
