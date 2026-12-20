@@ -18,7 +18,7 @@ A clear description of the problem.
 **Environment**
 - Browser and version:
 - Operating system:
-- Interface language (English / Hebrew):
+- Interface language:
 - Code Atlas version or commit:
 
 **Extra context**
