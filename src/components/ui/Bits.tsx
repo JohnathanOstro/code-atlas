@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { AlertTriangle, Check, Clock, Copy, Lock, type LucideIcon } from 'lucide-react'
+import { AlertTriangle, Check, Clock, Copy, Snowflake, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cx, copyText } from '@/lib/utils'
 import type { Priority, TaskStatus } from '@/domain/schemas'
@@ -28,7 +28,7 @@ export function BlockedChip({ reason }: { reason?: string }) {
   const { t } = useTranslation()
   return (
     <span className="chip chip-blocked" title={reason || undefined}>
-      <Lock size={12} aria-hidden />
+      <Snowflake size={12} aria-hidden />
       {t('task.blocked')}
     </span>
   )

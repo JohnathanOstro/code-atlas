@@ -49,6 +49,7 @@ export function Modal({ open, onClose, title, children, footer, variant = 'cente
 
     const onKey = (e: KeyboardEvent) => {
       if (stack[stack.length - 1] !== token) return
+      if ((e.target as Element | null)?.closest?.('[data-popup]')) return // e.g. the date picker handles its own keys
       if (e.key === 'Escape') {
         e.preventDefault()
         e.stopPropagation()
