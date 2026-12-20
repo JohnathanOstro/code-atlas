@@ -1,7 +1,7 @@
 export default {
   'task.add': 'Add task', 'task.addHint': 'New tasks start in To do with Low priority, no due date and no tags. You can change all of that afterwards.',
-  'task.created': 'Task added.', 'task.saved': 'Task saved.', 'task.details': 'Task details', 'task.blocked': 'Blocked', 'task.overdue': 'Overdue',
-  'task.markBlocked': 'This task is blocked', 'task.blockedReason': 'Reason', 'task.completedNotBlocked': 'Completing a task clears its blocked state. The block stays in the history.',
+  'task.created': 'Task added.', 'task.saved': 'Task saved.', 'task.details': 'Task details', 'task.blocked': 'Frozen', 'task.overdue': 'Overdue',
+  'task.markBlocked': 'This task is frozen', 'task.blockedReason': 'Reason', 'task.completedNotBlocked': 'Completing a task unfreezes it. The freeze stays in the history.',
   'task.lesson': 'Lesson', 'task.milestone': 'Milestone', 'task.release': 'Release', 'task.note': 'Short note', 'task.links': 'External links',
   'task.linksHint': 'One web address per line.', 'task.badLink': '“{{url}}” is not a valid web address. Use a full URL such as https://example.com.',
   'task.history': 'Activity history', 'task.noHistory': 'No activity yet.', 'task.moveToTrash': 'Move to Trash', 'task.movedToTrash': 'Task moved to Trash.',
@@ -9,19 +9,19 @@ export default {
 
   'tasks.search': 'Search by title, description or tag', 'tasks.filters': 'Filters', 'tasks.clearFilters': 'Clear all filters', 'tasks.sort': 'Sort by',
   'tasks.sort.priority': 'Priority', 'tasks.sort.due': 'Due date', 'tasks.sort.created': 'Creation date',
-  'tasks.quick.blocked': 'Blocked', 'tasks.quick.noDue': 'No due date', 'tasks.quick.lesson': 'Linked to a lesson',
+  'tasks.quick.blocked': 'Frozen', 'tasks.quick.noDue': 'No due date', 'tasks.quick.lesson': 'Linked to a lesson',
   'tasks.due.overdue': 'Overdue', 'tasks.due.today': 'Due today', 'tasks.due.week': 'Next 7 days', 'tasks.due.has': 'Has a due date', 'tasks.due.none': 'No due date',
-  'tasks.blockedOnly': 'Blocked only', 'tasks.notBlocked': 'Not blocked', 'tasks.anyLesson': 'Any lesson', 'tasks.count': 'Showing {{shown}} of {{total}}',
+  'tasks.blockedOnly': 'Frozen only', 'tasks.notBlocked': 'Not frozen', 'tasks.anyLesson': 'Any lesson', 'tasks.count': 'Showing {{shown}} of {{total}}',
   'tasks.empty': 'No tasks yet', 'tasks.noMatch': 'No tasks match these filters',
 
   'activity.task.created': 'was created', 'activity.task.status_changed': 'moved from {{from}} to {{to}}', 'activity.task.priority_changed': 'priority changed from {{from}} to {{to}}',
-  'activity.task.blocked': 'was blocked', 'activity.task.unblocked': 'was unblocked', 'activity.task.completed': 'was completed', 'activity.task.reopened': 'was reopened',
+  'activity.task.blocked': 'was frozen', 'activity.task.unblocked': 'was unfrozen', 'activity.task.completed': 'was completed', 'activity.task.reopened': 'was reopened',
   'activity.lesson.session_started': 'learning session started', 'activity.lesson.session_finished': 'learning session finished ({{outcome}})',
   'activity.release.created': 'release {{version}} created', 'activity.release.status_changed': 'release {{version}} changed from {{from}} to {{to}}',
   'lessonOutcome.complete': 'lesson complete', 'lessonOutcome.needs_review': 'needs review', 'lessonOutcome.in_progress': 'still in progress',
 
   'overview.details': 'Project details', 'overview.status': 'Status and progress', 'overview.progress': 'Project progress', 'overview.board': 'Board',
-  'overview.count.open': 'Open', 'overview.count.blocked': 'Blocked', 'overview.count.completed': 'Completed', 'overview.activeMilestone': 'Active milestone',
+  'overview.count.open': 'Open', 'overview.count.blocked': 'Frozen', 'overview.count.completed': 'Completed', 'overview.activeMilestone': 'Active milestone',
   'overview.nextAction': 'Next action', 'overview.suggested': 'Suggestion: {{title}}', 'overview.dueToday': 'Due today', 'overview.dueTodayEmpty': 'Nothing is due today.',
   'overview.recentNotes': 'Recent notes', 'overview.allNotes': 'All notes', 'overview.noNotes': 'No notes yet', 'overview.activity': 'Recent activity', 'overview.noActivity': 'Nothing has happened yet.',
 
@@ -59,7 +59,7 @@ export default {
   'release.new': 'New release', 'release.title': 'Release', 'release.version': 'Version', 'release.name': 'Name', 'release.plannedDate': 'Planned release date',
   'release.releasedAt': 'Released at', 'release.versionTaken': 'This version already exists in the project.', 'release.versionLabel': 'Version label',
   'release.manualHint': 'Releases are only marked as released when you change the status yourself. Completing tasks or checklist items never publishes a release.',
-  'release.linkedTasks': 'Linked tasks', 'release.taskCounts': 'Linked task counts', 'release.taskSummary': '{{open}} open · {{completed}} completed · {{blocked}} blocked',
+  'release.linkedTasks': 'Linked tasks', 'release.taskCounts': 'Linked task counts', 'release.taskSummary': '{{open}} open · {{completed}} completed · {{blocked}} frozen',
   'release.linkTask': 'Link a task…', 'release.unlink': 'Unlink task', 'release.checklist': 'Checklist', 'release.prereleases': 'Prereleases',
   'release.addPrerelease': 'Add prerelease', 'release.editPrerelease': 'Edit prerelease', 'release.copyChecklist': 'Start with a copy of the release checklist',
   'release.noPrereleases': 'No prereleases yet.', 'release.prereleaseCount': 'Prereleases: {{count}}', 'release.deletePrerelease': 'Delete this prerelease?',

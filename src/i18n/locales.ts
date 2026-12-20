@@ -25,6 +25,10 @@ export interface LocaleInfo {
   /** BCP 47 tag used with Intl for dates, times and relative times. */
   intl: string
   dir: 'ltr' | 'rtl'
+  /** First day of the week in calendars: 0 = Sunday … 6 = Saturday. */
+  firstDay: number
+  /** Weekend days, 0 = Sunday … 6 = Saturday (Friday and Saturday in Israel and Saudi Arabia). */
+  weekend: number[]
   /** Language name written in that language. */
   name: string
   /** Shown in brackets only to tell regional variants apart. */
@@ -34,15 +38,15 @@ export interface LocaleInfo {
 }
 
 export const LOCALES: LocaleInfo[] = [
-  { id: 'he', language: 'he', intl: 'he-IL', dir: 'rtl', name: 'עברית', flag: ilFlag },
+  { id: 'he', language: 'he', intl: 'he-IL', dir: 'rtl', firstDay: 0, weekend: [5, 6], name: 'עברית', flag: ilFlag },
   // Arabic: Gregorian calendar and Latin digits so dates match the rest of the interface (ar-SA defaults to the Hijri calendar).
-  { id: 'ar', language: 'ar', intl: 'ar-SA-u-ca-gregory-nu-latn', dir: 'rtl', name: 'العربية', flag: saFlag },
-  { id: 'en-US', language: 'en', region: 'US', intl: 'en-US', dir: 'ltr', name: 'English', variant: 'US', flag: usFlag },
-  { id: 'en-GB', language: 'en', region: 'GB', intl: 'en-GB', dir: 'ltr', name: 'English', variant: 'UK', flag: gbFlag },
-  { id: 'de', language: 'de', intl: 'de-DE', dir: 'ltr', name: 'Deutsch', flag: deFlag },
-  { id: 'fr', language: 'fr', intl: 'fr-FR', dir: 'ltr', name: 'Français', flag: frFlag },
-  { id: 'it', language: 'it', intl: 'it-IT', dir: 'ltr', name: 'Italiano', flag: itFlag },
-  { id: 'es', language: 'es', intl: 'es-ES', dir: 'ltr', name: 'Español', flag: esFlag },
+  { id: 'ar', language: 'ar', intl: 'ar-SA-u-ca-gregory-nu-latn', dir: 'rtl', firstDay: 0, weekend: [5, 6], name: 'العربية', flag: saFlag },
+  { id: 'en-US', language: 'en', region: 'US', intl: 'en-US', dir: 'ltr', firstDay: 0, weekend: [0, 6], name: 'English', variant: 'US', flag: usFlag },
+  { id: 'en-GB', language: 'en', region: 'GB', intl: 'en-GB', dir: 'ltr', firstDay: 1, weekend: [0, 6], name: 'English', variant: 'UK', flag: gbFlag },
+  { id: 'de', language: 'de', intl: 'de-DE', dir: 'ltr', firstDay: 1, weekend: [0, 6], name: 'Deutsch', flag: deFlag },
+  { id: 'fr', language: 'fr', intl: 'fr-FR', dir: 'ltr', firstDay: 1, weekend: [0, 6], name: 'Français', flag: frFlag },
+  { id: 'it', language: 'it', intl: 'it-IT', dir: 'ltr', firstDay: 1, weekend: [0, 6], name: 'Italiano', flag: itFlag },
+  { id: 'es', language: 'es', intl: 'es-ES', dir: 'ltr', firstDay: 1, weekend: [0, 6], name: 'Español', flag: esFlag },
 ]
 
 export const DEFAULT_LOCALE: LocaleId = 'en-US'

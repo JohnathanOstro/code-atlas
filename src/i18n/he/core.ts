@@ -24,8 +24,8 @@ export default {
 
   'dashboard.recent': 'נפתחו לאחרונה', 'dashboard.summary': 'סיכום בין הפרויקטים', 'dashboard.empty': 'עדיין אין פרויקטים',
   'dashboard.emptyHint': 'צרו את הפרויקט הראשון כדי להתחיל לתכנן, ללמוד ולעקוב.', 'dashboard.noDescription': 'עדיין אין תיאור.',
-  'dashboard.neverOpened': 'טרם נפתח', 'dashboard.openBlocked': '{{open}} פתוחות · {{blocked}} חסומות',
-  'dashboard.stat.projects': 'פרויקטים', 'dashboard.stat.open': 'משימות פתוחות', 'dashboard.stat.blocked': 'משימות חסומות', 'dashboard.stat.today': 'לביצוע היום',
+  'dashboard.neverOpened': 'טרם נפתח', 'dashboard.openBlocked': '{{open}} פתוחות · {{blocked}} מוקפאות',
+  'dashboard.stat.projects': 'פרויקטים', 'dashboard.stat.open': 'משימות פתוחות', 'dashboard.stat.blocked': 'משימות מוקפאות', 'dashboard.stat.today': 'לביצוע היום',
   'archive.empty': 'הארכיון ריק', 'archive.hint': 'פרויקטים בארכיון שומרים את כל הנתונים וניתן לשחזר אותם בכל עת.',
 
   'project.new': 'פרויקט חדש', 'project.name': 'שם הפרויקט', 'project.type': 'סוג הפרויקט', 'project.goal': 'מטרה', 'project.icon': 'סמל',

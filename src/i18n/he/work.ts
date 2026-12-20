@@ -1,7 +1,7 @@
 export default {
   'task.add': 'הוספת משימה', 'task.addHint': 'משימות חדשות מתחילות ב״לביצוע״ בעדיפות נמוכה, בלי תאריך יעד ובלי תגיות. אפשר לשנות הכול אחר כך.',
-  'task.created': 'המשימה נוספה.', 'task.saved': 'המשימה נשמרה.', 'task.details': 'פרטי משימה', 'task.blocked': 'חסומה', 'task.overdue': 'באיחור',
-  'task.markBlocked': 'המשימה הזו חסומה', 'task.blockedReason': 'סיבה', 'task.completedNotBlocked': 'השלמת משימה מסירה ממנה את מצב החסימה. החסימה נשמרת בהיסטוריה.',
+  'task.created': 'המשימה נוספה.', 'task.saved': 'המשימה נשמרה.', 'task.details': 'פרטי משימה', 'task.blocked': 'מוקפאת', 'task.overdue': 'באיחור',
+  'task.markBlocked': 'המשימה הזו מוקפאת', 'task.blockedReason': 'סיבה', 'task.completedNotBlocked': 'השלמת משימה מבטלת את ההקפאה שלה. ההקפאה נשמרת בהיסטוריה.',
   'task.lesson': 'שיעור', 'task.milestone': 'אבן דרך', 'task.release': 'גרסה', 'task.note': 'הערה קצרה', 'task.links': 'קישורים חיצוניים',
   'task.linksHint': 'כתובת אינטרנט אחת בכל שורה.', 'task.badLink': '“{{url}}” אינה כתובת אינטרנט תקינה. השתמשו בכתובת מלאה, למשל https://example.com.',
   'task.history': 'היסטוריית פעילות', 'task.noHistory': 'עדיין אין פעילות.', 'task.moveToTrash': 'העברה לסל המחזור', 'task.movedToTrash': 'המשימה הועברה לסל המחזור.',
@@ -9,19 +9,19 @@ export default {
 
   'tasks.search': 'חיפוש לפי כותרת, תיאור או תגית', 'tasks.filters': 'מסננים', 'tasks.clearFilters': 'ניקוי כל המסננים', 'tasks.sort': 'מיון לפי',
   'tasks.sort.priority': 'עדיפות', 'tasks.sort.due': 'תאריך יעד', 'tasks.sort.created': 'תאריך יצירה',
-  'tasks.quick.blocked': 'חסומות', 'tasks.quick.noDue': 'ללא תאריך יעד', 'tasks.quick.lesson': 'מקושרות לשיעור',
+  'tasks.quick.blocked': 'מוקפאות', 'tasks.quick.noDue': 'ללא תאריך יעד', 'tasks.quick.lesson': 'מקושרות לשיעור',
   'tasks.due.overdue': 'באיחור', 'tasks.due.today': 'לביצוע היום', 'tasks.due.week': '7 הימים הקרובים', 'tasks.due.has': 'יש תאריך יעד', 'tasks.due.none': 'ללא תאריך יעד',
-  'tasks.blockedOnly': 'חסומות בלבד', 'tasks.notBlocked': 'לא חסומות', 'tasks.anyLesson': 'כל שיעור', 'tasks.count': 'מוצגות {{shown}} מתוך {{total}}',
+  'tasks.blockedOnly': 'מוקפאות בלבד', 'tasks.notBlocked': 'לא מוקפאות', 'tasks.anyLesson': 'כל שיעור', 'tasks.count': 'מוצגות {{shown}} מתוך {{total}}',
   'tasks.empty': 'עדיין אין משימות', 'tasks.noMatch': 'אין משימות שתואמות למסננים',
 
   'activity.task.created': 'נוצרה', 'activity.task.status_changed': 'עברה מ-{{from}} אל {{to}}', 'activity.task.priority_changed': 'העדיפות שונתה מ-{{from}} ל-{{to}}',
-  'activity.task.blocked': 'נחסמה', 'activity.task.unblocked': 'החסימה הוסרה', 'activity.task.completed': 'הושלמה', 'activity.task.reopened': 'נפתחה מחדש',
+  'activity.task.blocked': 'הוקפאה', 'activity.task.unblocked': 'ההקפאה בוטלה', 'activity.task.completed': 'הושלמה', 'activity.task.reopened': 'נפתחה מחדש',
   'activity.lesson.session_started': 'מפגש למידה התחיל', 'activity.lesson.session_finished': 'מפגש למידה הסתיים ({{outcome}})',
   'activity.release.created': 'הגרסה {{version}} נוצרה', 'activity.release.status_changed': 'הגרסה {{version}} עברה מ-{{from}} אל {{to}}',
   'lessonOutcome.complete': 'השיעור הושלם', 'lessonOutcome.needs_review': 'דורש חזרה', 'lessonOutcome.in_progress': 'עדיין בתהליך',
 
   'overview.details': 'פרטי הפרויקט', 'overview.status': 'סטטוס והתקדמות', 'overview.progress': 'התקדמות הפרויקט', 'overview.board': 'לוח',
-  'overview.count.open': 'פתוחות', 'overview.count.blocked': 'חסומות', 'overview.count.completed': 'הושלמו', 'overview.activeMilestone': 'אבן דרך פעילה',
+  'overview.count.open': 'פתוחות', 'overview.count.blocked': 'מוקפאות', 'overview.count.completed': 'הושלמו', 'overview.activeMilestone': 'אבן דרך פעילה',
   'overview.nextAction': 'הפעולה הבאה', 'overview.suggested': 'הצעה: {{title}}', 'overview.dueToday': 'לביצוע היום', 'overview.dueTodayEmpty': 'אין משימות ליום הזה.',
   'overview.recentNotes': 'הערות אחרונות', 'overview.allNotes': 'כל ההערות', 'overview.noNotes': 'עדיין אין הערות', 'overview.activity': 'פעילות אחרונה', 'overview.noActivity': 'עוד לא קרה כלום.',
 
@@ -59,7 +59,7 @@ export default {
   'release.new': 'גרסה חדשה', 'release.title': 'גרסה', 'release.version': 'מספר גרסה', 'release.name': 'שם', 'release.plannedDate': 'תאריך שחרור מתוכנן',
   'release.releasedAt': 'שוחררה ב', 'release.versionTaken': 'מספר הגרסה הזה כבר קיים בפרויקט.', 'release.versionLabel': 'תווית גרסה',
   'release.manualHint': 'גרסה מסומנת כמשוחררת רק כשאתם משנים את הסטטוס בעצמכם. השלמת משימות או פריטי רשימת בדיקה לעולם לא מפרסמת גרסה.',
-  'release.linkedTasks': 'משימות מקושרות', 'release.taskCounts': 'ספירת משימות מקושרות', 'release.taskSummary': '{{open}} פתוחות · {{completed}} הושלמו · {{blocked}} חסומות',
+  'release.linkedTasks': 'משימות מקושרות', 'release.taskCounts': 'ספירת משימות מקושרות', 'release.taskSummary': '{{open}} פתוחות · {{completed}} הושלמו · {{blocked}} מוקפאות',
   'release.linkTask': 'קישור משימה…', 'release.unlink': 'ניתוק משימה', 'release.checklist': 'רשימת בדיקה', 'release.prereleases': 'גרסאות מקדימות',
   'release.addPrerelease': 'הוספת גרסה מקדימה', 'release.editPrerelease': 'עריכת גרסה מקדימה', 'release.copyChecklist': 'להתחיל מעותק של רשימת הבדיקה של הגרסה',
   'release.noPrereleases': 'עדיין אין גרסאות מקדימות.', 'release.prereleaseCount': 'גרסאות מקדימות: {{count}}', 'release.deletePrerelease': 'למחוק את הגרסה המקדימה?',

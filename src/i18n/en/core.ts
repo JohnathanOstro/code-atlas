@@ -24,8 +24,8 @@ export default {
 
   'dashboard.recent': 'Recently opened', 'dashboard.summary': 'Summary across projects', 'dashboard.empty': 'No projects yet',
   'dashboard.emptyHint': 'Create your first project to start planning, learning and tracking.', 'dashboard.noDescription': 'No description yet.',
-  'dashboard.neverOpened': 'Never opened', 'dashboard.openBlocked': '{{open}} open · {{blocked}} blocked',
-  'dashboard.stat.projects': 'Projects', 'dashboard.stat.open': 'Open tasks', 'dashboard.stat.blocked': 'Blocked tasks', 'dashboard.stat.today': 'Due today',
+  'dashboard.neverOpened': 'Never opened', 'dashboard.openBlocked': '{{open}} open · {{blocked}} frozen',
+  'dashboard.stat.projects': 'Projects', 'dashboard.stat.open': 'Open tasks', 'dashboard.stat.blocked': 'Frozen tasks', 'dashboard.stat.today': 'Due today',
   'archive.empty': 'The archive is empty', 'archive.hint': 'Archived projects keep all their data and can be restored at any time.',
 
   'project.new': 'New project', 'project.name': 'Project name', 'project.type': 'Project type', 'project.goal': 'Goal', 'project.icon': 'Icon',
