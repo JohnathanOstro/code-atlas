@@ -146,7 +146,7 @@
 ## Features
 
 - **Projects** – a project sidebar, archive, trash, a six-step creation wizard with draft preservation, icons (upload, initials, bundled built-in icons or a generated default), and per-project settings. Every project is fully independent.
-- **Tasks** – one canonical task shared by the Kanban board, Roadmap, Learning plan and Releases. Three Kanban columns (To do, In progress, Completed) with drag and drop **and** keyboard controls, priorities sorted inside each column, blocked state, overdue indicator, tags, links, notes, activity history, filters and sorting.
+- **Tasks** – one canonical task shared by the Kanban board, Roadmap, Learning plan and Releases. Three Kanban columns (To do, In progress, Completed) with drag and drop **and** keyboard controls, priorities sorted inside each column, frozen state, overdue indicator, tags, links, notes, activity history, filters and sorting.
 - **Roadmap** – milestones and tasks in Timeline and Table views. Create by hand, import JSON or CSV, or apply a premade template. Imports are validated and previewed; **Merge** preserves existing progress, **Replace** takes a local snapshot first.
 - **Learning** – a numbered lesson plan with topics, resources, exercises, confidence, estimates and study sessions (start and finish). Import and export as JSON.
 - **Notes** – typed notes (technical decision, problem and solution, research, idea, …) with automatic local saving.
@@ -182,6 +182,8 @@ Identifiers follow ISO 639-1 (language), ISO 3166-1 alpha-2 (region) and BCP 47 
 - Activity timestamps are stored as full ISO UTC strings and displayed in the selected locale and your device's local time zone.
 - "Due today" uses your device's local calendar date.
 
+**Date picker.** Dates (due dates, milestone target dates, planned release dates) are chosen in Code Atlas's own calendar, not the browser's, so it can follow the interface language: the first day of the week and the weekend come from the language. The weekend is **Friday and Saturday in Hebrew** (and Arabic) and Saturday and Sunday in the other languages; the week starts on Sunday in English (US), Hebrew and Arabic and on Monday in English (UK), Deutsch, Français, Italiano and Español. The picker is fully keyboard operable (arrow keys, Page Up/Down, Home/End, Enter, Escape) and always stores plain `YYYY-MM-DD` values.
+
 > The translations for the newer languages were prepared with AI assistance and have not yet been reviewed by native speakers. Corrections are very welcome as pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Cheat sheet packs
@@ -213,7 +215,7 @@ Private-browsing modes that disable IndexedDB are not supported: the app shows a
 
 - [Node.js](https://nodejs.org/) 20.19 or newer (22 recommended)
 - npm (comes with Node.js)
-- A current supported browser
+- A current supported browser,
 
 ## Setup
 
@@ -242,7 +244,7 @@ Open the address that Vite prints (by default <http://localhost:5173>).
 
 ### Tests
 
-- **Unit and component tests (Vitest)** focus on failure-prone behavior: project creation and persistence after a reload, task creation, Kanban movement, completion and reopening, task consistency between Kanban and Roadmap, Trash and restore, JSON import in Merge / Replace / Create copy modes, project export and re-import without broken relationships, invalid Roadmap and Learning JSON leaving existing data unchanged, locale switching with RTL/LTR direction for all eight locales, translation completeness, the language menu's keyboard behavior, locale-specific date and time display, the new cheat sheet packs, and the optional backup reminder. They run against an in-memory IndexedDB (`fake-indexeddb`).
+- **Unit and component tests (Vitest)** focus on failure-prone behavior: project creation and persistence after a reload, task creation, Kanban movement, completion and reopening, task consistency between Kanban and Roadmap, Trash and restore, JSON import in Merge / Replace / Create copy modes, project export and re-import without broken relationships, invalid Roadmap and Learning JSON leaving existing data unchanged, locale switching with RTL/LTR direction for all eight locales, translation completeness, the language menu's keyboard behavior, the date picker's weekend, first day and keyboard behavior, locale-specific date and time display, the new cheat sheet packs, and the optional backup reminder. They run against an in-memory IndexedDB (`fake-indexeddb`).
 - **Playwright smoke tests** (`e2e/`) run against the production build in Chromium, Firefox and WebKit: startup, navigation, language switching, RTL/LTR direction, the Arabic font, locale-specific dates, project persistence across a reload and representative local-data interactions. They always start from an empty browser profile and ignore any local demo data.
 
 CI (GitHub Actions) runs lint, type check, unit tests and the build, and then the smoke tests in each browser.
@@ -313,15 +315,16 @@ docs/           format guides and screenshots
 - Data lives in one browser profile. There is no sync between devices; use export and import to move data.
 - Premade cheat sheet packs and roadmap templates are written in English only; the interface around them is available in all eight locales.
 - The Arabic, German, French, Italian and Spanish translations have not been reviewed by native speakers yet.
+- A task that cannot move forward is called **Frozen** in the interface. In files and backups the fields are still named `blocked` and `blockedReason`, so existing exports keep working.
 - Each project has one roadmap and one learning plan.
 - Release file uploads are intentionally not supported.
 - Drag and drop has keyboard support and explicit move buttons. Pointer drag-and-drop itself is not covered by automated tests.
 - WebKit on Linux (used in CI) only approximates Safari; test in real Safari before relying on it.
 - The icon editor stores uploaded logos as local data (limit 1 MB).
 
-## Release history
+## Contributing and security
 
-See full release history in [CHANGELOG.md](CHANGELOG.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
