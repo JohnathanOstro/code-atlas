@@ -2,7 +2,7 @@
 name: Bug report
 about: Something does not work as expected
 title: "[Bug] "
-labels: bug
+labels: "bug, status: needs-triage"
 ---
 
 **What happened?**
