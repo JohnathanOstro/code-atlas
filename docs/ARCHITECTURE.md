@@ -95,7 +95,7 @@ code-atlas/
 ├─ e2e/                  Playwright smoke tests (Chromium, Firefox, WebKit)
 ├─ schemas/              JSON Schema files, generated from the Zod schemas
 ├─ templates/            roadmap and learning-plan starter files
-├─ docs/                 format guides and README screenshots
+├─ docs/                 format guides, README screenshots, architure and data model docs
 ├─ scripts/              generate-schemas.ts (npm run schemas)
 ├─ public/               static assets (favicon)
 ├─ demo-data/            LOCAL ONLY, git-ignored: optional demo project file
