@@ -1,8 +1,8 @@
 ---
 name: Feature request
-about: Suggest an improvement
+about: Suggest a new feature or improvement
 title: "[Feature] "
-labels: enhancement
+labels: "feature request, status: needs-triage"
 ---
 
 **What problem would this solve?**
