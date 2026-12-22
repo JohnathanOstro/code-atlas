@@ -99,7 +99,7 @@ code-atlas/
 ├─ scripts/              generate-schemas.ts (npm run schemas)
 ├─ public/               static assets (favicon)
 ├─ demo-data/            LOCAL ONLY, git-ignored: optional demo project file
-├─ .github/              CI workflow and issue templates
+├─ .github/              CI workflow, issue\PR templates and issue template config
 ├─ index.html            HTML shell + tiny inline script (see §9)
 ├─ vite.config.ts        build, `@/` alias, Vitest config
 ├─ playwright.config.ts  e2e projects and web server
