@@ -176,7 +176,10 @@ Choose the interface language from the menu in the header (or in Settings). The 
 
 Identifiers follow ISO 639-1 (language), ISO 3166-1 alpha-2 (region) and BCP 47 (combined). A region is only part of the identifier where a regional variant is needed. The flags in the menu are bundled SVG images and are purely decorative; the language name is the label.
 
-**Fonts:** Inter for Latin text, Heebo for Hebrew, Noto Sans Arabic for Arabic (downloaded by the browser only when Arabic text is shown) and JetBrains Mono for code, commands, URLs, IDs and JSON. All fonts are bundled; nothing is loaded from the network.
+**Fonts:** Inter for Latin text, Heebo for Hebrew,
+Noto Sans Arabic for Arabic, and JetBrains Mono for code,
+commands, URLs, IDs and JSON. All fonts are bundled with the application;
+nothing is loaded from external font services.
 
 **Dates and times**
 
