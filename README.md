@@ -312,7 +312,7 @@ src/
 e2e/            Playwright smoke tests
 schemas/        JSON Schemas (generated from the Zod schemas)
 templates/      roadmap and learning plan templates
-docs/           format guides and screenshots
+docs/           architecture, data model, keyboard shortcuts, format guides and screenshots
 ```
 
 ## Known limitations
