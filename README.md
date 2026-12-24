@@ -295,7 +295,9 @@ The output in `dist/` is a static site that uses hash-based routing, so it can b
 | [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) | Data structures, relationships and persistence model |
 | [`docs/KEYBOARD_SHORTCUTS.md`](docs/KEYBOARD_SHORTCUTS.md) | Keyboard shortcuts and accessible interactions |
 
-The same files, plus a copyable AI prompt for generating valid roadmap and learning-plan JSON, are available in the app under **Settings → Roadmap and learning formats**.
+The roadmap and learning-plan schemas, templates and format guides,
+along with a copyable AI prompt for generating valid JSON,
+are available in the app under **Settings → Roadmap and learning formats**.
 
 ## Local demo data (optional, never committed)
 
