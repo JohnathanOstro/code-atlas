@@ -276,7 +276,7 @@ The output in `dist/` is a static site that uses hash-based routing, so it can b
 - Before **Replace**, before a roadmap or learning-plan replacement and before permanently deleting a project, a local **snapshot** is created. If the snapshot cannot be created, nothing is replaced. The latest ten snapshots per project are kept and can be restored from Settings.
 - Backups from earlier versions keep working: the file format and schema version are unchanged.
 
-### Schemas, templates and format guides
+### Schemas, templates and documentation
 
 | File | Purpose |
 | --- | --- |
@@ -288,6 +288,9 @@ The output in `dist/` is a static site that uses hash-based routing, so it can b
 | [`templates/learning-plan.template.json`](templates/learning-plan.template.json) | Learning plan starter file |
 | [`docs/ROADMAP_FORMAT.md`](docs/ROADMAP_FORMAT.md) | Roadmap format guide |
 | [`docs/LEARNING_PLAN_FORMAT.md`](docs/LEARNING_PLAN_FORMAT.md) | Learning plan format guide |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Application architecture and component responsibilities |
+| [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) | Data structures, relationships and persistence model |
+| [`docs/KEYBOARD_SHORTCUTS.md`](docs/KEYBOARD_SHORTCUTS.md) | Keyboard shortcuts and accessible interactions |
 
 The same files, plus a copyable AI prompt for generating valid roadmap and learning-plan JSON, are available in the app under **Settings → Roadmap and learning formats**.
 
