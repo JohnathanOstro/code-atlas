@@ -2,6 +2,7 @@ export default {
   "app.name": "Code Atlas",
   "startup.failedTitle": "Code Atlas non è riuscito ad aprire l’archiviazione locale",
   "startup.failedBody": "Il browser ha bloccato IndexedDB o non è riuscito ad aprirlo. La navigazione privata e alcune impostazioni sulla privacy lo disattivano. Non è stato inviato nulla da nessuna parte.",
+  
   "common.add": "Aggiungi",
   "common.any": "Qualsiasi",
   "common.apply": "Applica",
@@ -35,6 +36,7 @@ export default {
   "common.title": "Titolo",
   "common.type": "Tipo",
   "common.undo": "Annulla azione",
+  
   "nav.dashboard": "Dashboard",
   "nav.archive": "Archivio",
   "nav.newProject": "Nuovo progetto",
@@ -49,6 +51,7 @@ export default {
   "nav.notes": "Note",
   "nav.releases": "Release",
   "nav.projectSettings": "Impostazioni del progetto",
+  
   "sidebar.label": "Barra laterale dei progetti",
   "sidebar.projects": "Progetti",
   "sidebar.search": "Cerca progetti",
@@ -56,6 +59,7 @@ export default {
   "sidebar.expand": "Espandi la barra laterale",
   "sidebar.empty": "Ancora nessun progetto.",
   "sidebar.noMatch": "Nessun progetto corrisponde alla ricerca.",
+  
   "search.open": "Apri la ricerca globale",
   "search.placeholder": "Cerca ovunque…",
   "search.title": "Ricerca globale",
@@ -67,6 +71,7 @@ export default {
   "search.kind.note": "Nota",
   "search.kind.release": "Release",
   "search.kind.cheat": "Prontuario",
+  
   "dashboard.recent": "Aperti di recente",
   "dashboard.summary": "Riepilogo di tutti i progetti",
   "dashboard.empty": "Ancora nessun progetto",
@@ -78,8 +83,10 @@ export default {
   "dashboard.stat.open": "Attività aperte",
   "dashboard.stat.blocked": "Attività congelate",
   "dashboard.stat.today": "In scadenza oggi",
+  
   "archive.empty": "L’archivio è vuoto",
   "archive.hint": "I progetti archiviati conservano tutti i loro dati e possono essere ripristinati in qualsiasi momento.",
+  
   "project.new": "Nuovo progetto",
   "project.name": "Nome del progetto",
   "project.type": "Tipo di progetto",
@@ -103,30 +110,36 @@ export default {
   "project.deleteHint": "Il progetto viene spostato nel cestino. Potrai ripristinarlo in seguito; l’eliminazione definitiva è possibile solo dal cestino.",
   "project.notFound": "Questo progetto non è stato trovato",
   "project.sections": "Sezioni del progetto",
+  
   "projectType.cli_tool": "Strumento da riga di comando",
   "projectType.web_app": "App web",
   "projectType.desktop_app": "App desktop",
   "projectType.programming_language": "Linguaggio di programmazione",
   "projectType.operating_system": "Sistema operativo",
   "projectType.library": "Libreria / pacchetto",
-  "projectType.game_engine": "Motore di gioco",
+  "projectType.game_engine": "Gioco / Motore di gioco",
   "projectType.custom": "Progetto personalizzato",
+  
   "status.todo": "Da fare",
   "status.in_progress": "In corso",
   "status.completed": "Completato",
+  
   "priority.low": "Bassa",
   "priority.normal": "Normale",
   "priority.high": "Alta",
   "priority.critical": "Critica",
+  
   "kanban.empty": "Nessuna attività qui.",
   "kanban.drag": "Trascina l’attività: {{title}}",
   "kanban.help": "Premi Spazio o Invio per prendere un’attività, usa le frecce per spostarla e Spazio o Invio per rilasciarla. Esc annulla.",
   "kanban.pickedUp": "Attività {{title}} presa.",
   "kanban.dropped": "Attività {{title}} rilasciata.",
   "kanban.cancelled": "Lo spostamento di {{title}} è stato annullato.",
+  
   "settings.switchLanguage": "Cambia lingua",
   "settings.themeLight": "Passa al tema chiaro",
   "settings.themeDark": "Passa al tema scuro",
+  
   "cheat.tab.pl": "PL",
   "cheat.tab": "Scheda",
   "cheat.tab.cli": "Strumenti CLI",
@@ -166,6 +179,7 @@ export default {
   "cheat.markDangerous": "Questo comando è pericoloso",
   "cheat.dangerEffect": "Cosa fa",
   "cheat.dangerExplain": "Spiega l’effetto in modo che sia chiaro perché è pericoloso.",
+  
   "settings.appearance": "Lingua, tema e accessibilità",
   "settings.language": "Lingua",
   "settings.theme": "Tema",
@@ -193,11 +207,13 @@ export default {
   "settings.entries": "Voci: {{count}}",
   "settings.removePack": "Rimuovere il pacchetto “{{name}}”?",
   "settings.snapshots": "Snapshot locali",
+  
   "formats.schema": "Schema JSON",
   "formats.template": "Modello",
   "formats.guide": "Guida al formato",
   "formats.aiPrompt": "Copia il prompt IA",
   "formats.promptCopied": "Prompt copiato. Incollalo nel tuo assistente IA.",
+  
   "projectSettings.details": "Dettagli del progetto",
   "projectSettings.plans": "Roadmap e piani di apprendimento",
   "projectSettings.plansHint": "Importali, sostituiscili e modificali nelle pagine Roadmap e Apprendimento. Prima di una sostituzione viene sempre creato uno snapshot.",
@@ -218,6 +234,7 @@ export default {
   "projectSettings.importProject": "Importa file di progetto",
   "projectSettings.snapshots": "Snapshot",
   "projectSettings.danger": "Archiviazione ed eliminazione",
+  
   "icon.edit": "Modifica l’icona del progetto",
   "icon.upload": "Carica",
   "icon.initials": "Iniziali",
@@ -230,6 +247,7 @@ export default {
   "icon.initialsLabel": "Iniziali",
   "icon.useDefault": "Usa l’icona generata",
   "icon.saveHint": "Scegli “Salva le modifiche” qui sotto per conservare le modifiche all’icona.",
+  
   "import.chooseFile": "Scegli file…",
   "import.orPaste": "oppure incolla il contenuto qui sotto",
   "import.pasteLabel": "Contenuto del file",
@@ -259,11 +277,14 @@ export default {
   "import.exists": "esiste già",
   "import.new": "nuovo",
   "import.copySuffix": "copia",
+  
   "backup.importHint": "Scegli un file di backup o di progetto esportato da Code Atlas. Viene convalidato e mostrato in anteprima prima di scrivere qualsiasi cosa.",
+  
   "storage.total": "Spazio stimato usato da questa app",
   "storage.project": "Dimensione stimata di questo progetto",
   "storage.unknown": "non disponibile in questo browser",
   "storage.warning": "Tutto è salvato solo in questo browser. Cancellare i dati del sito o il profilo del browser può eliminarlo, quindi esporta regolarmente un backup.",
+  
   "snapshots.hint": "Gli snapshot sono copie locali create prima di sostituire dati o eliminare definitivamente un progetto. Per ogni progetto vengono conservati gli ultimi dieci.",
   "snapshots.empty": "Ancora nessuno snapshot.",
   "snapshots.create": "Crea snapshot",
@@ -276,6 +297,7 @@ export default {
   "snapshots.reason.import-replace": "Prima della sostituzione tramite importazione",
   "snapshots.reason.permanent-delete": "Prima dell’eliminazione definitiva",
   "snapshots.reason.manual": "Snapshot manuale",
+  
   "trash.hint": "I progetti, le attività e le note eliminati restano qui. L’eliminazione definitiva è possibile solo da questa pagina.",
   "trash.empty": "Il cestino è vuoto",
   "trash.restored": "Ripristinato.",
@@ -287,6 +309,7 @@ export default {
   "trash.kind.project": "Progetto",
   "trash.kind.task": "Attività",
   "trash.kind.note": "Nota",
+  
   "wizard.stepOf": "Passaggio {{step}} di {{total}}",
   "wizard.progress": "Avanzamento della procedura guidata",
   "wizard.step.identity": "Identità del progetto",
@@ -328,6 +351,7 @@ export default {
   "wizard.firstTask": "Prima attività",
   "wizard.create": "Crea progetto",
   "wizard.created": "Progetto creato.",
+  
   "task.add": "Aggiungi attività",
   "task.addHint": "Le nuove attività iniziano in “Da fare” con priorità bassa, senza scadenza e senza tag. Potrai modificare tutto in seguito.",
   "task.created": "Attività aggiunta.",
@@ -352,6 +376,7 @@ export default {
   "task.complete": "Segna l’attività come completata",
   "task.reopen": "Riapri l’attività",
   "task.moveTo": "Sposta in {{status}}",
+  
   "tasks.search": "Cerca per titolo, descrizione o tag",
   "tasks.filters": "Filtri",
   "tasks.clearFilters": "Cancella tutti i filtri",
@@ -373,6 +398,7 @@ export default {
   "tasks.count": "Mostrate {{shown}} di {{total}}",
   "tasks.empty": "Ancora nessuna attività",
   "tasks.noMatch": "Nessuna attività corrisponde a questi filtri",
+  
   "activity.task.created": "è stata creata",
   "activity.task.status_changed": "è passata da {{from}} a {{to}}",
   "activity.task.priority_changed": "priorità cambiata da {{from}} a {{to}}",
@@ -384,9 +410,11 @@ export default {
   "activity.lesson.session_finished": "sessione di studio terminata ({{outcome}})",
   "activity.release.created": "release {{version}} creata",
   "activity.release.status_changed": "release {{version}} passata da {{from}} a {{to}}",
+  
   "lessonOutcome.complete": "lezione completata",
   "lessonOutcome.needs_review": "da ripassare",
   "lessonOutcome.in_progress": "ancora in corso",
+  
   "overview.details": "Dettagli del progetto",
   "overview.status": "Stato e avanzamento",
   "overview.progress": "Avanzamento del progetto",
@@ -404,6 +432,7 @@ export default {
   "overview.noNotes": "Ancora nessuna nota",
   "overview.activity": "Attività recente",
   "overview.noActivity": "Non è ancora successo nulla.",
+  
   "notes.create": "Crea nuova nota",
   "notes.created": "Nota creata.",
   "notes.edit": "Nota",
@@ -423,12 +452,14 @@ export default {
   "notes.notSaved": "Non ancora salvata: servono un titolo e un contenuto e i link devono essere indirizzi web validi.",
   "notes.moveToTrash": "Sposta nel cestino",
   "notes.movedToTrash": "Nota spostata nel cestino.",
+  
   "noteType.general": "Nota generale",
   "noteType.technical_decision": "Decisione tecnica",
   "noteType.problem_solution": "Problema e soluzione",
   "noteType.research": "Ricerca",
   "noteType.idea": "Idea",
   "noteType.release_note": "Nota di release",
+  
   "roadmap.view": "Vista della roadmap",
   "roadmap.timeline": "Cronologia",
   "roadmap.table": "Tabella",
@@ -450,9 +481,11 @@ export default {
   "roadmap.empty": "Ancora nessuna milestone",
   "roadmap.emptyHint": "Aggiungi le milestone a mano, importa un file di roadmap o parti da un modello.",
   "roadmap.noTasks": "Nessuna attività in questa milestone.",
+  
   "milestoneStatus.planned": "Pianificata",
   "milestoneStatus.in_progress": "In corso",
   "milestoneStatus.completed": "Completata",
+  
   "learning.note": "Apprendimento tiene traccia di ciò che studi fuori da questa app. È un pianificatore, non un corso.",
   "learning.addLesson": "Aggiungi lezione",
   "learning.editLesson": "Modifica lezione",
@@ -490,10 +523,12 @@ export default {
   "learning.deleteLesson": "Eliminare questa lezione?",
   "learning.deleteLessonHint": "Le sue sessioni di studio vengono rimosse. Le attività collegate restano e perdono solo il collegamento.",
   "learning.lessonDeleted": "Lezione eliminata.",
+  
   "lessonStatus.not_started": "Non iniziata",
   "lessonStatus.in_progress": "In corso",
   "lessonStatus.complete": "Completata",
   "lessonStatus.needs_review": "Da ripassare",
+  
   "release.new": "Nuova release",
   "release.title": "Release",
   "release.version": "Versione",
@@ -526,25 +561,31 @@ export default {
   "release.default.issues": "Problemi noti esaminati",
   "release.default.tag": "Tag Git creato",
   "release.default.notes": "Note di release scritte",
+  
   "releaseStatus.planned": "Pianificata",
   "releaseStatus.in_development": "In sviluppo",
   "releaseStatus.testing": "In test",
   "releaseStatus.released": "Rilasciata",
   "releaseStatus.cancelled": "Annullata",
+  
   "prerelease.alpha": "Alpha",
   "prerelease.beta": "Beta",
   "prerelease.rc": "Release Candidate",
+  
   "checklist.done": "Fatto",
   "checklist.item": "Voce della checklist",
   "checklist.new": "Nuova voce della checklist",
   "checklist.empty": "Nessuna voce nella checklist.",
+  
   "settings.languageHint": "Scegli la lingua dell’interfaccia. Date e orari seguono la lingua e la regione selezionate.",
   "settings.backupReminders": "Mostra ogni tanto promemoria di backup",
+  
   "backup.reminder.never": "Non hai ancora esportato un backup. Tutto è salvato solo in questo browser.",
   "backup.reminder.old": "L’ultimo backup risale a più di 30 giorni fa. Tutto è salvato solo in questo browser.",
   "backup.reminder.export": "Esporta ora",
   "backup.reminder.later": "Ricordamelo più tardi",
   "backup.reminder.off": "Non ricordarmelo più",
+  
   "storage.persistent": "Archiviazione persistente",
   "storage.persistent.yes": "Concessa: è meno probabile che il browser rimuova automaticamente questi dati.",
   "storage.persistent.no": "Non concessa: il browser può rimuovere i dati quando lo spazio su disco scarseggia. Solo un backup protegge davvero.",
