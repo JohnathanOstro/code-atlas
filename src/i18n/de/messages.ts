@@ -2,6 +2,7 @@ export default {
   "app.name": "Code Atlas",
   "startup.failedTitle": "Code Atlas konnte den lokalen Speicher nicht öffnen",
   "startup.failedBody": "Ihr Browser hat IndexedDB blockiert oder konnte es nicht öffnen. Private Fenster und manche Datenschutzeinstellungen deaktivieren es. Es wurde nichts irgendwohin gesendet.",
+  
   "common.add": "Hinzufügen",
   "common.any": "Beliebig",
   "common.apply": "Anwenden",
@@ -35,6 +36,7 @@ export default {
   "common.title": "Titel",
   "common.type": "Typ",
   "common.undo": "Rückgängig",
+  
   "nav.dashboard": "Dashboard",
   "nav.archive": "Archiv",
   "nav.newProject": "Neues Projekt",
@@ -49,6 +51,7 @@ export default {
   "nav.notes": "Notizen",
   "nav.releases": "Releases",
   "nav.projectSettings": "Projekteinstellungen",
+  
   "sidebar.label": "Projekt-Seitenleiste",
   "sidebar.projects": "Projekte",
   "sidebar.search": "Projekte durchsuchen",
@@ -56,6 +59,7 @@ export default {
   "sidebar.expand": "Seitenleiste ausklappen",
   "sidebar.empty": "Noch keine Projekte.",
   "sidebar.noMatch": "Keine Projekte entsprechen Ihrer Suche.",
+  
   "search.open": "Globale Suche öffnen",
   "search.placeholder": "Alles durchsuchen …",
   "search.title": "Globale Suche",
@@ -67,6 +71,7 @@ export default {
   "search.kind.note": "Notiz",
   "search.kind.release": "Release",
   "search.kind.cheat": "Spickzettel",
+  
   "dashboard.recent": "Zuletzt geöffnet",
   "dashboard.summary": "Zusammenfassung über alle Projekte",
   "dashboard.empty": "Noch keine Projekte",
@@ -78,8 +83,10 @@ export default {
   "dashboard.stat.open": "Offene Aufgaben",
   "dashboard.stat.blocked": "Eingefrorene Aufgaben",
   "dashboard.stat.today": "Heute fällig",
+  
   "archive.empty": "Das Archiv ist leer",
   "archive.hint": "Archivierte Projekte behalten alle ihre Daten und können jederzeit wiederhergestellt werden.",
+  
   "project.new": "Neues Projekt",
   "project.name": "Projektname",
   "project.type": "Projekttyp",
@@ -109,24 +116,29 @@ export default {
   "projectType.programming_language": "Programmiersprache",
   "projectType.operating_system": "Betriebssystem",
   "projectType.library": "Bibliothek / Paket",
-  "projectType.game_engine": "Spiel-Engine",
+  "projectType.game_engine": "Spiel / Game Engine",
   "projectType.custom": "Eigenes Projekt",
+  
   "status.todo": "Zu erledigen",
   "status.in_progress": "In Arbeit",
   "status.completed": "Erledigt",
+ 
   "priority.low": "Niedrig",
   "priority.normal": "Normal",
   "priority.high": "Hoch",
   "priority.critical": "Kritisch",
+  
   "kanban.empty": "Hier gibt es keine Aufgaben.",
   "kanban.drag": "Aufgabe ziehen: {{title}}",
   "kanban.help": "Drücken Sie Leertaste oder Eingabetaste, um eine Aufgabe aufzunehmen, verschieben Sie sie mit den Pfeiltasten und legen Sie sie mit Leertaste oder Eingabetaste ab. Escape bricht ab.",
   "kanban.pickedUp": "Aufgabe {{title}} aufgenommen.",
   "kanban.dropped": "Aufgabe {{title}} abgelegt.",
   "kanban.cancelled": "Das Verschieben von {{title}} wurde abgebrochen.",
+ 
   "settings.switchLanguage": "Sprache wechseln",
   "settings.themeLight": "Zum hellen Design wechseln",
   "settings.themeDark": "Zum dunklen Design wechseln",
+  
   "cheat.tab.pl": "PL",
   "cheat.tab": "Tab",
   "cheat.tab.cli": "CLI-Tools",
@@ -166,6 +178,7 @@ export default {
   "cheat.markDangerous": "Dies ist ein gefährlicher Befehl",
   "cheat.dangerEffect": "Was er bewirkt",
   "cheat.dangerExplain": "Erklären Sie die Wirkung, damit klar ist, warum das gefährlich ist.",
+  
   "settings.appearance": "Sprache, Design und Barrierefreiheit",
   "settings.language": "Sprache",
   "settings.theme": "Design",
@@ -193,11 +206,13 @@ export default {
   "settings.entries": "Einträge: {{count}}",
   "settings.removePack": "Das Paket „{{name}}“ entfernen?",
   "settings.snapshots": "Lokale Snapshots",
+  
   "formats.schema": "JSON-Schema",
   "formats.template": "Vorlage",
   "formats.guide": "Formatbeschreibung",
   "formats.aiPrompt": "KI-Prompt kopieren",
   "formats.promptCopied": "Prompt kopiert. Fügen Sie ihn in Ihren KI-Assistenten ein.",
+  
   "projectSettings.details": "Projektdetails",
   "projectSettings.plans": "Roadmap und Lernpläne",
   "projectSettings.plansHint": "Importieren, ersetzen und bearbeiten Sie sie auf den Seiten Roadmap und Lernen. Vor dem Ersetzen wird immer ein Snapshot erstellt.",
@@ -218,6 +233,7 @@ export default {
   "projectSettings.importProject": "Projektdatei importieren",
   "projectSettings.snapshots": "Snapshots",
   "projectSettings.danger": "Archivierung und Löschen",
+  
   "icon.edit": "Projektsymbol bearbeiten",
   "icon.upload": "Hochladen",
   "icon.initials": "Initialen",
@@ -230,6 +246,7 @@ export default {
   "icon.initialsLabel": "Initialen",
   "icon.useDefault": "Automatisch erzeugtes Symbol verwenden",
   "icon.saveHint": "Wählen Sie unten „Änderungen speichern“, um Änderungen am Symbol zu behalten.",
+  
   "import.chooseFile": "Datei auswählen …",
   "import.orPaste": "oder fügen Sie den Inhalt unten ein",
   "import.pasteLabel": "Dateiinhalt",
@@ -259,11 +276,14 @@ export default {
   "import.exists": "existiert bereits",
   "import.new": "neu",
   "import.copySuffix": "Kopie",
+  
   "backup.importHint": "Wählen Sie eine aus Code Atlas exportierte Sicherungs- oder Projektdatei. Sie wird vor dem Schreiben geprüft und in einer Vorschau angezeigt.",
+  
   "storage.total": "Geschätzter Speicherverbrauch dieser App",
   "storage.project": "Geschätzte Größe dieses Projekts",
   "storage.unknown": "in diesem Browser nicht verfügbar",
   "storage.warning": "Alles wird nur in diesem Browser gespeichert. Das Löschen von Websitedaten oder des Browserprofils kann es entfernen, exportieren Sie daher regelmäßig eine Sicherung.",
+  
   "snapshots.hint": "Snapshots sind lokale Kopien, die vor dem Ersetzen von Daten oder dem endgültigen Löschen eines Projekts erstellt werden. Pro Projekt werden die letzten zehn behalten.",
   "snapshots.empty": "Noch keine Snapshots.",
   "snapshots.create": "Snapshot erstellen",
@@ -276,6 +296,7 @@ export default {
   "snapshots.reason.import-replace": "Vor dem Ersetzen per Import",
   "snapshots.reason.permanent-delete": "Vor dem endgültigen Löschen",
   "snapshots.reason.manual": "Manueller Snapshot",
+  
   "trash.hint": "Gelöschte Projekte, Aufgaben und Notizen warten hier. Endgültiges Löschen ist nur auf dieser Seite möglich.",
   "trash.empty": "Der Papierkorb ist leer",
   "trash.restored": "Wiederhergestellt.",
@@ -287,6 +308,7 @@ export default {
   "trash.kind.project": "Projekt",
   "trash.kind.task": "Aufgabe",
   "trash.kind.note": "Notiz",
+  
   "wizard.stepOf": "Schritt {{step}} von {{total}}",
   "wizard.progress": "Fortschritt des Assistenten",
   "wizard.step.identity": "Projektidentität",
@@ -328,6 +350,7 @@ export default {
   "wizard.firstTask": "Erste Aufgabe",
   "wizard.create": "Projekt erstellen",
   "wizard.created": "Projekt erstellt.",
+  
   "task.add": "Aufgabe hinzufügen",
   "task.addHint": "Neue Aufgaben beginnen in „Zu erledigen“ mit niedriger Priorität, ohne Fälligkeitsdatum und ohne Tags. Das lässt sich danach alles ändern.",
   "task.created": "Aufgabe hinzugefügt.",
@@ -352,6 +375,7 @@ export default {
   "task.complete": "Aufgabe als erledigt markieren",
   "task.reopen": "Aufgabe wieder öffnen",
   "task.moveTo": "Verschieben nach {{status}}",
+  
   "tasks.search": "Nach Titel, Beschreibung oder Tag suchen",
   "tasks.filters": "Filter",
   "tasks.clearFilters": "Alle Filter zurücksetzen",
@@ -373,6 +397,7 @@ export default {
   "tasks.count": "{{shown}} von {{total}} angezeigt",
   "tasks.empty": "Noch keine Aufgaben",
   "tasks.noMatch": "Keine Aufgaben entsprechen diesen Filtern",
+  
   "activity.task.created": "wurde erstellt",
   "activity.task.status_changed": "wurde von {{from}} nach {{to}} verschoben",
   "activity.task.priority_changed": "Priorität von {{from}} auf {{to}} geändert",
@@ -384,9 +409,11 @@ export default {
   "activity.lesson.session_finished": "Lernsitzung beendet ({{outcome}})",
   "activity.release.created": "Release {{version}} erstellt",
   "activity.release.status_changed": "Release {{version}} von {{from}} auf {{to}} geändert",
+  
   "lessonOutcome.complete": "Lektion abgeschlossen",
   "lessonOutcome.needs_review": "Wiederholung nötig",
   "lessonOutcome.in_progress": "noch in Arbeit",
+  
   "overview.details": "Projektdetails",
   "overview.status": "Status und Fortschritt",
   "overview.progress": "Projektfortschritt",
@@ -404,6 +431,7 @@ export default {
   "overview.noNotes": "Noch keine Notizen",
   "overview.activity": "Letzte Aktivität",
   "overview.noActivity": "Es ist noch nichts passiert.",
+  
   "notes.create": "Neue Notiz erstellen",
   "notes.created": "Notiz erstellt.",
   "notes.edit": "Notiz",
@@ -423,12 +451,14 @@ export default {
   "notes.notSaved": "Noch nicht gespeichert: Titel und Inhalt sind erforderlich und Links müssen gültige Webadressen sein.",
   "notes.moveToTrash": "In den Papierkorb verschieben",
   "notes.movedToTrash": "Notiz in den Papierkorb verschoben.",
+  
   "noteType.general": "Allgemeine Notiz",
   "noteType.technical_decision": "Technische Entscheidung",
   "noteType.problem_solution": "Problem und Lösung",
   "noteType.research": "Recherche",
   "noteType.idea": "Idee",
   "noteType.release_note": "Release-Notiz",
+  
   "roadmap.view": "Roadmap-Ansicht",
   "roadmap.timeline": "Zeitachse",
   "roadmap.table": "Tabelle",
@@ -450,10 +480,12 @@ export default {
   "roadmap.empty": "Noch keine Meilensteine",
   "roadmap.emptyHint": "Fügen Sie Meilensteine von Hand hinzu, importieren Sie eine Roadmap-Datei oder beginnen Sie mit einer Vorlage.",
   "roadmap.noTasks": "Keine Aufgaben in diesem Meilenstein.",
+  
   "milestoneStatus.planned": "Geplant",
   "milestoneStatus.in_progress": "In Arbeit",
   "milestoneStatus.completed": "Abgeschlossen",
   "learning.note": "Lernen erfasst, was Sie außerhalb dieser App lernen. Es ist ein Planer, kein Kurs.",
+  
   "learning.addLesson": "Lektion hinzufügen",
   "learning.editLesson": "Lektion bearbeiten",
   "learning.import": "Plan importieren",
@@ -490,10 +522,12 @@ export default {
   "learning.deleteLesson": "Diese Lektion löschen?",
   "learning.deleteLessonHint": "Ihre Lernsitzungen werden entfernt. Verknüpfte Aufgaben bleiben erhalten und verlieren nur die Verknüpfung.",
   "learning.lessonDeleted": "Lektion gelöscht.",
+  
   "lessonStatus.not_started": "Nicht begonnen",
   "lessonStatus.in_progress": "In Arbeit",
   "lessonStatus.complete": "Abgeschlossen",
   "lessonStatus.needs_review": "Wiederholung nötig",
+ 
   "release.new": "Neues Release",
   "release.title": "Release",
   "release.version": "Version",
@@ -526,6 +560,7 @@ export default {
   "release.default.issues": "Bekannte Probleme geprüft",
   "release.default.tag": "Git-Tag erstellt",
   "release.default.notes": "Release-Notizen geschrieben",
+  
   "releaseStatus.planned": "Geplant",
   "releaseStatus.in_development": "In Entwicklung",
   "releaseStatus.testing": "In Tests",
@@ -534,17 +569,21 @@ export default {
   "prerelease.alpha": "Alpha",
   "prerelease.beta": "Beta",
   "prerelease.rc": "Release Candidate",
+  
   "checklist.done": "Erledigt",
   "checklist.item": "Checklistenpunkt",
   "checklist.new": "Neuer Checklistenpunkt",
   "checklist.empty": "Keine Checklistenpunkte.",
+ 
   "settings.languageHint": "Wählen Sie die Sprache der Oberfläche. Datum und Uhrzeit richten sich nach der gewählten Sprache und Region.",
   "settings.backupReminders": "Gelegentliche Sicherungserinnerungen anzeigen",
+  
   "backup.reminder.never": "Sie haben noch keine Sicherung exportiert. Alles wird nur in diesem Browser gespeichert.",
   "backup.reminder.old": "Ihre letzte Sicherung ist älter als 30 Tage. Alles wird nur in diesem Browser gespeichert.",
   "backup.reminder.export": "Jetzt exportieren",
   "backup.reminder.later": "Später erinnern",
   "backup.reminder.off": "Nicht mehr erinnern",
+  
   "storage.persistent": "Dauerhafter Speicher",
   "storage.persistent.yes": "Gewährt: Der Browser entfernt diese Daten mit geringerer Wahrscheinlichkeit automatisch.",
   "storage.persistent.no": "Nicht gewährt: Der Browser kann Daten entfernen, wenn der Speicherplatz knapp ist. Nur eine Sicherung schützt wirklich.",

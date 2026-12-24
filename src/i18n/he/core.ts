@@ -38,7 +38,7 @@ export default {
   'project.notFound': 'הפרויקט לא נמצא', 'project.sections': 'אזורי הפרויקט',
 
   'projectType.cli_tool': 'כלי שורת פקודה', 'projectType.web_app': 'אפליקציית ווב', 'projectType.desktop_app': 'אפליקציית שולחן עבודה', 'projectType.programming_language': 'שפת תכנות',
-  'projectType.operating_system': 'מערכת הפעלה', 'projectType.library': 'ספרייה / חבילה', 'projectType.game_engine': 'מנוע משחקים', 'projectType.custom': 'פרויקט מותאם אישית',
+  'projectType.operating_system': 'מערכת הפעלה', 'projectType.library': 'ספרייה / חבילה', 'projectType.game_engine': 'משחק/מנוע משחקים', 'projectType.custom': 'פרויקט מותאם אישית',
 
   'status.todo': 'לביצוע', 'status.in_progress': 'בתהליך', 'status.completed': 'הושלם',
   'priority.low': 'נמוכה', 'priority.normal': 'רגילה', 'priority.high': 'גבוהה', 'priority.critical': 'קריטית',

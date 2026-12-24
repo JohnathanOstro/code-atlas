@@ -38,7 +38,7 @@ export default {
   'project.notFound': 'This project was not found', 'project.sections': 'Project sections',
 
   'projectType.cli_tool': 'CLI tool', 'projectType.web_app': 'Web app', 'projectType.desktop_app': 'Desktop app', 'projectType.programming_language': 'Programming language',
-  'projectType.operating_system': 'Operating system', 'projectType.library': 'Library / package', 'projectType.game_engine': 'Game engine', 'projectType.custom': 'Custom project',
+  'projectType.operating_system': 'Operating system', 'projectType.library': 'Library / package', 'projectType.game_engine': 'Game / Game engine', 'projectType.custom': 'Custom project',
 
   'status.todo': 'To do', 'status.in_progress': 'In progress', 'status.completed': 'Completed',
   'priority.low': 'Low', 'priority.normal': 'Normal', 'priority.high': 'High', 'priority.critical': 'Critical',

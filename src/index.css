@@ -111,7 +111,7 @@
   .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; }
   a.card:hover, button.card:hover { border-color: color-mix(in srgb, var(--primary) 55%, var(--border)); }
 
-  .chip { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding-inline: 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--elevated); color: var(--text); font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding-inline: 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--elevated); color: var(--text); font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
   .chip-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
   .chip-warning { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
   .chip-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
