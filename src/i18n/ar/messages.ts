@@ -2,6 +2,7 @@ export default {
   "app.name": "Code Atlas",
   "startup.failedTitle": "تعذّر على Code Atlas فتح التخزين المحلي",
   "startup.failedBody": "حظر المتصفح IndexedDB أو لم يتمكن من فتحه. يعطّله وضع التصفح الخاص وبعض إعدادات الخصوصية. لم يُرسل أي شيء إلى أي مكان.",
+  
   "common.add": "إضافة",
   "common.any": "أي",
   "common.apply": "تطبيق",
@@ -35,6 +36,7 @@ export default {
   "common.title": "العنوان",
   "common.type": "النوع",
   "common.undo": "تراجع",
+  
   "nav.dashboard": "لوحة التحكم",
   "nav.archive": "الأرشيف",
   "nav.newProject": "مشروع جديد",
@@ -49,6 +51,7 @@ export default {
   "nav.notes": "الملاحظات",
   "nav.releases": "الإصدارات",
   "nav.projectSettings": "إعدادات المشروع",
+  
   "sidebar.label": "الشريط الجانبي للمشاريع",
   "sidebar.projects": "المشاريع",
   "sidebar.search": "البحث في المشاريع",
@@ -56,6 +59,7 @@ export default {
   "sidebar.expand": "توسيع الشريط الجانبي",
   "sidebar.empty": "لا توجد مشاريع بعد.",
   "sidebar.noMatch": "لا توجد مشاريع تطابق بحثك.",
+  
   "search.open": "فتح البحث الشامل",
   "search.placeholder": "ابحث في كل شيء…",
   "search.title": "البحث الشامل",
@@ -67,6 +71,7 @@ export default {
   "search.kind.note": "ملاحظة",
   "search.kind.release": "إصدار",
   "search.kind.cheat": "ورقة مرجعية",
+  
   "dashboard.recent": "فُتحت مؤخرًا",
   "dashboard.summary": "ملخص لجميع المشاريع",
   "dashboard.empty": "لا توجد مشاريع بعد",
@@ -78,8 +83,10 @@ export default {
   "dashboard.stat.open": "المهام المفتوحة",
   "dashboard.stat.blocked": "المهام المجمّدة",
   "dashboard.stat.today": "مستحقة اليوم",
+  
   "archive.empty": "الأرشيف فارغ",
   "archive.hint": "تحتفظ المشاريع المؤرشفة بجميع بياناتها ويمكن استعادتها في أي وقت.",
+  
   "project.new": "مشروع جديد",
   "project.name": "اسم المشروع",
   "project.type": "نوع المشروع",
@@ -109,24 +116,29 @@ export default {
   "projectType.programming_language": "لغة برمجة",
   "projectType.operating_system": "نظام تشغيل",
   "projectType.library": "مكتبة / حزمة",
-  "projectType.game_engine": "محرك ألعاب",
+  "projectType.game_engine": "لعبة / محرك ألعاب",
   "projectType.custom": "مشروع مخصص",
+  
   "status.todo": "للتنفيذ",
   "status.in_progress": "قيد التنفيذ",
   "status.completed": "مكتملة",
+  
   "priority.low": "منخفضة",
   "priority.normal": "عادية",
   "priority.high": "عالية",
   "priority.critical": "حرجة",
+  
   "kanban.empty": "لا توجد مهام هنا.",
   "kanban.drag": "اسحب المهمة: {{title}}",
   "kanban.help": "اضغط على المسافة أو Enter لالتقاط مهمة، واستخدم مفاتيح الأسهم لتحريكها، ثم المسافة أو Enter لإفلاتها. يلغي Escape العملية.",
   "kanban.pickedUp": "تم التقاط المهمة {{title}}.",
   "kanban.dropped": "تم إفلات المهمة {{title}}.",
   "kanban.cancelled": "أُلغي نقل {{title}}.",
+  
   "settings.switchLanguage": "تبديل اللغة",
   "settings.themeLight": "التبديل إلى المظهر الفاتح",
   "settings.themeDark": "التبديل إلى المظهر الداكن",
+ 
   "cheat.tab.pl": "PL",
   "cheat.tab": "علامة تبويب",
   "cheat.tab.cli": "أدوات CLI",
@@ -167,6 +179,7 @@ export default {
   "cheat.dangerEffect": "ما الذي يفعله",
   "cheat.dangerExplain": "اشرح التأثير ليتضح سبب خطورته.",
   "settings.appearance": "اللغة والمظهر وسهولة الوصول",
+  
   "settings.language": "اللغة",
   "settings.theme": "المظهر",
   "settings.dark": "داكن",
@@ -193,11 +206,13 @@ export default {
   "settings.entries": "الإدخالات: {{count}}",
   "settings.removePack": "هل تريد إزالة الحزمة “{{name}}”؟",
   "settings.snapshots": "لقطات محلية",
+  
   "formats.schema": "مخطط JSON",
   "formats.template": "قالب",
   "formats.guide": "دليل الصيغة",
   "formats.aiPrompt": "نسخ تعليمات الذكاء الاصطناعي",
   "formats.promptCopied": "تم نسخ التعليمات. الصقها في مساعدك الذكي.",
+  
   "projectSettings.details": "تفاصيل المشروع",
   "projectSettings.plans": "خارطة الطريق وخطط التعلّم",
   "projectSettings.plansHint": "استوردها واستبدلها وعدّلها من صفحتي خارطة الطريق والتعلّم. تُؤخذ لقطة دائمًا قبل الاستبدال.",
@@ -218,6 +233,7 @@ export default {
   "projectSettings.importProject": "استيراد ملف مشروع",
   "projectSettings.snapshots": "اللقطات",
   "projectSettings.danger": "الأرشفة والحذف",
+  
   "icon.edit": "تعديل أيقونة المشروع",
   "icon.upload": "رفع",
   "icon.initials": "الأحرف الأولى",
@@ -230,6 +246,7 @@ export default {
   "icon.initialsLabel": "الأحرف الأولى",
   "icon.useDefault": "استخدام الأيقونة المُنشأة تلقائيًا",
   "icon.saveHint": "اختر «حفظ التغييرات» أدناه للاحتفاظ بتغييرات الأيقونة.",
+  
   "import.chooseFile": "اختر ملفًا…",
   "import.orPaste": "أو الصق المحتوى أدناه",
   "import.pasteLabel": "محتوى الملف",
@@ -259,11 +276,14 @@ export default {
   "import.exists": "موجود بالفعل",
   "import.new": "جديد",
   "import.copySuffix": "نسخة",
+  
   "backup.importHint": "اختر ملف نسخة احتياطية أو مشروع مُصدَّرًا من Code Atlas. يتم التحقق منه ومعاينته قبل كتابة أي شيء.",
+  
   "storage.total": "التخزين التقديري الذي يستخدمه هذا التطبيق",
   "storage.project": "الحجم التقديري لهذا المشروع",
   "storage.unknown": "غير متاح في هذا المتصفح",
   "storage.warning": "كل شيء مخزّن في هذا المتصفح فقط. قد يؤدي مسح بيانات الموقع أو ملف تعريف المتصفح إلى محوه، لذا صدّر نسخة احتياطية بانتظام.",
+  
   "snapshots.hint": "اللقطات نسخ محلية تُؤخذ قبل استبدال البيانات أو حذف مشروع نهائيًا. يُحتفظ بآخر عشر لقطات لكل مشروع.",
   "snapshots.empty": "لا توجد لقطات بعد.",
   "snapshots.create": "إنشاء لقطة",
@@ -276,6 +296,7 @@ export default {
   "snapshots.reason.import-replace": "قبل الاستبدال عبر الاستيراد",
   "snapshots.reason.permanent-delete": "قبل الحذف النهائي",
   "snapshots.reason.manual": "لقطة يدوية",
+  
   "trash.hint": "تنتظر هنا المشاريع والمهام والملاحظات المحذوفة. لا يمكن الحذف النهائي إلا من هذه الصفحة.",
   "trash.empty": "سلة المحذوفات فارغة",
   "trash.restored": "تمت الاستعادة.",
@@ -287,6 +308,7 @@ export default {
   "trash.kind.project": "مشروع",
   "trash.kind.task": "مهمة",
   "trash.kind.note": "ملاحظة",
+  
   "wizard.stepOf": "الخطوة {{step}} من {{total}}",
   "wizard.progress": "تقدّم المعالج",
   "wizard.step.identity": "هوية المشروع",
@@ -328,6 +350,7 @@ export default {
   "wizard.firstTask": "المهمة الأولى",
   "wizard.create": "إنشاء المشروع",
   "wizard.created": "تم إنشاء المشروع.",
+  
   "task.add": "إضافة مهمة",
   "task.addHint": "تبدأ المهام الجديدة في «للتنفيذ» بأولوية منخفضة ودون تاريخ استحقاق ودون وسوم. يمكنك تغيير كل ذلك لاحقًا.",
   "task.created": "تمت إضافة المهمة.",
@@ -352,6 +375,7 @@ export default {
   "task.complete": "تحديد المهمة كمكتملة",
   "task.reopen": "إعادة فتح المهمة",
   "task.moveTo": "نقل إلى {{status}}",
+  
   "tasks.search": "البحث بالعنوان أو الوصف أو الوسم",
   "tasks.filters": "عوامل التصفية",
   "tasks.clearFilters": "مسح كل عوامل التصفية",
@@ -373,6 +397,7 @@ export default {
   "tasks.count": "عُرضت {{shown}} من {{total}}",
   "tasks.empty": "لا توجد مهام بعد",
   "tasks.noMatch": "لا توجد مهام تطابق عوامل التصفية هذه",
+  
   "activity.task.created": "أُنشئت",
   "activity.task.status_changed": "انتقلت من {{from}} إلى {{to}}",
   "activity.task.priority_changed": "تغيّرت الأولوية من {{from}} إلى {{to}}",
@@ -384,9 +409,11 @@ export default {
   "activity.lesson.session_finished": "انتهت جلسة تعلّم ({{outcome}})",
   "activity.release.created": "أُنشئ الإصدار {{version}}",
   "activity.release.status_changed": "تغيّر الإصدار {{version}} من {{from}} إلى {{to}}",
+  
   "lessonOutcome.complete": "اكتمل الدرس",
   "lessonOutcome.needs_review": "يحتاج إلى مراجعة",
   "lessonOutcome.in_progress": "لا يزال قيد التنفيذ",
+  
   "overview.details": "تفاصيل المشروع",
   "overview.status": "الحالة والتقدّم",
   "overview.progress": "تقدّم المشروع",
@@ -404,6 +431,7 @@ export default {
   "overview.noNotes": "لا توجد ملاحظات بعد",
   "overview.activity": "النشاط الأخير",
   "overview.noActivity": "لم يحدث شيء بعد.",
+  
   "notes.create": "إنشاء ملاحظة جديدة",
   "notes.created": "تم إنشاء الملاحظة.",
   "notes.edit": "ملاحظة",
@@ -423,12 +451,14 @@ export default {
   "notes.notSaved": "لم تُحفظ بعد: العنوان والمحتوى مطلوبان، ويجب أن تكون الروابط عناوين ويب صالحة.",
   "notes.moveToTrash": "نقل إلى سلة المحذوفات",
   "notes.movedToTrash": "نُقلت الملاحظة إلى سلة المحذوفات.",
+  
   "noteType.general": "ملاحظة عامة",
   "noteType.technical_decision": "قرار تقني",
   "noteType.problem_solution": "مشكلة وحل",
   "noteType.research": "بحث",
   "noteType.idea": "فكرة",
   "noteType.release_note": "ملاحظة إصدار",
+  
   "roadmap.view": "عرض خارطة الطريق",
   "roadmap.timeline": "الخط الزمني",
   "roadmap.table": "جدول",
@@ -450,9 +480,11 @@ export default {
   "roadmap.empty": "لا توجد مراحل بعد",
   "roadmap.emptyHint": "أضف المراحل يدويًا، أو استورد ملف خارطة طريق، أو ابدأ من قالب.",
   "roadmap.noTasks": "لا توجد مهام في هذه المرحلة.",
+  
   "milestoneStatus.planned": "مخطط لها",
   "milestoneStatus.in_progress": "قيد التنفيذ",
   "milestoneStatus.completed": "مكتملة",
+  
   "learning.note": "يتتبّع قسم التعلّم ما تدرسه خارج هذا التطبيق. إنه مخطِّط وليس دورة تعليمية.",
   "learning.addLesson": "إضافة درس",
   "learning.editLesson": "تعديل الدرس",
@@ -490,10 +522,12 @@ export default {
   "learning.deleteLesson": "هل تريد حذف هذا الدرس؟",
   "learning.deleteLessonHint": "تُحذف جلسات دراسته. تبقى المهام المرتبطة ويزول الارتباط فقط.",
   "learning.lessonDeleted": "تم حذف الدرس.",
+  
   "lessonStatus.not_started": "لم يبدأ",
   "lessonStatus.in_progress": "قيد التنفيذ",
   "lessonStatus.complete": "مكتمل",
   "lessonStatus.needs_review": "يحتاج إلى مراجعة",
+  
   "release.new": "إصدار جديد",
   "release.title": "الإصدار",
   "release.version": "رقم الإصدار",
@@ -526,25 +560,31 @@ export default {
   "release.default.issues": "مراجعة المشكلات المعروفة",
   "release.default.tag": "إنشاء وسم Git",
   "release.default.notes": "كتابة ملاحظات الإصدار",
+  
   "releaseStatus.planned": "مخطط له",
   "releaseStatus.in_development": "قيد التطوير",
   "releaseStatus.testing": "قيد الاختبار",
   "releaseStatus.released": "تم الإصدار",
   "releaseStatus.cancelled": "أُلغي",
+  
   "prerelease.alpha": "ألفا",
   "prerelease.beta": "بيتا",
   "prerelease.rc": "مرشّح للإصدار",
+  
   "checklist.done": "تم",
   "checklist.item": "عنصر القائمة",
   "checklist.new": "عنصر جديد في القائمة",
   "checklist.empty": "لا توجد عناصر في القائمة.",
+  
   "settings.languageHint": "اختر لغة الواجهة. تتبع التواريخ والأوقات اللغة والمنطقة المحدّدتين.",
   "settings.backupReminders": "إظهار تذكيرات النسخ الاحتياطي من حين لآخر",
+  
   "backup.reminder.never": "لم تصدّر نسخة احتياطية بعد. كل شيء مخزّن في هذا المتصفح فقط.",
   "backup.reminder.old": "مرّ على آخر نسخة احتياطية أكثر من 30 يومًا. كل شيء مخزّن في هذا المتصفح فقط.",
   "backup.reminder.export": "التصدير الآن",
   "backup.reminder.later": "ذكّرني لاحقًا",
   "backup.reminder.off": "لا تذكّرني مرة أخرى",
+  
   "storage.persistent": "التخزين الدائم",
   "storage.persistent.yes": "مُنح: يقل احتمال أن يزيل المتصفح هذه البيانات تلقائيًا.",
   "storage.persistent.no": "لم يُمنح: قد يزيل المتصفح البيانات عند نقص مساحة القرص. النسخة الاحتياطية وحدها توفّر حماية حقيقية.",
