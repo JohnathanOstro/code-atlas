@@ -58,6 +58,7 @@
   <a href="#features">Features</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#tech-stack">Tech Stack</a> ·
+  <a href="docs/ARCHITECTURE.md">Documentation</a> ·
   <a href="#setup">Installation</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="SECURITY.md">Security</a> ·
