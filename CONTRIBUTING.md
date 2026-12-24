@@ -13,6 +13,16 @@ npm run dev
 
 Node.js 20.19 or newer is required.
 
+## Project documentation
+
+Before making changes, consult the relevant documentation:
+
+- [Architecture](docs/ARCHITECTURE.md) — application structure, component responsibilities and data flow.
+- [Data Model](docs/DATA_MODEL.md) — data structures, relationships and persistence rules.
+- [Keyboard Shortcuts](docs/KEYBOARD_SHORTCUTS.md) — supported keyboard interactions and accessibility behavior.
+
+When changing existing behavior or introducing new features, keep the documentation consistent with the implementation. Update the relevant document when your changes affect architecture, data structures or keyboard interactions.
+
 ## Before you open a pull request
 
 Run everything that CI runs:
