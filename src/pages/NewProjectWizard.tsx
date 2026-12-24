@@ -38,7 +38,7 @@ const BLANK: Draft = {
 const DRAFT_KEY = 'wizardDraft'
 
 function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" aria-pressed={on} onClick={onClick} className={cx('chip cursor-pointer px-3 whitespace-normal', on && 'chip-info')}>{on && <Check size={12} aria-hidden />}{children}</button>
+  return <button type="button" aria-pressed={on} onClick={onClick} className={cx('chip h-8 cursor-pointer px-3', on && 'chip-info')}>{on && <Check size={12} aria-hidden />}{children}</button>
 }
 
 export default function NewProjectWizard() {
