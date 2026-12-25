@@ -1,27 +1,230 @@
-{"schemaVersion": 1, "id": "pip", "tab": "cli", "name": "pip", "layer": "tool", "version": 1, "description": "Installing, inspecting and building Python packages with pip.",
+{
+  "schemaVersion": 1,
+  "id": "pip",
+  "tab": "cli",
+  "name": "pip",
+  "layer": "tool",
+  "version": 1,
+  "description": "Installing, inspecting and building Python packages with pip.",
   "entries": [
-    {"name": "Always use python -m pip", "syntax": "python -m pip --version\npython -m pip install requests", "short": "Match pip to the interpreter", "description": "Guarantees pip installs for the Python you run.", "category": "Basics", "tags": ["basics"], "docsUrl": "https://pip.pypa.io/en/stable/user_guide/", "mistakes": ["A bare pip may belong to a different Python than python."]},
-    {"name": "Create a virtual environment", "syntax": "python -m venv .venv\nsource .venv/bin/activate     # macOS / Linux\n.venv\\Scripts\\activate        # Windows", "short": "Isolate project packages", "description": "Activate it before running pip. Add .venv/ to .gitignore.", "category": "Basics", "tags": ["venv"], "docsUrl": "https://docs.python.org/3/library/venv.html"},
-    {"name": "Install a package", "syntax": "python -m pip install requests", "short": "From PyPI", "description": "Installs the latest compatible version and its dependencies.", "category": "Install", "tags": ["install"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"},
-    {"name": "Install with version constraints", "syntax": "python -m pip install \"requests>=2.31,<3\"\npython -m pip install requests==2.32.3", "short": "Pin or limit versions", "description": "Quote constraints so the shell does not treat > and < as redirects.", "category": "Install", "tags": ["install"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"},
-    {"name": "Install from requirements", "syntax": "python -m pip install -r requirements.txt", "short": "Install a list", "description": "One requirement per line.", "category": "Install", "tags": ["requirements"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"},
-    {"name": "Editable install", "syntax": "python -m pip install -e .", "short": "Develop a package", "description": "Changes in the source are used immediately without reinstalling.", "category": "Install", "tags": ["editable"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"},
-    {"name": "Upgrade", "syntax": "python -m pip install --upgrade pip\npython -m pip install --upgrade requests", "short": "Get newer versions", "description": "Upgrade pip itself regularly.", "category": "Install", "tags": ["upgrade"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"},
-    {"name": "Install from Git", "syntax": "python -m pip install \"git+https://github.com/user/repo.git@v1.2.0\"", "short": "Use a repository directly", "description": "Pin a tag or commit so installs are repeatable.", "category": "Install", "tags": ["git"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/", "mistakes": ["Installing from an untrusted repository runs its build code on your machine."]},
-    {"name": "User install", "syntax": "python -m pip install --user requests", "short": "Install in your home folder", "description": "Does not need administrator rights. A virtual environment is usually better.", "category": "Install", "tags": ["user"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"},
-    {"name": "Install with hashes", "syntax": "python -m pip install --require-hashes -r requirements.txt", "short": "Verify downloads", "description": "Every requirement must be pinned with a hash.", "category": "Install", "tags": ["security"], "docsUrl": "https://pip.pypa.io/en/stable/topics/secure-installs/"},
-    {"name": "Break system packages", "syntax": "python -m pip install --break-system-packages requests", "short": "Override the system Python guard", "description": "Some Linux distributions mark their Python as externally managed.", "category": "Install", "tags": ["system"], "docsUrl": "https://peps.python.org/pep-0668/", "dangerous": true, "danger": "Can break operating-system tools that depend on the system Python. Use a virtual environment instead."},
-    {"name": "Uninstall", "syntax": "python -m pip uninstall requests", "short": "Remove a package", "description": "Asks for confirmation. Dependencies are not removed automatically.", "category": "Remove", "tags": ["uninstall"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_uninstall/"},
-    {"name": "Uninstall without asking", "syntax": "python -m pip uninstall -y -r requirements.txt", "short": "Batch removal", "description": "-y skips the confirmation prompt.", "category": "Remove", "tags": ["uninstall"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_uninstall/", "dangerous": true, "danger": "Removes every listed package immediately, without confirmation."},
-    {"name": "List installed packages", "syntax": "python -m pip list\npython -m pip list --outdated", "short": "What is installed", "description": "--outdated shows packages with newer versions.", "category": "Inspect", "tags": ["list"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_list/"},
-    {"name": "Show package details", "syntax": "python -m pip show requests\npython -m pip show -f requests", "short": "Version, location, requirements", "description": "-f lists the installed files.", "category": "Inspect", "tags": ["show"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_show/"},
-    {"name": "Freeze to requirements", "syntax": "python -m pip freeze > requirements.txt", "short": "Record exact versions", "description": "Includes dependencies of dependencies. > overwrites the target file.", "category": "Inspect", "tags": ["freeze"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_freeze/", "dangerous": true, "danger": "The > redirect replaces an existing requirements.txt without asking."},
-    {"name": "Check dependency problems", "syntax": "python -m pip check", "short": "Find conflicts", "description": "Reports missing or incompatible dependencies.", "category": "Inspect", "tags": ["check"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_check/"},
-    {"name": "Download without installing", "syntax": "python -m pip download -d wheels requests", "short": "Fetch files", "description": "Useful for offline installs.", "category": "Build", "tags": ["download"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_download/"},
-    {"name": "Build a wheel", "syntax": "python -m pip wheel . -w dist", "short": "Create a wheel file", "description": "For publishing, python -m build is the usual tool.", "category": "Build", "tags": ["wheel"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_wheel/"},
-    {"name": "Use another index", "syntax": "python -m pip install --index-url https://example.com/simple mypackage\npython -m pip install --extra-index-url https://example.com/simple mypackage", "short": "Private or extra indexes", "description": "Extra indexes can allow dependency confusion; prefer a single trusted index.", "category": "Configuration", "tags": ["index"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"},
-    {"name": "Configuration", "syntax": "python -m pip config list\npython -m pip config set global.index-url https://example.com/simple", "short": "View and set options", "description": "Settings live in pip.conf or pip.ini.", "category": "Configuration", "tags": ["config"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_config/"},
-    {"name": "Cache", "syntax": "python -m pip cache dir\npython -m pip cache list", "short": "Inspect the download cache", "description": "Speeds up repeated installs.", "category": "Configuration", "tags": ["cache"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_cache/"},
-    {"name": "Purge the cache", "syntax": "python -m pip cache purge", "short": "Delete cached downloads", "description": "Frees disk space.", "category": "Configuration", "tags": ["cache"], "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_cache/", "dangerous": true, "danger": "Removes all cached files; later installs download everything again."}
+    {
+      "name": "Always use python -m pip",
+      "syntax": "python -m pip --version\npython -m pip install requests",
+      "short": "Match pip to the interpreter",
+      "description": "Guarantees pip installs for the Python you run.",
+      "category": "Basics",
+      "tags": ["basics"],
+      "docsUrl": "https://pip.pypa.io/en/stable/user_guide/",
+      "mistakes": ["A bare pip may belong to a different Python than python."]
+    },
+    {
+      "name": "Create a virtual environment",
+      "syntax": "python -m venv .venv\nsource .venv/bin/activate     # macOS / Linux\n.venv\\Scripts\\activate        # Windows",
+      "short": "Isolate project packages",
+      "description": "Activate it before running pip. Add .venv/ to .gitignore.",
+      "category": "Basics",
+      "tags": ["venv"],
+      "docsUrl": "https://docs.python.org/3/library/venv.html"
+    },
+    {
+      "name": "Install a package",
+      "syntax": "python -m pip install requests",
+      "short": "From PyPI",
+      "description": "Installs the latest compatible version and its dependencies.",
+      "category": "Install",
+      "tags": ["install"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"
+    },
+    {
+      "name": "Install with version constraints",
+      "syntax": "python -m pip install \"requests>=2.31,<3\"\npython -m pip install requests==2.32.3",
+      "short": "Pin or limit versions",
+      "description": "Quote constraints so the shell does not treat > and < as redirects.",
+      "category": "Install",
+      "tags": ["install"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"
+    },
+    {
+      "name": "Install from requirements",
+      "syntax": "python -m pip install -r requirements.txt",
+      "short": "Install a list",
+      "description": "One requirement per line.",
+      "category": "Install",
+      "tags": ["requirements"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"
+    },
+    {
+      "name": "Editable install",
+      "syntax": "python -m pip install -e .",
+      "short": "Develop a package",
+      "description": "Changes in the source are used immediately without reinstalling.",
+      "category": "Install",
+      "tags": ["editable"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"
+    },
+    {
+      "name": "Upgrade",
+      "syntax": "python -m pip install --upgrade pip\npython -m pip install --upgrade requests",
+      "short": "Get newer versions",
+      "description": "Upgrade pip itself regularly.",
+      "category": "Install",
+      "tags": ["upgrade"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"
+    },
+    {
+      "name": "Install from Git",
+      "syntax": "python -m pip install \"git+https://github.com/user/repo.git@v1.2.0\"",
+      "short": "Use a repository directly",
+      "description": "Pin a tag or commit so installs are repeatable.",
+      "category": "Install",
+      "tags": ["git"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "mistakes": [
+        "Installing from an untrusted repository runs its build code on your machine."
+      ]
+    },
+    {
+      "name": "User install",
+      "syntax": "python -m pip install --user requests",
+      "short": "Install in your home folder",
+      "description": "Does not need administrator rights. A virtual environment is usually better.",
+      "category": "Install",
+      "tags": ["user"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"
+    },
+    {
+      "name": "Install with hashes",
+      "syntax": "python -m pip install --require-hashes -r requirements.txt",
+      "short": "Verify downloads",
+      "description": "Every requirement must be pinned with a hash.",
+      "category": "Install",
+      "tags": ["security"],
+      "docsUrl": "https://pip.pypa.io/en/stable/topics/secure-installs/"
+    },
+    {
+      "name": "Break system packages",
+      "syntax": "python -m pip install --break-system-packages requests",
+      "short": "Override the system Python guard",
+      "description": "Some Linux distributions mark their Python as externally managed.",
+      "category": "Install",
+      "tags": ["system"],
+      "docsUrl": "https://peps.python.org/pep-0668/",
+      "dangerous": true,
+      "danger": "Can break operating-system tools that depend on the system Python. Use a virtual environment instead."
+    },
+    {
+      "name": "Uninstall",
+      "syntax": "python -m pip uninstall requests",
+      "short": "Remove a package",
+      "description": "Asks for confirmation. Dependencies are not removed automatically.",
+      "category": "Remove",
+      "tags": ["uninstall"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_uninstall/"
+    },
+    {
+      "name": "Uninstall without asking",
+      "syntax": "python -m pip uninstall -y -r requirements.txt",
+      "short": "Batch removal",
+      "description": "-y skips the confirmation prompt.",
+      "category": "Remove",
+      "tags": ["uninstall"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_uninstall/",
+      "dangerous": true,
+      "danger": "Removes every listed package immediately, without confirmation."
+    },
+    {
+      "name": "List installed packages",
+      "syntax": "python -m pip list\npython -m pip list --outdated",
+      "short": "What is installed",
+      "description": "--outdated shows packages with newer versions.",
+      "category": "Inspect",
+      "tags": ["list"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_list/"
+    },
+    {
+      "name": "Show package details",
+      "syntax": "python -m pip show requests\npython -m pip show -f requests",
+      "short": "Version, location, requirements",
+      "description": "-f lists the installed files.",
+      "category": "Inspect",
+      "tags": ["show"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_show/"
+    },
+    {
+      "name": "Freeze to requirements",
+      "syntax": "python -m pip freeze > requirements.txt",
+      "short": "Record exact versions",
+      "description": "Includes dependencies of dependencies. > overwrites the target file.",
+      "category": "Inspect",
+      "tags": ["freeze"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_freeze/",
+      "dangerous": true,
+      "danger": "The > redirect replaces an existing requirements.txt without asking."
+    },
+    {
+      "name": "Check dependency problems",
+      "syntax": "python -m pip check",
+      "short": "Find conflicts",
+      "description": "Reports missing or incompatible dependencies.",
+      "category": "Inspect",
+      "tags": ["check"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_check/"
+    },
+    {
+      "name": "Download without installing",
+      "syntax": "python -m pip download -d wheels requests",
+      "short": "Fetch files",
+      "description": "Useful for offline installs.",
+      "category": "Build",
+      "tags": ["download"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_download/"
+    },
+    {
+      "name": "Build a wheel",
+      "syntax": "python -m pip wheel . -w dist",
+      "short": "Create a wheel file",
+      "description": "For publishing, python -m build is the usual tool.",
+      "category": "Build",
+      "tags": ["wheel"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_wheel/"
+    },
+    {
+      "name": "Use another index",
+      "syntax": "python -m pip install --index-url https://example.com/simple mypackage\npython -m pip install --extra-index-url https://example.com/simple mypackage",
+      "short": "Private or extra indexes",
+      "description": "Extra indexes can allow dependency confusion; prefer a single trusted index.",
+      "category": "Configuration",
+      "tags": ["index"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_install/"
+    },
+    {
+      "name": "Configuration",
+      "syntax": "python -m pip config list\npython -m pip config set global.index-url https://example.com/simple",
+      "short": "View and set options",
+      "description": "Settings live in pip.conf or pip.ini.",
+      "category": "Configuration",
+      "tags": ["config"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_config/"
+    },
+    {
+      "name": "Cache",
+      "syntax": "python -m pip cache dir\npython -m pip cache list",
+      "short": "Inspect the download cache",
+      "description": "Speeds up repeated installs.",
+      "category": "Configuration",
+      "tags": ["cache"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_cache/"
+    },
+    {
+      "name": "Purge the cache",
+      "syntax": "python -m pip cache purge",
+      "short": "Delete cached downloads",
+      "description": "Frees disk space.",
+      "category": "Configuration",
+      "tags": ["cache"],
+      "docsUrl": "https://pip.pypa.io/en/stable/cli/pip_cache/",
+      "dangerous": true,
+      "danger": "Removes all cached files; later installs download everything again."
+    }
   ]
 }

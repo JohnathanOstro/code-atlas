@@ -1,26 +1,213 @@
-{"schemaVersion": 1, "id": "dotnet-cli", "tab": "cli", "name": ".NET CLI", "layer": "tool", "version": 1, "description": "The dotnet command: projects, build, test, packages, publish and tools.",
+{
+  "schemaVersion": 1,
+  "id": "dotnet-cli",
+  "tab": "cli",
+  "name": ".NET CLI",
+  "layer": "tool",
+  "version": 1,
+  "description": "The dotnet command: projects, build, test, packages, publish and tools.",
   "entries": [
-    {"name": "List SDKs and runtimes", "syntax": "dotnet --info\ndotnet --list-sdks\ndotnet --list-runtimes", "short": "What is installed?", "description": "Shows versions and the active SDK.", "category": "Setup", "tags": ["sdk"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet"},
-    {"name": "Create a project", "syntax": "dotnet new console -n MyApp\ndotnet new classlib -n MyLib\ndotnet new xunit -n MyApp.Tests", "short": "dotnet new", "description": "Run dotnet new list to see all templates.", "category": "Projects", "tags": ["template"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new"},
-    {"name": "Create a solution", "syntax": "dotnet new sln -n MySolution\ndotnet sln add MyApp/MyApp.csproj", "short": "Group projects", "description": "Add every project to the solution file.", "category": "Projects", "tags": ["solution"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-sln"},
-    {"name": "Reference another project", "syntax": "dotnet add MyApp reference MyLib", "short": "Project references", "description": "Adds a ProjectReference to MyApp.csproj.", "category": "Projects", "tags": ["reference"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-add-reference"},
-    {"name": "Restore packages", "syntax": "dotnet restore", "short": "Download dependencies", "description": "Runs automatically before build and run.", "category": "Build and run", "tags": ["nuget"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-restore"},
-    {"name": "Build", "syntax": "dotnet build\ndotnet build -c Release", "short": "Compile the project", "description": "Debug is the default configuration; -c Release builds optimized output.", "category": "Build and run", "tags": ["build"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-build"},
-    {"name": "Run", "syntax": "dotnet run\ndotnet run --project src/MyApp -- --name Ada", "short": "Build and run", "description": "Arguments after -- go to your program, not to dotnet.", "category": "Build and run", "tags": ["run"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-run"},
-    {"name": "Watch and re-run", "syntax": "dotnet watch run", "short": "Restart on file changes", "description": "Handy during development.", "category": "Build and run", "tags": ["watch"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-watch"},
-    {"name": "Clean", "syntax": "dotnet clean", "short": "Remove build output", "description": "Deletes the bin and obj outputs for the chosen configuration.", "category": "Build and run", "tags": ["build"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-clean"},
-    {"name": "Test", "syntax": "dotnet test\ndotnet test --filter \"FullyQualifiedName~Parser\"\ndotnet test --logger \"console;verbosity=detailed\"", "short": "Run unit tests", "description": "--filter selects tests by name or trait.", "category": "Testing", "tags": ["test"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-test"},
-    {"name": "Add a package", "syntax": "dotnet add package Newtonsoft.Json\ndotnet add package Serilog --version 4.0.0", "short": "Install from NuGet", "description": "Without --version the latest stable version is used.", "category": "Packages", "tags": ["nuget"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-add-package"},
-    {"name": "Remove a package", "syntax": "dotnet remove package Newtonsoft.Json", "short": "Uninstall a NuGet package", "description": "Edits the project file.", "category": "Packages", "tags": ["nuget"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-remove-package"},
-    {"name": "List packages", "syntax": "dotnet list package\ndotnet list package --outdated", "short": "See dependencies", "description": "--outdated shows newer versions.", "category": "Packages", "tags": ["nuget"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-list-package"},
-    {"name": "Publish (framework-dependent)", "syntax": "dotnet publish -c Release -o out", "short": "Create deployable output", "description": "Needs the .NET runtime on the target machine.", "category": "Publish", "tags": ["publish"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish"},
-    {"name": "Publish (self-contained, single file)", "syntax": "dotnet publish -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true", "short": "Runtime included", "description": "Pick a runtime identifier such as win-x64, osx-arm64 or linux-x64.", "category": "Publish", "tags": ["publish"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish"},
-    {"name": "Pack a NuGet package", "syntax": "dotnet pack -c Release", "short": "Create a .nupkg", "description": "Metadata comes from the project file.", "category": "Publish", "tags": ["nuget"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-pack"},
-    {"name": "Push a NuGet package", "syntax": "dotnet nuget push bin/Release/MyLib.1.0.0.nupkg --api-key <key> --source https://api.nuget.org/v3/index.json", "short": "Publish to NuGet", "description": "Never paste a real API key into shared notes or scripts.", "category": "Publish", "tags": ["nuget"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-push", "dangerous": true, "danger": "Publishing is public and a version cannot be replaced once pushed. Keep the API key secret."},
-    {"name": "Install a global tool", "syntax": "dotnet tool install -g dotnet-ef", "short": "dotnet tool install", "description": "Without -g the tool is installed into the current folder or manifest.", "category": "Tools", "tags": ["tool"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install"},
-    {"name": "Local tool manifest", "syntax": "dotnet new tool-manifest\ndotnet tool install dotnet-ef\ndotnet tool restore", "short": "Per-repository tools", "description": "The manifest pins tool versions for everyone on the team.", "category": "Tools", "tags": ["tool"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-restore"},
-    {"name": "List, update and uninstall tools", "syntax": "dotnet tool list -g\ndotnet tool update -g dotnet-ef\ndotnet tool uninstall -g dotnet-ef", "short": "Manage tools", "description": "Leave out -g for local tools.", "category": "Tools", "tags": ["tool"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-update"},
-    {"name": "Format code", "syntax": "dotnet format", "short": "Apply code style", "description": "Uses .editorconfig settings.", "category": "Quality", "tags": ["format"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-format"},
-    {"name": "Clear NuGet caches", "syntax": "dotnet nuget locals all --clear", "short": "Fix odd restore problems", "description": "Removes cached packages; the next restore downloads them again.", "category": "Packages", "tags": ["nuget"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-locals", "dangerous": true, "danger": "Deletes the local NuGet caches, so the next restore downloads everything again (slow, and needs network access)."}
+    {
+      "name": "List SDKs and runtimes",
+      "syntax": "dotnet --info\ndotnet --list-sdks\ndotnet --list-runtimes",
+      "short": "What is installed?",
+      "description": "Shows versions and the active SDK.",
+      "category": "Setup",
+      "tags": ["sdk"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet"
+    },
+    {
+      "name": "Create a project",
+      "syntax": "dotnet new console -n MyApp\ndotnet new classlib -n MyLib\ndotnet new xunit -n MyApp.Tests",
+      "short": "dotnet new",
+      "description": "Run dotnet new list to see all templates.",
+      "category": "Projects",
+      "tags": ["template"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new"
+    },
+    {
+      "name": "Create a solution",
+      "syntax": "dotnet new sln -n MySolution\ndotnet sln add MyApp/MyApp.csproj",
+      "short": "Group projects",
+      "description": "Add every project to the solution file.",
+      "category": "Projects",
+      "tags": ["solution"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-sln"
+    },
+    {
+      "name": "Reference another project",
+      "syntax": "dotnet add MyApp reference MyLib",
+      "short": "Project references",
+      "description": "Adds a ProjectReference to MyApp.csproj.",
+      "category": "Projects",
+      "tags": ["reference"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-add-reference"
+    },
+    {
+      "name": "Restore packages",
+      "syntax": "dotnet restore",
+      "short": "Download dependencies",
+      "description": "Runs automatically before build and run.",
+      "category": "Build and run",
+      "tags": ["nuget"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-restore"
+    },
+    {
+      "name": "Build",
+      "syntax": "dotnet build\ndotnet build -c Release",
+      "short": "Compile the project",
+      "description": "Debug is the default configuration; -c Release builds optimized output.",
+      "category": "Build and run",
+      "tags": ["build"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-build"
+    },
+    {
+      "name": "Run",
+      "syntax": "dotnet run\ndotnet run --project src/MyApp -- --name Ada",
+      "short": "Build and run",
+      "description": "Arguments after -- go to your program, not to dotnet.",
+      "category": "Build and run",
+      "tags": ["run"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-run"
+    },
+    {
+      "name": "Watch and re-run",
+      "syntax": "dotnet watch run",
+      "short": "Restart on file changes",
+      "description": "Handy during development.",
+      "category": "Build and run",
+      "tags": ["watch"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-watch"
+    },
+    {
+      "name": "Clean",
+      "syntax": "dotnet clean",
+      "short": "Remove build output",
+      "description": "Deletes the bin and obj outputs for the chosen configuration.",
+      "category": "Build and run",
+      "tags": ["build"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-clean"
+    },
+    {
+      "name": "Test",
+      "syntax": "dotnet test\ndotnet test --filter \"FullyQualifiedName~Parser\"\ndotnet test --logger \"console;verbosity=detailed\"",
+      "short": "Run unit tests",
+      "description": "--filter selects tests by name or trait.",
+      "category": "Testing",
+      "tags": ["test"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-test"
+    },
+    {
+      "name": "Add a package",
+      "syntax": "dotnet add package Newtonsoft.Json\ndotnet add package Serilog --version 4.0.0",
+      "short": "Install from NuGet",
+      "description": "Without --version the latest stable version is used.",
+      "category": "Packages",
+      "tags": ["nuget"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-add-package"
+    },
+    {
+      "name": "Remove a package",
+      "syntax": "dotnet remove package Newtonsoft.Json",
+      "short": "Uninstall a NuGet package",
+      "description": "Edits the project file.",
+      "category": "Packages",
+      "tags": ["nuget"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-remove-package"
+    },
+    {
+      "name": "List packages",
+      "syntax": "dotnet list package\ndotnet list package --outdated",
+      "short": "See dependencies",
+      "description": "--outdated shows newer versions.",
+      "category": "Packages",
+      "tags": ["nuget"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-list-package"
+    },
+    {
+      "name": "Publish (framework-dependent)",
+      "syntax": "dotnet publish -c Release -o out",
+      "short": "Create deployable output",
+      "description": "Needs the .NET runtime on the target machine.",
+      "category": "Publish",
+      "tags": ["publish"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish"
+    },
+    {
+      "name": "Publish (self-contained, single file)",
+      "syntax": "dotnet publish -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true",
+      "short": "Runtime included",
+      "description": "Pick a runtime identifier such as win-x64, osx-arm64 or linux-x64.",
+      "category": "Publish",
+      "tags": ["publish"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish"
+    },
+    {
+      "name": "Pack a NuGet package",
+      "syntax": "dotnet pack -c Release",
+      "short": "Create a .nupkg",
+      "description": "Metadata comes from the project file.",
+      "category": "Publish",
+      "tags": ["nuget"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-pack"
+    },
+    {
+      "name": "Push a NuGet package",
+      "syntax": "dotnet nuget push bin/Release/MyLib.1.0.0.nupkg --api-key <key> --source https://api.nuget.org/v3/index.json",
+      "short": "Publish to NuGet",
+      "description": "Never paste a real API key into shared notes or scripts.",
+      "category": "Publish",
+      "tags": ["nuget"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-push",
+      "dangerous": true,
+      "danger": "Publishing is public and a version cannot be replaced once pushed. Keep the API key secret."
+    },
+    {
+      "name": "Install a global tool",
+      "syntax": "dotnet tool install -g dotnet-ef",
+      "short": "dotnet tool install",
+      "description": "Without -g the tool is installed into the current folder or manifest.",
+      "category": "Tools",
+      "tags": ["tool"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install"
+    },
+    {
+      "name": "Local tool manifest",
+      "syntax": "dotnet new tool-manifest\ndotnet tool install dotnet-ef\ndotnet tool restore",
+      "short": "Per-repository tools",
+      "description": "The manifest pins tool versions for everyone on the team.",
+      "category": "Tools",
+      "tags": ["tool"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-restore"
+    },
+    {
+      "name": "List, update and uninstall tools",
+      "syntax": "dotnet tool list -g\ndotnet tool update -g dotnet-ef\ndotnet tool uninstall -g dotnet-ef",
+      "short": "Manage tools",
+      "description": "Leave out -g for local tools.",
+      "category": "Tools",
+      "tags": ["tool"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-update"
+    },
+    {
+      "name": "Format code",
+      "syntax": "dotnet format",
+      "short": "Apply code style",
+      "description": "Uses .editorconfig settings.",
+      "category": "Quality",
+      "tags": ["format"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-format"
+    },
+    {
+      "name": "Clear NuGet caches",
+      "syntax": "dotnet nuget locals all --clear",
+      "short": "Fix odd restore problems",
+      "description": "Removes cached packages; the next restore downloads them again.",
+      "category": "Packages",
+      "tags": ["nuget"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-locals",
+      "dangerous": true,
+      "danger": "Deletes the local NuGet caches, so the next restore downloads everything again (slow, and needs network access)."
+    }
   ]
 }
