@@ -132,6 +132,51 @@
             "category": "Search",
             "tags": ["command", "executable", "path"],
             "docsUrl": "https://man7.org/linux/man-pages/man1/which.1.html"
+        },
+        {
+            "name": "Display system information",
+            "syntax": "uname\nuname -a",
+            "short": "Show system and kernel details",
+            "description": "Displays system information such as the kernel name and, with -a, additional system details.",
+            "category": "System Information",
+            "tags": ["system", "kernel", "uname"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#uname-invocation"
+        },
+        {
+            "name": "Display the host name",
+            "syntax": "hostname",
+            "short": "Show the system host name",
+            "description": "Displays the system's host name. Changing the host name requires appropriate permissions and system configuration.",
+            "category": "System Information",
+            "tags": ["system", "host", "hostname"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/hostname.1.html"
+        },
+        {
+            "name": "Show system uptime",
+            "syntax": "uptime",
+            "short": "Show how long the system has been running",
+            "description": "Displays system uptime, current time, active users, and load averages.",
+            "category": "System Information",
+            "tags": ["system", "uptime", "load"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/uptime.1.html"
+        },
+        {
+            "name": "Display disk space usage",
+            "syntax": "df\ndf -h",
+            "short": "Show filesystem disk usage",
+            "description": "Displays disk space usage for mounted filesystems. Use -h for human-readable sizes.",
+            "category": "System Information",
+            "tags": ["disk", "filesystem", "storage"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#df-invocation"
+        },
+        {
+            "name": "Display memory usage",
+            "syntax": "free\nfree -h",
+            "short": "Show system memory usage",
+            "description": "Displays available and used physical and swap memory. Use -h for human-readable sizes.",
+            "category": "System Information",
+            "tags": ["memory", "ram", "swap"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/free.1.html"
         }
     ]
 }
