@@ -224,6 +224,42 @@
             "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#chown-invocation",
             "dangerous": true,
             "danger": "Changing ownership can make files inaccessible or affect running services. Recursive changes can alter many files."
+        },
+        {
+            "name": "Test network connectivity",
+            "syntax": "ping <host>\nping -c <count> <host>",
+            "short": "Send network packets to a host",
+            "description": "Checks whether a host is reachable and reports round-trip network latency.",
+            "category": "Networking",
+            "tags": ["network", "ping", "connectivity"],
+            "docsUrl": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        {
+            "name": "Display and configure network interfaces",
+            "syntax": "ip addr\nip link\nip route",
+            "short": "Display network interfaces and routes",
+            "description": "Shows network interfaces, addresses, links, and routing information.",
+            "category": "Networking",
+            "tags": ["network", "ip", "interfaces", "routing"],
+            "docsUrl": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        {
+            "name": "Transfer data from a URL",
+            "syntax": "curl <url>\ncurl -I <url>\ncurl -O <url>",
+            "short": "Make network requests or download files",
+            "description": "Transfers data to or from a server using supported network protocols such as HTTP and HTTPS.",
+            "category": "Networking",
+            "tags": ["network", "curl", "http", "download"],
+            "docsUrl": "https://curl.se/docs/manpage.html"
+        },
+        {
+            "name": "Download files from a URL",
+            "syntax": "wget <url>\nwget -O <file> <url>",
+            "short": "Download files from the network",
+            "description": "Downloads files from HTTP, HTTPS, or FTP URLs.",
+            "category": "Networking",
+            "tags": ["network", "wget", "download"],
+            "docsUrl": "https://www.gnu.org/software/wget/manual/wget.html"
         }
     ]
 }
