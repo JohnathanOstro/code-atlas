@@ -58,9 +58,31 @@ Keep changes focused: one idea per commit and per pull request, with a clear mes
 3. For a right-to-left language, check mixed-direction text (numbers, code, URLs) in the app.
 4. Run `npm test`. Fixes to existing translations are welcome too; please mention if you are a native speaker.
 
-### Adding a cheat sheet pack
+### Adding a Cheat Sheet Pack
 
-Packs are JSON files in `src/content/packs/` that follow `schemas/cheatsheet-pack.schema.json`. Register the file in `src/db/cheatsheet.ts`, give it a stable `id`, link to official documentation where you can, and mark destructive commands with `dangerous` and a plain explanation in `danger`. Add the technology names that should suggest the pack to `STACK_PACKS` in the same file.
+Cheat sheet packs are stored as JSON files in `src/content/packs/`.
+
+When adding a new premade pack, follow these steps:
+
+1. **Create the pack file**
+   - Add a new JSON file under `src/content/packs/`.
+   - Follow the structure of existing packs.
+   - Make sure the pack conforms to `schemas/cheatsheet-pack.schema.json`.
+
+2. **Register the pack**
+   - Open `src/db/cheatsheet.ts`.
+   - Import the new JSON file alongside the existing pack imports.
+   - Add the imported pack to the `PREMADE_PACKS` array.
+
+3. **Validate the pack**
+   - Run `npm run schemas` to validate the pack data.
+   - Run the project's other relevant checks.
+
+4. **Test the pack in the application**
+   - Verify that the pack appears in the Cheat Sheets section.
+   - Check that its entries, categories, search, and documentation links work correctly.
+
+**Important:** Adding a JSON file to `src/content/packs/` alone is not sufficient. The pack must also be imported and registered in `PREMADE_PACKS` in order to appear in the application.
 
 ## Tests
 
