@@ -5,7 +5,7 @@
     "name": "Linux",
     "layer": "tool",
     "version": 1,
-    "description": "Basic Linux commands for everyday terminal usage",
+    "description": "Basic Linux commands for everyday terminal usage.",
     "entries": [
         {
             "name": "Print working directory",
@@ -15,7 +15,24 @@
             "category": "Navigation",
             "tags": ["navigation"],
             "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#pwd-invocation"
+        },
+        {
+            "name": "List directory contents",
+            "syntax": "ls",
+            "short": "List files and directories",
+            "description": "Lists the contents of a directory.",
+            "category": "Navigation",
+            "tags": ["navigation"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#ls-invocation"
+        },
+        {
+            "name": "Change directory",
+            "syntax": "cd <directory>",
+            "short": "Change current directory",
+            "description": "Changes the current working directory to the specified directory.",
+            "category": "Navigation",
+            "tags": ["navigation"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#cd-invocation"
         }
     ]
-
 }
