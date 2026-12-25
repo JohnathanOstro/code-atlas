@@ -1,0 +1,265 @@
+{
+    "schemaVersion": 1,
+    "id": "linux",
+    "tab": "cli",
+    "name": "Linux",
+    "layer": "tool",
+    "version": 1,
+    "description": "Basic Linux commands for everyday terminal usage.",
+    "entries": [
+        {
+            "name": "Print working directory",
+            "syntax": "pwd",
+            "short": "Show current directory",
+            "description": "Displays the path of the current working directory.",
+            "category": "Navigation",
+            "tags": ["navigation"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#pwd-invocation"
+        },
+        {
+            "name": "List directory contents",
+            "syntax": "ls\nls -l\nls -a",
+            "short": "List files and directories",
+            "description": "Lists the contents of a directory.",
+            "category": "Navigation",
+            "tags": ["navigation"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#ls-invocation"
+        },
+        {
+            "name": "Change directory",
+            "syntax": "cd <directory>",
+            "short": "Change current directory",
+            "description": "Changes the current working directory to the specified directory.",
+            "category": "Navigation",
+            "tags": ["navigation"],
+            "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-cd"
+        },
+        {
+            "name": "Create a new directory",
+            "syntax": "mkdir <directory>",
+            "short": "Make a new directory",
+            "description": "Creates a new directory with the specified name.",
+            "category": "File Management",
+            "tags": ["file management"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#mkdir-invocation"
+        },
+        {
+            "name": "Create or update a file",
+            "syntax": "touch <file>",
+            "short": "Create or update a file",
+            "description": "Creates a new file or updates the timestamp of an existing file.",
+            "category": "File Management",
+            "tags": ["file management"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#touch-invocation"
+        },
+        {
+            "name": "Copy files and directories",
+            "syntax": "cp <source> <destination>\ncp -r <source-directory> <destination-directory>",
+            "short": "Copy files or directories",
+            "description": "Copies a file to a destination or recursively copies a directory.",
+            "category": "File Management",
+            "tags": ["file management", "copy"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#cp-invocation"
+        },
+        {
+            "name": "Move or rename files",
+            "syntax": "mv <source> <destination>\nmv old-name new-name",
+            "short": "Move or rename files",
+            "description": "Moves files or directories to a destination, or renames a file.",
+            "category": "File Management",
+            "tags": ["file management", "move", "rename"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#mv-invocation"
+        },
+        {
+            "name": "Show entire file contents",
+            "syntax": "cat <file>",
+            "short": "Display file contents",
+            "description": "Displays the entire contents of a file.",
+            "category": "File Content",
+            "tags": ["file content", "display"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#cat-invocation"
+        },
+        {
+            "name": "View file contents page by page",
+            "syntax": "less <file>",
+            "short": "View file contents page by page",
+            "description": "Displays the contents of a file one page at a time.",
+            "category": "File Content",
+            "tags": ["file content", "view"],
+            "docsUrl": "https://www.gnu.org/software/less/manual/less.html"
+        },
+        {
+            "name": "View file top lines",
+            "syntax": "head <file>\nhead -n <number> <file>",
+            "short": "View file top lines",
+            "description": "Displays the first few lines of a file.",
+            "category": "File Content",
+            "tags": ["file content", "display"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#head-invocation"
+        },
+        {
+            "name": "View file bottom lines",
+            "syntax": "tail <file>\ntail -n <number> <file>",
+            "short": "View file bottom lines",
+            "description": "Displays the last few lines of a file.",
+            "category": "File Content",
+            "tags": ["file content", "display"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#tail-invocation"
+        },
+        {
+            "name": "Find a file or directory",
+            "syntax": "find <directory> -name <filename>",
+            "short": "Find a file or directory",
+            "description": "Searches for a file or directory in a specified location.",
+            "category": "Search",
+            "tags": ["file search", "find"],
+            "docsUrl": "https://www.gnu.org/software/findutils/manual/find.html"
+        },
+        {
+            "name": "Search for pattern in files",
+            "syntax": "grep <pattern> <file>\ngrep -r <pattern> <directory>",
+            "short": "Search for pattern in files",
+            "description": "Searches for a text pattern inside files. With -r, searches recursively through files in a directory.",
+            "category": "Search",
+            "tags": ["file search", "grep"],
+            "docsUrl": "https://www.gnu.org/software/grep/manual/grep.html"
+        },
+        {
+            "name": "Locate a command",
+            "syntax": "which <command>",
+            "short": "Find the executable path",
+            "description": "Displays the path of the executable that would run for a command. 'which' isn't always installed by default on all Linux distributions, but it is commonly available.",
+            "category": "Search",
+            "tags": ["command", "executable", "path"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/which.1.html"
+        },
+        {
+            "name": "Display system information",
+            "syntax": "uname\nuname -a",
+            "short": "Show system and kernel details",
+            "description": "Displays system information such as the kernel name and, with -a, additional system details.",
+            "category": "System Information",
+            "tags": ["system", "kernel", "uname"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#uname-invocation"
+        },
+        {
+            "name": "Display the host name",
+            "syntax": "hostname",
+            "short": "Show the system host name",
+            "description": "Displays the system's host name. Changing the host name requires appropriate permissions and system configuration.",
+            "category": "System Information",
+            "tags": ["system", "host", "hostname"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/hostname.1.html"
+        },
+        {
+            "name": "Show system uptime",
+            "syntax": "uptime",
+            "short": "Show how long the system has been running",
+            "description": "Displays system uptime, current time, active users, and load averages.",
+            "category": "System Information",
+            "tags": ["system", "uptime", "load"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/uptime.1.html"
+        },
+        {
+            "name": "Display disk space usage",
+            "syntax": "df\ndf -h",
+            "short": "Show filesystem disk usage",
+            "description": "Displays disk space usage for mounted filesystems. Use -h for human-readable sizes.",
+            "category": "System Information",
+            "tags": ["disk", "filesystem", "storage"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#df-invocation"
+        },
+        {
+            "name": "Display memory usage",
+            "syntax": "free\nfree -h",
+            "short": "Show system memory usage",
+            "description": "Displays available and used physical and swap memory. Use -h for human-readable sizes.",
+            "category": "System Information",
+            "tags": ["memory", "ram", "swap"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/free.1.html"
+        },
+        {
+            "name": "Display running processes",
+            "syntax": "ps\nps aux",
+            "short": "Show currently running processes",
+            "description": "Displays information about currently running processes. Use 'ps aux' for a detailed view.",
+            "category": "Processes",
+            "tags": ["processes", "system", "ps"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/ps.1.html"
+        },
+        {
+            "name": "Monitor system processes in real-time",
+            "syntax": "top\ntop -u <username>",
+            "short": "Real-time process monitoring",
+            "description": "Displays a dynamic, real-time view of running processes. Use 'top -u <username>' to filter by user.",
+            "category": "Processes",
+            "tags": ["processes", "monitoring", "top"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/top.1.html"
+        },
+        {
+            "name": "kill a process",
+            "syntax": "kill <pid>\nkill -9 <pid>",
+            "short": "Terminate a process",
+            "description": "Sends a signal to a process to terminate it. Use 'kill -9' for forceful termination.",
+            "category": "Processes",
+            "tags": ["processes", "kill", "terminate"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/kill.1.html"
+        },
+        {
+            "name": "Change file permissions",
+            "syntax": "chmod <permissions> <file>\nchmod 755 <file>\nchmod -R 755 <directory>",
+            "short": "Set file or directory access permissions",
+            "description": "Changes read, write, and execute permissions using symbolic or numeric modes. Use -R to apply changes recursively.",
+            "category": "Permissions",
+            "tags": ["permissions", "chmod", "access"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#chmod-invocation"
+        },
+        {
+            "name": "Change file ownership",
+            "syntax": "chown <owner> <file>\nchown <owner>:<group> <file>\nchown -R <owner>:<group> <directory>",
+            "short": "Change owner and group",
+            "description": "Changes the user owner and optionally the group owner of a file or directory. Use -R to apply changes recursively.",
+            "category": "Permissions",
+            "tags": ["permissions", "chown", "ownership"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#chown-invocation",
+            "dangerous": true,
+            "danger": "Changing ownership can make files inaccessible or affect running services. Recursive changes can alter many files."
+        },
+        {
+            "name": "Test network connectivity",
+            "syntax": "ping <host>\nping -c <count> <host>",
+            "short": "Send network packets to a host",
+            "description": "Checks whether a host is reachable and reports round-trip network latency.",
+            "category": "Networking",
+            "tags": ["network", "ping", "connectivity"],
+            "docsUrl": "https://man7.org/linux/man-pages/man8/ping.8.html"
+        },
+        {
+            "name": "Display and configure network interfaces",
+            "syntax": "ip addr\nip link\nip route",
+            "short": "Display network interfaces and routes",
+            "description": "Shows network interfaces, addresses, links, and routing information.",
+            "category": "Networking",
+            "tags": ["network", "ip", "interfaces", "routing"],
+            "docsUrl": "https://man7.org/linux/man-pages/man8/ip.8.html"
+        },
+        {
+            "name": "Transfer data from a URL",
+            "syntax": "curl <url>\ncurl -I <url>\ncurl -O <url>",
+            "short": "Make network requests or download files",
+            "description": "Transfers data to or from a server using supported network protocols such as HTTP and HTTPS.",
+            "category": "Networking",
+            "tags": ["network", "curl", "http", "download"],
+            "docsUrl": "https://curl.se/docs/manpage.html"
+        },
+        {
+            "name": "Download files from a URL",
+            "syntax": "wget <url>\nwget -O <file> <url>",
+            "short": "Download files from the network",
+            "description": "Downloads files from HTTP, HTTPS, or FTP URLs.",
+            "category": "Networking",
+            "tags": ["network", "wget", "download"],
+            "docsUrl": "https://www.gnu.org/software/wget/manual/wget.html"
+        }
+    ]
+}
