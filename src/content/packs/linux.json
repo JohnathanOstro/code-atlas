@@ -1,0 +1,21 @@
+{
+    "schemaVersion": 1,
+    "id": "linux",
+    "tab": "cli",
+    "name": "Linux",
+    "layer": "tool",
+    "version": 1,
+    "description": "Basic Linux commands for everyday terminal usage",
+    "entries": [
+        {
+            "name": "Print working directory",
+            "syntax": "pwd",
+            "short": "Show current directory",
+            "description": "Displays the path of the current working directory.",
+            "category": "Navigation",
+            "tags": ["navigation"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#pwd-invocation"
+        }
+    ]
+
+}
