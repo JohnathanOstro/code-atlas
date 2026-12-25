@@ -177,6 +177,33 @@
             "category": "System Information",
             "tags": ["memory", "ram", "swap"],
             "docsUrl": "https://man7.org/linux/man-pages/man1/free.1.html"
+        },
+        {
+            "name": "Display running processes",
+            "syntax": "ps\nps aux",
+            "short": "Show currently running processes",
+            "description": "Displays information about currently running processes. Use 'ps aux' for a detailed view.",
+            "category": "Processes",
+            "tags": ["processes", "system", "ps"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/ps.1.html"
+        },
+        {
+            "name": "Monitor system processes in real-time",
+            "syntax": "top\ntop -u <username>",
+            "short": "Real-time process monitoring",
+            "description": "Displays a dynamic, real-time view of running processes. Use 'top -u <username>' to filter by user.",
+            "category": "Processes",
+            "tags": ["processes", "monitoring", "top"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/top.1.html"
+        },
+        {
+            "name": "kill a process",
+            "syntax": "kill <pid>\nkill -9 <pid>",
+            "short": "Terminate a process",
+            "description": "Sends a signal to a process to terminate it. Use 'kill -9' for forceful termination.",
+            "category": "Processes",
+            "tags": ["processes", "kill", "terminate"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/kill.1.html"
         }
     ]
 }
