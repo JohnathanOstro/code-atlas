@@ -1,43 +1,369 @@
-{"schemaVersion": 1, "id": "dotnet-bcl", "tab": "pl", "name": ".NET Base Class Library", "language": "C#", "layer": "library", "version": 1, "description": "Everyday types from System, Collections, LINQ, IO, Net.Http and Threading.",
+{
+  "schemaVersion": 1,
+  "id": "dotnet-bcl",
+  "tab": "pl",
+  "name": ".NET Base Class Library",
+  "language": "C#",
+  "layer": "library",
+  "version": 1,
+  "description": "Everyday types from System, Collections, LINQ, IO, Net.Http and Threading.",
   "entries": [
-    {"name": "String methods", "syntax": "var parts = line.Split(',', StringSplitOptions.TrimEntries);\nstring.Join(\", \", parts);\ntext.Contains(\"x\");  text.Replace(\"a\", \"b\");  text.Trim();", "short": "System.String", "description": "Strings are immutable; every method returns a new string.", "category": "System", "tags": ["string"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string"},
-    {"name": "string.IsNullOrWhiteSpace", "syntax": "if (string.IsNullOrWhiteSpace(input)) { ... }", "short": "Check for empty text", "description": "True for null, empty and whitespace-only strings.", "category": "System", "tags": ["string"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.isnullorwhitespace"},
-    {"name": "TryParse", "syntax": "if (int.TryParse(text, out var n)) { ... }\nint.TryParse(text, CultureInfo.InvariantCulture, out var m);", "short": "Parse without exceptions", "description": "Pass CultureInfo.InvariantCulture for data files so results do not depend on the user’s locale.", "category": "System", "tags": ["parse"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.int32.tryparse"},
-    {"name": "StringBuilder", "syntax": "var sb = new StringBuilder();\nsb.Append(\"a\").AppendLine(\"b\");\nvar s = sb.ToString();", "short": "Build large strings", "description": "Avoids creating a new string on every concatenation in loops.", "category": "System.Text", "tags": ["string"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.text.stringbuilder"},
-    {"name": "Math", "syntax": "Math.Max(a, b);  Math.Round(x, 2);  Math.Clamp(v, 0, 100);  Math.Sqrt(x);", "short": "Common math", "description": "Math.Clamp keeps a value within a range.", "category": "System", "tags": ["math"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.math"},
-    {"name": "DateTime and DateTimeOffset", "syntax": "var now = DateTimeOffset.UtcNow;\nvar day = DateOnly.FromDateTime(DateTime.Today);\nnow.ToString(\"O\");", "short": "Dates and times", "description": "Prefer DateTimeOffset and UTC for stored timestamps; DateOnly for calendar dates without a time.", "category": "System", "tags": ["time"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.datetime"},
-    {"name": "TimeSpan", "syntax": "var span = TimeSpan.FromMinutes(90);\nspan.TotalHours;", "short": "Durations", "description": "Subtracting two DateTime values gives a TimeSpan.", "category": "System", "tags": ["time"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.timespan"},
-    {"name": "Guid", "syntax": "var id = Guid.NewGuid();", "short": "Unique identifiers", "description": "Good for IDs generated on any machine without coordination.", "category": "System", "tags": ["id"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.guid"},
-    {"name": "Console", "syntax": "Console.WriteLine(\"text\");\nvar line = Console.ReadLine();\nConsole.Error.WriteLine(\"error\");", "short": "Console I/O", "description": "ReadLine returns null at end of input.", "category": "System", "tags": ["io"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.console"},
-    {"name": "Environment", "syntax": "Environment.GetEnvironmentVariable(\"HOME\");\nEnvironment.Exit(1);\nEnvironment.NewLine;", "short": "Process environment", "description": "Returns null when a variable is not set.", "category": "System", "tags": ["env"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.environment"},
-    {"name": "Random", "syntax": "var n = Random.Shared.Next(1, 7);   // 1..6", "short": "Random numbers", "description": "Not suitable for security; use RandomNumberGenerator for that.", "category": "System", "tags": ["random"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.random"},
-    {"name": "Convert and BitConverter", "syntax": "Convert.ToBase64String(bytes);\nConvert.FromHexString(\"FF00\");\nBitConverter.GetBytes(42);", "short": "Encoding helpers", "description": "BitConverter uses the machine byte order; check BitConverter.IsLittleEndian.", "category": "System", "tags": ["bytes", "endianness"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.convert"},
-    {"name": "BinaryPrimitives", "syntax": "using System.Buffers.Binary;\nBinaryPrimitives.WriteUInt32LittleEndian(span, 5);\nvar v = BinaryPrimitives.ReadUInt32LittleEndian(span);", "short": "Explicit byte order", "description": "Use it for file headers and network formats.", "category": "System.Buffers.Binary", "tags": ["bytes", "endianness"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.buffers.binary.binaryprimitives"},
-    {"name": "List<T>", "syntax": "var list = new List<int> { 1, 2, 3 };\nlist.Add(4);  list.Remove(2);  list.Sort();\nlist.Find(x => x > 2);", "short": "Resizable list", "description": "Indexing is zero-based. Modifying a list during foreach throws.", "category": "System.Collections.Generic", "tags": ["collection"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1"},
-    {"name": "Dictionary<TKey, TValue>", "syntax": "var map = new Dictionary<string, int>();\nmap[\"a\"] = 1;\nif (map.TryGetValue(\"a\", out var v)) { ... }\nmap.ContainsKey(\"a\");", "short": "Key-value lookup", "description": "The indexer throws KeyNotFoundException for a missing key; use TryGetValue.", "category": "System.Collections.Generic", "tags": ["collection"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2"},
-    {"name": "HashSet<T>", "syntax": "var seen = new HashSet<string>();\nif (!seen.Add(item)) { /* duplicate */ }", "short": "Unique values", "description": "Add returns false when the item is already present.", "category": "System.Collections.Generic", "tags": ["collection"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1"},
-    {"name": "Queue<T> and Stack<T>", "syntax": "var q = new Queue<int>();  q.Enqueue(1);  q.Dequeue();\nvar s = new Stack<int>();  s.Push(1);  s.Pop();", "short": "FIFO and LIFO", "description": "Use TryDequeue / TryPop to avoid exceptions on empty collections.", "category": "System.Collections.Generic", "tags": ["collection"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.queue-1"},
-    {"name": "LINQ: filter and project", "syntax": "using System.Linq;\nvar names = people.Where(p => p.Age > 18).Select(p => p.Name);", "short": "Where and Select", "description": "Deferred execution: nothing runs until you enumerate.", "category": "System.Linq", "tags": ["linq"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable"},
-    {"name": "LINQ: order and group", "syntax": "people.OrderBy(p => p.Name).ThenByDescending(p => p.Age);\npeople.GroupBy(p => p.City).Select(g => (g.Key, g.Count()));", "short": "OrderBy and GroupBy", "description": "OrderBy is stable.", "category": "System.Linq", "tags": ["linq"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.groupby"},
-    {"name": "LINQ: quantifiers and aggregates", "syntax": "items.Any();  items.All(x => x > 0);  items.Count();\nitems.Sum(x => x.Price);  items.Max();  items.FirstOrDefault();", "short": "Any, All, Sum, First …", "description": "First throws if empty; FirstOrDefault returns default.", "category": "System.Linq", "tags": ["linq"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable"},
-    {"name": "LINQ: ToDictionary, Distinct, Take, Skip", "syntax": "items.Distinct().Take(10).Skip(5);\nitems.ToDictionary(x => x.Id);", "short": "Shape results", "description": "ToDictionary throws on duplicate keys.", "category": "System.Linq", "tags": ["linq"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.todictionary"},
-    {"name": "File: read and write text", "syntax": "string text = File.ReadAllText(path);\nFile.WriteAllText(path, text);\nFile.AppendAllText(path, \"more\");\nforeach (var line in File.ReadLines(path)) { ... }", "short": "System.IO.File", "description": "ReadLines streams lines lazily; ReadAllLines loads everything.", "category": "System.IO", "tags": ["file"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file", "mistakes": ["WriteAllText replaces the whole file."]},
-    {"name": "File: bytes", "syntax": "byte[] data = File.ReadAllBytes(path);\nFile.WriteAllBytes(path, data);", "short": "Binary files", "description": "For very large files use FileStream and read in chunks.", "category": "System.IO", "tags": ["file", "binary"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file.readallbytes"},
-    {"name": "File: exists, copy, move", "syntax": "File.Exists(path);\nFile.Copy(src, dst, overwrite: true);\nFile.Move(src, dst);", "short": "Manage files", "description": "Check existence before reading.", "category": "System.IO", "tags": ["file"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file"},
-    {"name": "File.Delete", "syntax": "File.Delete(path);", "short": "Delete a file", "description": "Does nothing if the file does not exist.", "category": "System.IO", "tags": ["file"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file.delete", "dangerous": true, "danger": "Permanently deletes the file without using the recycle bin."},
-    {"name": "Directory", "syntax": "Directory.CreateDirectory(path);\nDirectory.GetFiles(path, \"*.txt\", SearchOption.AllDirectories);\nDirectory.Exists(path);", "short": "Folders", "description": "CreateDirectory also creates missing parent folders.", "category": "System.IO", "tags": ["directory"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.directory"},
-    {"name": "Directory.Delete (recursive)", "syntax": "Directory.Delete(path, recursive: true);", "short": "Delete a folder tree", "description": "With recursive: true everything inside is removed.", "category": "System.IO", "tags": ["directory"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.directory.delete", "dangerous": true, "danger": "Permanently deletes the folder and all contents. Double-check the path."},
-    {"name": "Path", "syntax": "Path.Combine(\"data\", \"file.txt\");\nPath.GetFileName(p);  Path.GetExtension(p);  Path.GetFullPath(p);", "short": "Work with paths", "description": "Never join paths with + because separators differ per OS.", "category": "System.IO", "tags": ["path"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.path"},
-    {"name": "StreamReader and StreamWriter", "syntax": "using var reader = new StreamReader(path);\nwhile (reader.ReadLine() is { } line) { ... }\nusing var writer = new StreamWriter(outPath);\nwriter.WriteLine(\"text\");", "short": "Line-by-line I/O", "description": "Dispose them so data is flushed.", "category": "System.IO", "tags": ["stream"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.streamreader"},
-    {"name": "HttpClient GET", "syntax": "using var http = new HttpClient();\nvar body = await http.GetStringAsync(\"https://example.com\");", "short": "Download text", "description": "Reuse one HttpClient for the life of the app instead of creating one per request.", "category": "System.Net.Http", "tags": ["http"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient", "mistakes": ["Creating a new HttpClient per request can exhaust sockets."]},
-    {"name": "HttpClient POST JSON", "syntax": "var response = await http.PostAsJsonAsync(url, payload);\nresponse.EnsureSuccessStatusCode();\nvar result = await response.Content.ReadFromJsonAsync<Result>();", "short": "Send and receive JSON", "description": "EnsureSuccessStatusCode throws for non-2xx responses.", "category": "System.Net.Http", "tags": ["http", "json"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient"},
-    {"name": "System.Text.Json", "syntax": "var json = JsonSerializer.Serialize(obj, new JsonSerializerOptions { WriteIndented = true });\nvar back = JsonSerializer.Deserialize<Person>(json);", "short": "JSON serialization", "description": "Property names are case-sensitive by default; pass options to relax that.", "category": "System.Text.Json", "tags": ["json"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonserializer"},
-    {"name": "Thread and lock", "syntax": "var t = new Thread(() => Work());\nt.Start();\nt.Join();\n\nlock (gate) { shared++; }", "short": "Low-level threads", "description": "Prefer tasks for most work. Lock on a private object, never on this or a string.", "category": "System.Threading", "tags": ["thread"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.thread"},
-    {"name": "Interlocked", "syntax": "Interlocked.Increment(ref counter);", "short": "Atomic operations", "description": "Cheaper than lock for simple counters.", "category": "System.Threading", "tags": ["thread"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.interlocked"},
-    {"name": "CancellationToken", "syntax": "using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));\nawait DoWorkAsync(cts.Token);", "short": "Cooperative cancellation", "description": "Pass the token down and check it in loops.", "category": "System.Threading", "tags": ["async", "cancellation"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken"},
-    {"name": "Task.Run", "syntax": "var result = await Task.Run(() => HeavyCompute());", "short": "Offload CPU work", "description": "Use it for CPU-bound work, not for waiting on I/O.", "category": "System.Threading.Tasks", "tags": ["task"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.run"},
-    {"name": "Task.WhenAll", "syntax": "var results = await Task.WhenAll(urls.Select(u => http.GetStringAsync(u)));", "short": "Await several tasks", "description": "Starts all tasks, then waits for all of them.", "category": "System.Threading.Tasks", "tags": ["task"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.whenall"},
-    {"name": "Task.Delay", "syntax": "await Task.Delay(TimeSpan.FromSeconds(1));", "short": "Asynchronous pause", "description": "Unlike Thread.Sleep it does not block a thread.", "category": "System.Threading.Tasks", "tags": ["task"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.delay"},
-    {"name": "Parallel.ForEach", "syntax": "Parallel.ForEach(items, item => Process(item));", "short": "Data parallelism", "description": "Only helps for CPU-bound work and thread-safe bodies.", "category": "System.Threading.Tasks", "tags": ["parallel"], "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.parallel"}
+    {
+      "name": "String methods",
+      "syntax": "var parts = line.Split(',', StringSplitOptions.TrimEntries);\nstring.Join(\", \", parts);\ntext.Contains(\"x\");  text.Replace(\"a\", \"b\");  text.Trim();",
+      "short": "System.String",
+      "description": "Strings are immutable; every method returns a new string.",
+      "category": "System",
+      "tags": ["string"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string"
+    },
+    {
+      "name": "string.IsNullOrWhiteSpace",
+      "syntax": "if (string.IsNullOrWhiteSpace(input)) { ... }",
+      "short": "Check for empty text",
+      "description": "True for null, empty and whitespace-only strings.",
+      "category": "System",
+      "tags": ["string"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.string.isnullorwhitespace"
+    },
+    {
+      "name": "TryParse",
+      "syntax": "if (int.TryParse(text, out var n)) { ... }\nint.TryParse(text, CultureInfo.InvariantCulture, out var m);",
+      "short": "Parse without exceptions",
+      "description": "Pass CultureInfo.InvariantCulture for data files so results do not depend on the user’s locale.",
+      "category": "System",
+      "tags": ["parse"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.int32.tryparse"
+    },
+    {
+      "name": "StringBuilder",
+      "syntax": "var sb = new StringBuilder();\nsb.Append(\"a\").AppendLine(\"b\");\nvar s = sb.ToString();",
+      "short": "Build large strings",
+      "description": "Avoids creating a new string on every concatenation in loops.",
+      "category": "System.Text",
+      "tags": ["string"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.text.stringbuilder"
+    },
+    {
+      "name": "Math",
+      "syntax": "Math.Max(a, b);  Math.Round(x, 2);  Math.Clamp(v, 0, 100);  Math.Sqrt(x);",
+      "short": "Common math",
+      "description": "Math.Clamp keeps a value within a range.",
+      "category": "System",
+      "tags": ["math"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.math"
+    },
+    {
+      "name": "DateTime and DateTimeOffset",
+      "syntax": "var now = DateTimeOffset.UtcNow;\nvar day = DateOnly.FromDateTime(DateTime.Today);\nnow.ToString(\"O\");",
+      "short": "Dates and times",
+      "description": "Prefer DateTimeOffset and UTC for stored timestamps; DateOnly for calendar dates without a time.",
+      "category": "System",
+      "tags": ["time"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.datetime"
+    },
+    {
+      "name": "TimeSpan",
+      "syntax": "var span = TimeSpan.FromMinutes(90);\nspan.TotalHours;",
+      "short": "Durations",
+      "description": "Subtracting two DateTime values gives a TimeSpan.",
+      "category": "System",
+      "tags": ["time"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.timespan"
+    },
+    {
+      "name": "Guid",
+      "syntax": "var id = Guid.NewGuid();",
+      "short": "Unique identifiers",
+      "description": "Good for IDs generated on any machine without coordination.",
+      "category": "System",
+      "tags": ["id"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.guid"
+    },
+    {
+      "name": "Console",
+      "syntax": "Console.WriteLine(\"text\");\nvar line = Console.ReadLine();\nConsole.Error.WriteLine(\"error\");",
+      "short": "Console I/O",
+      "description": "ReadLine returns null at end of input.",
+      "category": "System",
+      "tags": ["io"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.console"
+    },
+    {
+      "name": "Environment",
+      "syntax": "Environment.GetEnvironmentVariable(\"HOME\");\nEnvironment.Exit(1);\nEnvironment.NewLine;",
+      "short": "Process environment",
+      "description": "Returns null when a variable is not set.",
+      "category": "System",
+      "tags": ["env"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.environment"
+    },
+    {
+      "name": "Random",
+      "syntax": "var n = Random.Shared.Next(1, 7);   // 1..6",
+      "short": "Random numbers",
+      "description": "Not suitable for security; use RandomNumberGenerator for that.",
+      "category": "System",
+      "tags": ["random"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.random"
+    },
+    {
+      "name": "Convert and BitConverter",
+      "syntax": "Convert.ToBase64String(bytes);\nConvert.FromHexString(\"FF00\");\nBitConverter.GetBytes(42);",
+      "short": "Encoding helpers",
+      "description": "BitConverter uses the machine byte order; check BitConverter.IsLittleEndian.",
+      "category": "System",
+      "tags": ["bytes", "endianness"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.convert"
+    },
+    {
+      "name": "BinaryPrimitives",
+      "syntax": "using System.Buffers.Binary;\nBinaryPrimitives.WriteUInt32LittleEndian(span, 5);\nvar v = BinaryPrimitives.ReadUInt32LittleEndian(span);",
+      "short": "Explicit byte order",
+      "description": "Use it for file headers and network formats.",
+      "category": "System.Buffers.Binary",
+      "tags": ["bytes", "endianness"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.buffers.binary.binaryprimitives"
+    },
+    {
+      "name": "List<T>",
+      "syntax": "var list = new List<int> { 1, 2, 3 };\nlist.Add(4);  list.Remove(2);  list.Sort();\nlist.Find(x => x > 2);",
+      "short": "Resizable list",
+      "description": "Indexing is zero-based. Modifying a list during foreach throws.",
+      "category": "System.Collections.Generic",
+      "tags": ["collection"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1"
+    },
+    {
+      "name": "Dictionary<TKey, TValue>",
+      "syntax": "var map = new Dictionary<string, int>();\nmap[\"a\"] = 1;\nif (map.TryGetValue(\"a\", out var v)) { ... }\nmap.ContainsKey(\"a\");",
+      "short": "Key-value lookup",
+      "description": "The indexer throws KeyNotFoundException for a missing key; use TryGetValue.",
+      "category": "System.Collections.Generic",
+      "tags": ["collection"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2"
+    },
+    {
+      "name": "HashSet<T>",
+      "syntax": "var seen = new HashSet<string>();\nif (!seen.Add(item)) { /* duplicate */ }",
+      "short": "Unique values",
+      "description": "Add returns false when the item is already present.",
+      "category": "System.Collections.Generic",
+      "tags": ["collection"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1"
+    },
+    {
+      "name": "Queue<T> and Stack<T>",
+      "syntax": "var q = new Queue<int>();  q.Enqueue(1);  q.Dequeue();\nvar s = new Stack<int>();  s.Push(1);  s.Pop();",
+      "short": "FIFO and LIFO",
+      "description": "Use TryDequeue / TryPop to avoid exceptions on empty collections.",
+      "category": "System.Collections.Generic",
+      "tags": ["collection"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.queue-1"
+    },
+    {
+      "name": "LINQ: filter and project",
+      "syntax": "using System.Linq;\nvar names = people.Where(p => p.Age > 18).Select(p => p.Name);",
+      "short": "Where and Select",
+      "description": "Deferred execution: nothing runs until you enumerate.",
+      "category": "System.Linq",
+      "tags": ["linq"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable"
+    },
+    {
+      "name": "LINQ: order and group",
+      "syntax": "people.OrderBy(p => p.Name).ThenByDescending(p => p.Age);\npeople.GroupBy(p => p.City).Select(g => (g.Key, g.Count()));",
+      "short": "OrderBy and GroupBy",
+      "description": "OrderBy is stable.",
+      "category": "System.Linq",
+      "tags": ["linq"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.groupby"
+    },
+    {
+      "name": "LINQ: quantifiers and aggregates",
+      "syntax": "items.Any();  items.All(x => x > 0);  items.Count();\nitems.Sum(x => x.Price);  items.Max();  items.FirstOrDefault();",
+      "short": "Any, All, Sum, First …",
+      "description": "First throws if empty; FirstOrDefault returns default.",
+      "category": "System.Linq",
+      "tags": ["linq"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable"
+    },
+    {
+      "name": "LINQ: ToDictionary, Distinct, Take, Skip",
+      "syntax": "items.Distinct().Take(10).Skip(5);\nitems.ToDictionary(x => x.Id);",
+      "short": "Shape results",
+      "description": "ToDictionary throws on duplicate keys.",
+      "category": "System.Linq",
+      "tags": ["linq"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.todictionary"
+    },
+    {
+      "name": "File: read and write text",
+      "syntax": "string text = File.ReadAllText(path);\nFile.WriteAllText(path, text);\nFile.AppendAllText(path, \"more\");\nforeach (var line in File.ReadLines(path)) { ... }",
+      "short": "System.IO.File",
+      "description": "ReadLines streams lines lazily; ReadAllLines loads everything.",
+      "category": "System.IO",
+      "tags": ["file"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file",
+      "mistakes": ["WriteAllText replaces the whole file."]
+    },
+    {
+      "name": "File: bytes",
+      "syntax": "byte[] data = File.ReadAllBytes(path);\nFile.WriteAllBytes(path, data);",
+      "short": "Binary files",
+      "description": "For very large files use FileStream and read in chunks.",
+      "category": "System.IO",
+      "tags": ["file", "binary"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file.readallbytes"
+    },
+    {
+      "name": "File: exists, copy, move",
+      "syntax": "File.Exists(path);\nFile.Copy(src, dst, overwrite: true);\nFile.Move(src, dst);",
+      "short": "Manage files",
+      "description": "Check existence before reading.",
+      "category": "System.IO",
+      "tags": ["file"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file"
+    },
+    {
+      "name": "File.Delete",
+      "syntax": "File.Delete(path);",
+      "short": "Delete a file",
+      "description": "Does nothing if the file does not exist.",
+      "category": "System.IO",
+      "tags": ["file"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file.delete",
+      "dangerous": true,
+      "danger": "Permanently deletes the file without using the recycle bin."
+    },
+    {
+      "name": "Directory",
+      "syntax": "Directory.CreateDirectory(path);\nDirectory.GetFiles(path, \"*.txt\", SearchOption.AllDirectories);\nDirectory.Exists(path);",
+      "short": "Folders",
+      "description": "CreateDirectory also creates missing parent folders.",
+      "category": "System.IO",
+      "tags": ["directory"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.directory"
+    },
+    {
+      "name": "Directory.Delete (recursive)",
+      "syntax": "Directory.Delete(path, recursive: true);",
+      "short": "Delete a folder tree",
+      "description": "With recursive: true everything inside is removed.",
+      "category": "System.IO",
+      "tags": ["directory"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.directory.delete",
+      "dangerous": true,
+      "danger": "Permanently deletes the folder and all contents. Double-check the path."
+    },
+    {
+      "name": "Path",
+      "syntax": "Path.Combine(\"data\", \"file.txt\");\nPath.GetFileName(p);  Path.GetExtension(p);  Path.GetFullPath(p);",
+      "short": "Work with paths",
+      "description": "Never join paths with + because separators differ per OS.",
+      "category": "System.IO",
+      "tags": ["path"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.path"
+    },
+    {
+      "name": "StreamReader and StreamWriter",
+      "syntax": "using var reader = new StreamReader(path);\nwhile (reader.ReadLine() is { } line) { ... }\nusing var writer = new StreamWriter(outPath);\nwriter.WriteLine(\"text\");",
+      "short": "Line-by-line I/O",
+      "description": "Dispose them so data is flushed.",
+      "category": "System.IO",
+      "tags": ["stream"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.io.streamreader"
+    },
+    {
+      "name": "HttpClient GET",
+      "syntax": "using var http = new HttpClient();\nvar body = await http.GetStringAsync(\"https://example.com\");",
+      "short": "Download text",
+      "description": "Reuse one HttpClient for the life of the app instead of creating one per request.",
+      "category": "System.Net.Http",
+      "tags": ["http"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient",
+      "mistakes": ["Creating a new HttpClient per request can exhaust sockets."]
+    },
+    {
+      "name": "HttpClient POST JSON",
+      "syntax": "var response = await http.PostAsJsonAsync(url, payload);\nresponse.EnsureSuccessStatusCode();\nvar result = await response.Content.ReadFromJsonAsync<Result>();",
+      "short": "Send and receive JSON",
+      "description": "EnsureSuccessStatusCode throws for non-2xx responses.",
+      "category": "System.Net.Http",
+      "tags": ["http", "json"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient"
+    },
+    {
+      "name": "System.Text.Json",
+      "syntax": "var json = JsonSerializer.Serialize(obj, new JsonSerializerOptions { WriteIndented = true });\nvar back = JsonSerializer.Deserialize<Person>(json);",
+      "short": "JSON serialization",
+      "description": "Property names are case-sensitive by default; pass options to relax that.",
+      "category": "System.Text.Json",
+      "tags": ["json"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonserializer"
+    },
+    {
+      "name": "Thread and lock",
+      "syntax": "var t = new Thread(() => Work());\nt.Start();\nt.Join();\n\nlock (gate) { shared++; }",
+      "short": "Low-level threads",
+      "description": "Prefer tasks for most work. Lock on a private object, never on this or a string.",
+      "category": "System.Threading",
+      "tags": ["thread"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.thread"
+    },
+    {
+      "name": "Interlocked",
+      "syntax": "Interlocked.Increment(ref counter);",
+      "short": "Atomic operations",
+      "description": "Cheaper than lock for simple counters.",
+      "category": "System.Threading",
+      "tags": ["thread"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.interlocked"
+    },
+    {
+      "name": "CancellationToken",
+      "syntax": "using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));\nawait DoWorkAsync(cts.Token);",
+      "short": "Cooperative cancellation",
+      "description": "Pass the token down and check it in loops.",
+      "category": "System.Threading",
+      "tags": ["async", "cancellation"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken"
+    },
+    {
+      "name": "Task.Run",
+      "syntax": "var result = await Task.Run(() => HeavyCompute());",
+      "short": "Offload CPU work",
+      "description": "Use it for CPU-bound work, not for waiting on I/O.",
+      "category": "System.Threading.Tasks",
+      "tags": ["task"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.run"
+    },
+    {
+      "name": "Task.WhenAll",
+      "syntax": "var results = await Task.WhenAll(urls.Select(u => http.GetStringAsync(u)));",
+      "short": "Await several tasks",
+      "description": "Starts all tasks, then waits for all of them.",
+      "category": "System.Threading.Tasks",
+      "tags": ["task"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.whenall"
+    },
+    {
+      "name": "Task.Delay",
+      "syntax": "await Task.Delay(TimeSpan.FromSeconds(1));",
+      "short": "Asynchronous pause",
+      "description": "Unlike Thread.Sleep it does not block a thread.",
+      "category": "System.Threading.Tasks",
+      "tags": ["task"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.delay"
+    },
+    {
+      "name": "Parallel.ForEach",
+      "syntax": "Parallel.ForEach(items, item => Process(item));",
+      "short": "Data parallelism",
+      "description": "Only helps for CPU-bound work and thread-safe bodies.",
+      "category": "System.Threading.Tasks",
+      "tags": ["parallel"],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.parallel"
+    }
   ]
 }
