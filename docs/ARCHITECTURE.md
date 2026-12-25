@@ -6,6 +6,7 @@ If you only have five minutes, read [The big picture](#1-the-big-picture), [The 
 
 Contents
 
+[Overview](##-architecture-overview)
 1. [The big picture](#1-the-big-picture)
 2. [The golden rules](#2-the-golden-rules)
 3. [Repository layout](#3-repository-layout)
@@ -19,6 +20,21 @@ Contents
 11. [Cross-cutting concerns](#11-cross-cutting-concerns)
 12. [Recipes for common changes](#12-recipes-for-common-changes)
 13. [Pitfalls and conventions](#13-pitfalls-and-conventions)
+
+---
+
+## Architecture overview
+
+The following diagram provides a high-level overview of
+Code Atlas's architecture, including its main modules,
+stores, and their relationships.
+
+![Code Atlas architecture overview](architecture/code-atlas-overview.png)
+
+> Note: This diagram was generated using [GitDiagram](https://gitdiagram.com/).
+> It is intended as a visual overview. For authoritative
+> architectural details, refer to the documentation below
+> and the corresponding source code.
 
 ---
 
