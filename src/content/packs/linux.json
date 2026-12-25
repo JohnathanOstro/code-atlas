@@ -69,6 +69,42 @@
             "category": "File Management",
             "tags": ["file management", "move", "rename"],
             "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#mv-invocation"
+        },
+        {
+            "name": "Show entire file contents",
+            "syntax": "cat <file>",
+            "short": "Display file contents",
+            "description": "Displays the entire contents of a file.",
+            "category": "File Content",
+            "tags": ["file content", "display"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#cat-invocation"
+        },
+        {
+            "name": "View file contents page by page",
+            "syntax": "less <file>",
+            "short": "View file contents page by page",
+            "description": "Displays the contents of a file one page at a time.",
+            "category": "File Content",
+            "tags": ["file content", "view"],
+            "docsUrl": "https://www.gnu.org/software/less/manual/less.html"
+        },
+        {
+            "name": "View file top lines",
+            "syntax": "head <file>\nhead -n <number> <file>",
+            "short": "View file top lines",
+            "description": "Displays the first few lines of a file.",
+            "category": "File Content",
+            "tags": ["file content", "display"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#head-invocation"
+        },
+        {
+            "name": "View file bottom lines",
+            "syntax": "tail <file>\ntail -n <number> <file>",
+            "short": "View file bottom lines",
+            "description": "Displays the last few lines of a file.",
+            "category": "File Content",
+            "tags": ["file content", "display"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#tail-invocation"
         }
     ]
 }
