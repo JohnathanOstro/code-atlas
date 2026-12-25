@@ -204,6 +204,26 @@
             "category": "Processes",
             "tags": ["processes", "kill", "terminate"],
             "docsUrl": "https://man7.org/linux/man-pages/man1/kill.1.html"
+        },
+        {
+            "name": "Change file permissions",
+            "syntax": "chmod <permissions> <file>\nchmod 755 <file>\nchmod -R 755 <directory>",
+            "short": "Set file or directory access permissions",
+            "description": "Changes read, write, and execute permissions using symbolic or numeric modes. Use -R to apply changes recursively.",
+            "category": "Permissions",
+            "tags": ["permissions", "chmod", "access"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#chmod-invocation"
+        },
+        {
+            "name": "Change file ownership",
+            "syntax": "chown <owner> <file>\nchown <owner>:<group> <file>\nchown -R <owner>:<group> <directory>",
+            "short": "Change owner and group",
+            "description": "Changes the user owner and optionally the group owner of a file or directory. Use -R to apply changes recursively.",
+            "category": "Permissions",
+            "tags": ["permissions", "chown", "ownership"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#chown-invocation",
+            "dangerous": true,
+            "danger": "Changing ownership can make files inaccessible or affect running services. Recursive changes can alter many files."
         }
     ]
 }
