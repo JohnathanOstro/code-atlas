@@ -18,7 +18,7 @@
         },
         {
             "name": "List directory contents",
-            "syntax": "ls",
+            "syntax": "ls\nls -l\nls -a",
             "short": "List files and directories",
             "description": "Lists the contents of a directory.",
             "category": "Navigation",
@@ -32,7 +32,43 @@
             "description": "Changes the current working directory to the specified directory.",
             "category": "Navigation",
             "tags": ["navigation"],
-            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#cd-invocation"
+            "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-cd"
+        },
+        {
+            "name": "Create a new directory",
+            "syntax": "mkdir <directory>",
+            "short": "Make a new directory",
+            "description": "Creates a new directory with the specified name.",
+            "category": "File Management",
+            "tags": ["file management"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#mkdir-invocation"
+        },
+        {
+            "name": "Create or update a file",
+            "syntax": "touch <file>",
+            "short": "Create or update a file",
+            "description": "Creates a new file or updates the timestamp of an existing file.",
+            "category": "File Management",
+            "tags": ["file management"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#touch-invocation"
+        },
+        {
+            "name": "Copy files and directories",
+            "syntax": "cp <source> <destination>\ncp -r <source-directory> <destination-directory>",
+            "short": "Copy files or directories",
+            "description": "Copies a file to a destination or recursively copies a directory.",
+            "category": "File Management",
+            "tags": ["file management", "copy"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#cp-invocation"
+        },
+        {
+            "name": "Move or rename files",
+            "syntax": "mv <source> <destination>\nmv old-name new-name",
+            "short": "Move or rename files",
+            "description": "Moves files or directories to a destination, or renames a file.",
+            "category": "File Management",
+            "tags": ["file management", "move", "rename"],
+            "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#mv-invocation"
         }
     ]
 }
