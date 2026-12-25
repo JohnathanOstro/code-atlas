@@ -105,6 +105,33 @@
             "category": "File Content",
             "tags": ["file content", "display"],
             "docsUrl": "https://www.gnu.org/software/coreutils/manual/coreutils.html#tail-invocation"
+        },
+        {
+            "name": "Find a file or directory",
+            "syntax": "find <directory> -name <filename>",
+            "short": "Find a file or directory",
+            "description": "Searches for a file or directory in a specified location.",
+            "category": "Search",
+            "tags": ["file search", "find"],
+            "docsUrl": "https://www.gnu.org/software/findutils/manual/find.html"
+        },
+        {
+            "name": "Search for pattern in files",
+            "syntax": "grep <pattern> <file>\ngrep -r <pattern> <directory>",
+            "short": "Search for pattern in files",
+            "description": "Searches for a text pattern inside files. With -r, searches recursively through files in a directory.",
+            "category": "Search",
+            "tags": ["file search", "grep"],
+            "docsUrl": "https://www.gnu.org/software/grep/manual/grep.html"
+        },
+        {
+            "name": "Locate a command",
+            "syntax": "which <command>",
+            "short": "Find the executable path",
+            "description": "Displays the path of the executable that would run for a command. 'which' isn't always installed by default on all Linux distributions, but it is commonly available.",
+            "category": "Search",
+            "tags": ["command", "executable", "path"],
+            "docsUrl": "https://man7.org/linux/man-pages/man1/which.1.html"
         }
     ]
 }
