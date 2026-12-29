@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "bash",
+  "tab": "pl",
+  "name": "Bash",
+  "language": "Bash",
+  "layer": "language",
+  "version": 1,
+  "description": "Core Bash syntax, scripting fundamentals, and shell features."
+}
