@@ -133,6 +133,114 @@
         "Without `-r`, backslashes in input can be interpreted as escape characters.",
         "Quote the variable when using its value, for example `printf '%s\\n' \"$name\"`."
       ]
+    },
+    {
+      "name": "if statement",
+      "syntax": "if [[ condition ]]; then\n  commands\nfi",
+      "short": "Run commands when a condition is true",
+      "description": "Evaluate a condition and run the commands in the then block when it succeeds.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "if"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+      "examples": [
+        "if [[ -f \"$file\" ]]; then\n  printf '%s\\n' \"File exists\"\nfi"
+      ],
+      "mistakes": [
+        "Close the block with `fi`.",
+        "The condition must be separated from `[[` and `]]` by spaces."
+      ]
+    },
+    {
+      "name": "if-else statement",
+      "syntax": "if [[ condition ]]; then\n  commands\nelse\n  commands\nfi",
+      "short": "Choose between two paths",
+      "description": "Run the then block when the condition succeeds; otherwise run the else block.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "if", "else"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+      "examples": [
+        "if [[ -d \"$path\" ]]; then\n  printf '%s\\n' \"Directory\"\nelse\n  printf '%s\\n' \"Not a directory\"\nfi"
+      ],
+      "mistakes": [
+        "Use one `fi` to close the whole if-else statement.",
+        "Do not add a condition after `else`; use `elif` for another condition."
+      ]
+    },
+    {
+      "name": "elif statement",
+      "syntax": "if [[ first_condition ]]; then\n  commands\nelif [[ next_condition ]]; then\n  commands\nelse\n  commands\nfi",
+      "short": "Check several conditions in order",
+      "description": "Each `elif` condition is checked only if all earlier conditions failed. The final else block is optional.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "if", "elif"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+      "examples": [
+        "if [[ \"$score\" -ge 90 ]]; then\n  grade=A\nelif [[ \"$score\" -ge 80 ]]; then\n  grade=B\nelse\n  grade=C\nfi"
+      ],
+      "mistakes": [
+        "Write `elif`, not `else if`.",
+        "Conditions are tested from top to bottom, so put more specific cases first when they could overlap."
+      ]
+    },
+    {
+      "name": "case statement",
+      "syntax": "case \"$value\" in\n  pattern) commands ;;\n  *) default_commands ;;\nesac",
+      "short": "Match a value against patterns",
+      "description": "Compare one value with shell patterns and run the matching branch. Use `*` as a catch-all pattern.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "case", "pattern"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+      "examples": [
+        "case \"$action\" in\n  start|run) printf '%s\\n' \"Starting\" ;;\n  stop) printf '%s\\n' \"Stopping\" ;;\n  *) printf '%s\\n' \"Unknown action\" ;;\nesac"
+      ],
+      "mistakes": [
+        "End each branch with `;;` and close the statement with `esac`.",
+        "Patterns use shell glob syntax; they are not regular expressions."
+      ]
+    },
+    {
+      "name": "Extended test conditions",
+      "syntax": "[[ condition ]]",
+      "short": "Test strings, numbers, and files",
+      "description": "Use `[[ ... ]]` for conditional tests. Common string tests are `-n` (non-empty), `-z` (empty). `==` and `!=` is used to compare strings; numeric tests include `-eq`, `-ne`, `-lt`, `-le`, `-gt`, and `-ge`; file tests include `-e` (exists), `-f` (regular file), `-d` (directory), and `-r` (readable). Combine tests with `&&` and `||`.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "test", "files", "strings", "numbers"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
+      "examples": [
+        "[[ -f \"$file\" && -r \"$file\" ]]",
+        "[[ -n \"$name\" ]] && [[ \"$count\" -ge 1 ]]",
+        "[[ \"$choice\" == yes || \"$choice\" == y ]]"
+      ],
+      "mistakes": [
+        "Use spaces after `[[` and before `]]`; `[[condition]]` is invalid.",
+        "Use `-eq` and related operators for integer comparisons; `>` inside `[[ ... ]]` compares strings lexicographically.",
+        "Use `-f` for a regular file and `-d` for a directory; `-e` only checks that a path exists."
+      ]
+    },
+    {
+      "name": "test command ([ ... ])",
+      "syntax": "[ condition ]",
+      "short": "Test a condition with the test command",
+      "description": "`[ ... ]` is the `test` command written with bracket syntax; the closing `]` is a required argument. In Bash, `[[ ... ]]` is a separate built-in conditional structure, not another spelling of `[ ... ]`. They look similar, but their syntax and parsing rules differ.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "test", "brackets"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-test",
+      "examples": [
+        "[ -f \"$file\" ]",
+        "if [ \"$count\" -ge 1 ]; then\n  printf '%s\\n' \"At least one\"\nfi",
+        "if [ \"$age\" -ge 18 ] && [ \"$active\" = true ]; then\n  printf '%s\\n' \"Eligible\"\nfi"
+      ],
+      "mistakes": [
+        "Keep spaces after `[` and before `]`; `[$name]` is not valid bracket-test syntax.",
+        "Do not put `&&` or `||` inside a single `[ ... ]`; join separate tests with shell operators, as in `[ -f \"$file\" ] && [ -r \"$file\" ]`.",
+        "Unlike `[[ ... ]]`, `[ ... ]` performs normal word splitting and pathname expansion, so quote variable expansions."
+      ]
     }
   ]
 }
