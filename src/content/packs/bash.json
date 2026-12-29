@@ -436,7 +436,7 @@
       "name": "Read a line",
       "syntax": "read -r variable",
       "short": "Read a line from standard input",
-      "description": "Read a line from standard input and assign it to a variable. Use `-r` so backslashes are treated literally.",
+      "description": "By default, read uses IFS to determine field boundaries and may remove leading and trailing IFS whitespace. Use IFS= to preserve it.",
       "category": "Input & Output",
       "tags": ["input", "read"],
       "section": "core",
@@ -500,6 +500,76 @@
       "mistakes": [
         "Do not print or log the variable after reading a secret.",
         "The `-s` option suppresses terminal echo; it does not encrypt the input or protect the variable in memory."
+      ]
+    },
+    {
+      "name": "Declare an array",
+      "syntax": "array=(value1 value2 ...)",
+      "short": "Create an indexed array",
+      "description": "Assign values to a Bash indexed array using parentheses. Quote each value that contains whitespace.",
+      "category": "Arrays",
+      "tags": ["array", "assignment"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+      "examples": [
+        "names=(Ada \"Grace Hopper\" Lin)",
+        "empty=()"
+      ],
+      "mistakes": [
+        "Do not put spaces around the assignment operator: write `names=(a b)`, not `names = (a b)`.",
+        "Quote array elements containing spaces so each stays a single element."
+      ]
+    },
+    {
+      "name": "Access array elements",
+      "syntax": "${array[index]}",
+      "short": "Read or assign one element",
+      "description": "Use a zero-based index inside braces to expand an element. Assign to an element with `array[index]=value`.",
+      "category": "Arrays",
+      "tags": ["array", "index"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+      "examples": [
+        "names=(Ada \"Grace Hopper\")\nprintf '%s\\n' \"${names[0]}\"",
+        "names[2]=Lin"
+      ],
+      "mistakes": [
+        "Bash indexed arrays start at index 0.",
+        "Use braces in expansions, such as `${names[0]}`, to clearly delimit the array reference."
+      ]
+    },
+    {
+      "name": "Array length",
+      "syntax": "${#array[@]}",
+      "short": "Count array elements",
+      "description": "Prefix the array expansion with `#` to get the number of set elements. `[@]` counts all elements, including when indices are sparse.",
+      "category": "Arrays",
+      "tags": ["array", "length"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+      "examples": [
+        "names=()\nnames[0]=Ada\n   names[5]=Lin\nprintf '%s\n' \"${#names[@]}\"  # 2"
+      ],
+      "mistakes": [
+        "Use `${#array[@]}` for the number of elements; `${#array[0]}` gives the length of element 0.",
+        "Quote the expansion when passing the count as an argument."
+      ]
+    },
+    {
+      "name": "Iterate over an array",
+      "syntax": "for item in \"${array[@]}\"; do\n  commands\ndone",
+      "short": "Visit each array element",
+      "description": "Expand the array as `\"${array[@]}\"` so each element remains a separate word, then process each value in a for loop.",
+      "category": "Arrays",
+      "tags": ["array", "loop", "for"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+      "examples": [
+        "names=(Ada \"Grace Hopper\" Lin)\nfor name in \"${names[@]}\"; do\n  printf '%s\\n' \"$name\"\ndone"
+      ],
+      "mistakes": [
+        "Quote the whole expansion as `\"${array[@]}\"`; unquoted expansion can split elements and expand wildcards.",
+        "Do not use `${array[*]}` when you need separate elements; inside quotes it joins them into one word."
       ]
     }
   ]
