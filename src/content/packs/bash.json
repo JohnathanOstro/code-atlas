@@ -1,0 +1,675 @@
+{
+  "schemaVersion": 1,
+  "id": "bash",
+  "tab": "pl",
+  "name": "Bash",
+  "language": "Bash",
+  "layer": "language",
+  "version": 1,
+  "description": "Core Bash syntax, scripting fundamentals, and shell features.",
+  "entries": [
+    {
+      "name": "Declare a variable",
+      "syntax": "name=value",
+      "short": "Assign a shell variable",
+      "description": "Assign a value with no spaces around the equals sign. Variables are local to the current shell unless exported.",
+      "category": "Variables",
+      "tags": ["variables", "assignment"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html",
+      "examples": ["name=\"Ada\"", "count=3"],
+      "mistakes": [
+        "Do not put spaces around =; `name = Ada` is parsed as a command with arguments.",
+        "Quote values containing spaces, for example `message=\"hello world\"`."
+      ]
+    },
+    {
+      "name": "Expand a variable",
+      "syntax": "$variable",
+      "short": "Use a variable's value",
+      "description": "Prefix a variable name with $ to expand its value. Use braces to mark the name boundary when adding adjacent text.",
+      "category": "Variables",
+      "tags": ["variables", "expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": ["printf '%s\\n' \"$name\"", "file=\"${name}.txt\""],
+      "mistakes": [
+        "Quote expansions such as `\"$name\"` to prevent word splitting and wildcard expansion.",
+        "Use `${name}` when characters immediately follow the variable name, or Bash may treat them as part of the name."
+      ]
+    },
+    {
+      "name": "Command substitution",
+      "syntax": "$(command)",
+      "short": "Store command output",
+      "description": "Run a command and substitute its standard output into the surrounding command or assignment.",
+      "category": "Variables",
+      "tags": ["variables", "command-substitution"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Command-Substitution.html",
+      "examples": ["current_dir=$(pwd)", "today=$(date +%F)"],
+      "mistakes": [
+        "Command substitution removes trailing newline characters from the output.",
+        "Quote the substituted value when using it as an argument, for example `printf '%s\\n' \"$current_dir\"`."
+      ]
+    },
+    {
+      "name": "Environment variables",
+      "syntax": "$PATH\n$HOME",
+      "short": "Read variables from the environment",
+      "description": "Bash exposes environment variables such as PATH, which lists command-search directories, and HOME, the user's home directory.",
+      "category": "Variables",
+      "tags": ["variables", "environment"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Environment.html",
+      "examples": ["printf '%s\\n' \"$HOME\"", "printf '%s\\n' \"$PATH\""],
+      "mistakes": [
+        "Variable names are case-sensitive; use `$PATH`, not `$Path`.",
+        "Quote expansions to keep the value as a single argument."
+      ]
+    },
+    {
+      "name": "Export a variable",
+      "syntax": "export NAME=value",
+      "short": "Pass a variable to child processes",
+      "description": "Mark a shell variable for inclusion in the environment of commands started by this shell.",
+      "category": "Variables",
+      "tags": ["variables", "environment", "export"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-export",
+      "examples": [
+        "export GREETING=\"hello world\"",
+        "export PATH=\"$HOME/bin:$PATH\""
+      ],
+      "mistakes": [
+        "Exporting affects child processes, not the parent shell that started Bash.",
+        "Quote values with spaces and preserve existing PATH entries when extending PATH."
+      ]
+    },
+    {
+      "name": "Unset a variable",
+      "syntax": "unset variable",
+      "short": "Remove a variable",
+      "description": "Remove a shell variable and its value from the current shell. Use the variable name without a leading $.",
+      "category": "Variables",
+      "tags": ["variables", "unset"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-unset",
+      "examples": ["unset name", "unset temporary_value"],
+      "mistakes": [
+        "Do not write `unset $name`; expansion passes the variable's value instead of its name.",
+        "Unsetting a variable in a child shell does not remove it from the parent shell."
+      ]
+    },
+    {
+      "name": "if statement",
+      "syntax": "if [[ condition ]]; then\n  commands\nfi",
+      "short": "Run commands when a condition is true",
+      "description": "Evaluate a condition and run the commands in the then block when it succeeds.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "if"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+      "examples": [
+        "if [[ -f \"$file\" ]]; then\n  printf '%s\\n' \"File exists\"\nfi"
+      ],
+      "mistakes": [
+        "Close the block with `fi`.",
+        "The condition must be separated from `[[` and `]]` by spaces."
+      ]
+    },
+    {
+      "name": "if-else statement",
+      "syntax": "if [[ condition ]]; then\n  commands\nelse\n  commands\nfi",
+      "short": "Choose between two paths",
+      "description": "Run the then block when the condition succeeds; otherwise run the else block.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "if", "else"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+      "examples": [
+        "if [[ -d \"$path\" ]]; then\n  printf '%s\\n' \"Directory\"\nelse\n  printf '%s\\n' \"Not a directory\"\nfi"
+      ],
+      "mistakes": [
+        "Use one `fi` to close the whole if-else statement.",
+        "Do not add a condition after `else`; use `elif` for another condition."
+      ]
+    },
+    {
+      "name": "elif statement",
+      "syntax": "if [[ first_condition ]]; then\n  commands\nelif [[ next_condition ]]; then\n  commands\nelse\n  commands\nfi",
+      "short": "Check several conditions in order",
+      "description": "Each `elif` condition is checked only if all earlier conditions failed. The final else block is optional.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "if", "elif"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+      "examples": [
+        "if [[ \"$score\" -ge 90 ]]; then\n  grade=A\nelif [[ \"$score\" -ge 80 ]]; then\n  grade=B\nelse\n  grade=C\nfi"
+      ],
+      "mistakes": [
+        "Write `elif`, not `else if`.",
+        "Conditions are tested from top to bottom, so put more specific cases first when they could overlap."
+      ]
+    },
+    {
+      "name": "case statement",
+      "syntax": "case \"$value\" in\n  pattern) commands ;;\n  *) default_commands ;;\nesac",
+      "short": "Match a value against patterns",
+      "description": "Compare one value with shell patterns and run the matching branch. Use `*` as a catch-all pattern.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "case", "pattern"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+      "examples": [
+        "case \"$action\" in\n  start|run) printf '%s\\n' \"Starting\" ;;\n  stop) printf '%s\\n' \"Stopping\" ;;\n  *) printf '%s\\n' \"Unknown action\" ;;\nesac"
+      ],
+      "mistakes": [
+        "End each branch with `;;` and close the statement with `esac`.",
+        "Patterns use shell glob syntax; they are not regular expressions."
+      ]
+    },
+    {
+      "name": "Extended test conditions",
+      "syntax": "[[ condition ]]",
+      "short": "Test strings, numbers, and files",
+      "description": "Use `[[ ... ]]` for conditional tests. Common string tests are `-n` (non-empty), `-z` (empty). `==` and `!=` is used to compare strings; numeric tests include `-eq`, `-ne`, `-lt`, `-le`, `-gt`, and `-ge`; file tests include `-e` (exists), `-f` (regular file), `-d` (directory), and `-r` (readable). Combine tests with `&&` and `||`.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "test", "files", "strings", "numbers"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
+      "examples": [
+        "[[ -f \"$file\" && -r \"$file\" ]]",
+        "[[ -n \"$name\" ]] && [[ \"$count\" -ge 1 ]]",
+        "[[ \"$choice\" == yes || \"$choice\" == y ]]"
+      ],
+      "mistakes": [
+        "Use spaces after `[[` and before `]]`; `[[condition]]` is invalid.",
+        "Use `-eq` and related operators for integer comparisons; `>` inside `[[ ... ]]` compares strings lexicographically.",
+        "Use `-f` for a regular file and `-d` for a directory; `-e` only checks that a path exists."
+      ]
+    },
+    {
+      "name": "test command ([ ... ])",
+      "syntax": "[ condition ]",
+      "short": "Test a condition with the test command",
+      "description": "`[ ... ]` is the `test` command written with bracket syntax; the closing `]` is a required argument. In Bash, `[[ ... ]]` is a separate built-in conditional structure, not another spelling of `[ ... ]`. They look similar, but their syntax and parsing rules differ.",
+      "category": "Conditional Statements",
+      "tags": ["condition", "test", "brackets"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-test",
+      "examples": [
+        "[ -f \"$file\" ]",
+        "if [ \"$count\" -ge 1 ]; then\n  printf '%s\\n' \"At least one\"\nfi",
+        "if [ \"$age\" -ge 18 ] && [ \"$active\" = true ]; then\n  printf '%s\\n' \"Eligible\"\nfi"
+      ],
+      "mistakes": [
+        "Keep spaces after `[` and before `]`; `[$name]` is not valid bracket-test syntax.",
+        "Do not put `&&` or `||` inside a single `[ ... ]`; join separate tests with shell operators, as in `[ -f \"$file\" ] && [ -r \"$file\" ]`.",
+        "Unlike `[[ ... ]]`, `[ ... ]` performs normal word splitting and pathname expansion, so quote variable expansions."
+      ]
+    },
+    {
+      "name": "for loop",
+      "syntax": "for item in list; do\n  commands\ndone",
+      "short": "Loop over a list of values",
+      "description": "Assign each word from the list to the loop variable in turn and run the body once for each value.",
+      "category": "Loops",
+      "tags": ["loop", "for"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+      "examples": [
+        "for file in *.txt; do\n  printf '%s\\n' \"$file\"\ndone",
+        "for name in Ada Lin; do\n  printf 'Hello, %s\\n' \"$name\"\ndone"
+      ],
+      "mistakes": [
+        "Close the loop body with `done`.",
+        "Quote `\"$item\"` when using a loop value so it remains one argument."
+      ]
+    },
+    {
+      "name": "C-style for loop",
+      "syntax": "for (( init; condition; step )); do\n  commands\ndone",
+      "short": "Loop with arithmetic clauses",
+      "description": "Use arithmetic expressions to initialize a counter, test it before each iteration, and update it after each iteration.",
+      "category": "Loops",
+      "tags": ["loop", "for", "arithmetic"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+      "examples": [
+        "for ((i = 0; i < 5; i++)); do\n  printf '%s\\n' \"$i\"\ndone"
+      ],
+      "mistakes": [
+        "Use double parentheses and separate the three arithmetic clauses with semicolons.",
+        "The loop condition is arithmetic: a nonzero value is true and zero is false."
+      ]
+    },
+    {
+      "name": "while loop",
+      "syntax": "while condition; do\n  commands\ndone",
+      "short": "Repeat while a condition succeeds",
+      "description": "Run the body while the condition command succeeds. In shell terms, success means exit status 0; a nonzero status is false and ends the loop.",
+      "category": "Loops",
+      "tags": ["loop", "while", "condition"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+      "examples": [
+        "while [[ \"$count\" -lt 3 ]]; do\n  printf '%s\\n' \"$count\"\n  ((++count))\ndone"
+      ],
+      "mistakes": [
+        "The condition is checked before each iteration, so a false condition at the start means the body never runs.",
+        "Make sure the loop body changes something that can eventually make the condition fail, or the loop may run forever."
+      ]
+    },
+    {
+      "name": "until loop",
+      "syntax": "until condition; do\n  commands\ndone",
+      "short": "Repeat until a condition succeeds",
+      "description": "Run the body while the condition command fails. A nonzero exit status is false, so the loop continues; status 0 is true and ends the loop.",
+      "category": "Loops",
+      "tags": ["loop", "until", "condition"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+      "examples": ["until [[ -f \"$ready_file\" ]]; do\n  sleep 1\ndone"],
+      "mistakes": [
+        "Unlike `while`, `until` keeps running when the condition has a nonzero exit status and stops when it returns 0.",
+        "Make sure the condition can eventually succeed, or the loop may run forever."
+      ]
+    },
+    {
+      "name": "break",
+      "syntax": "break",
+      "short": "Exit a loop",
+      "description": "Immediately exit the innermost enclosing `for`, `while`, or `until` loop. An optional number exits that many nested loops.",
+      "category": "Loops",
+      "tags": ["loop", "break"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-break",
+      "examples": [
+        "for file in *.log; do\n  [[ -s \"$file\" ]] && break\ndone"
+      ],
+      "mistakes": [
+        "`break` exits a loop; use `continue` to skip to the next iteration.",
+        "A `break` outside a loop is an error."
+      ]
+    },
+    {
+      "name": "continue",
+      "syntax": "continue",
+      "short": "Skip to the next loop iteration",
+      "description": "Skip the rest of the current iteration and continue with the next iteration of the innermost enclosing loop. An optional number targets an outer nested loop.",
+      "category": "Loops",
+      "tags": ["loop", "continue"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-continue",
+      "examples": [
+        "for file in *.log; do\n  [[ -s \"$file\" ]] || continue\n  printf '%s\\n' \"$file\"\ndone"
+      ],
+      "mistakes": [
+        "`continue` skips the current iteration but does not exit the loop.",
+        "A `continue` outside a loop is an error."
+      ]
+    },
+    {
+      "name": "Define a function",
+      "syntax": "function_name() {\n  commands\n}",
+      "short": "Group commands under a reusable name",
+      "description": "Define a Bash function by writing its name, parentheses, and a command body in braces. The body runs when the function is called.",
+      "category": "Functions",
+      "tags": ["function", "definition"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+      "examples": ["greet() {\n  printf '%s\\n' \"Hello!\"\n}"],
+      "mistakes": [
+        "Put spaces around the function body braces and separate commands as usual.",
+        "Defining a function does not run it; call it by name."
+      ]
+    },
+    {
+      "name": "Call a function",
+      "syntax": "function_name",
+      "short": "Run a function",
+      "description": "Invoke a function by writing its name as a command. Do not add parentheses when calling it in Bash.",
+      "category": "Functions",
+      "tags": ["function", "call"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+      "examples": ["greet() { printf '%s\\n' \"Hello!\"; }\ngreet"],
+      "mistakes": [
+        "Write `greet`, not `greet()`; parentheses belong in the definition syntax, not the call.",
+        "The function must be defined or sourced before it is called."
+      ]
+    },
+    {
+      "name": "Function arguments",
+      "syntax": "function_name \"$arg1\" \"$arg2\"",
+      "short": "Pass and read positional arguments",
+      "description": "Pass arguments as words after the function name. Inside the function, `$1`, `$2`, and so on access individual arguments; `\"$@\"` expands to all arguments as separate words and `$#` is their count.",
+      "category": "Functions",
+      "tags": ["function", "arguments", "parameters"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+      "examples": [
+        "greet() { printf 'Hello, %s!\\n' \"$1\"; }\ngreet \"Ada Lovelace\"",
+        "show_all() { printf '<%s>\\n' \"$@\"; }\nshow_all \"one value\" two"
+      ],
+      "mistakes": [
+        "Quote arguments at the call site and use `\"$@\"` when forwarding all arguments so values containing spaces stay intact.",
+        "Use `$#` for the argument count; `$0` is the shell or script name, not the first function argument."
+      ]
+    },
+    {
+      "name": "Function return values",
+      "syntax": "return status",
+      "short": "Return an exit status",
+      "description": "A function's return value is its exit status: 0 conventionally means success, and a nonzero status indicates failure. Use standard output to produce text or other data.",
+      "category": "Functions",
+      "tags": ["function", "return", "status"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-return",
+      "examples": [
+        "is_readable() {\n  [[ -r \"$1\" ]]\n}\nif is_readable \"$file\"; then\n  printf '%s\\n' \"Readable\"\nfi",
+        "get_name() { printf '%s' \"Ada\"; }\nname=$(get_name)"
+      ],
+      "mistakes": [
+        "`return` returns a status code, not an arbitrary string; print data and capture it with command substitution.",
+        "Use `return` only inside a function or a sourced script."
+      ]
+    },
+    {
+      "name": "Local variables",
+      "syntax": "local variable=value",
+      "short": "Limit a variable to a function",
+      "description": "Declare a variable local to the current function with `local`; it is unavailable outside that function. Bash locals are dynamically scoped to called functions.",
+      "category": "Functions",
+      "tags": ["function", "variables", "scope"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-local",
+      "examples": [
+        "greet() {\n  local name=\"$1\"\n  printf 'Hello, %s!\\n' \"$name\"\n}"
+      ],
+      "mistakes": [
+        "Use `local` inside a function; it is not a general variable-declaration command at the top level.",
+        "Do not rely on locals being lexically scoped: a called function can see a caller's local variable with the same name."
+      ]
+    },
+    {
+      "name": "Read a line",
+      "syntax": "read -r variable",
+      "short": "Read a line from standard input",
+      "description": "By default, read uses IFS to determine field boundaries and may remove leading and trailing IFS whitespace. Use IFS= to preserve it.",
+      "category": "Input & Output",
+      "tags": ["input", "read"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
+      "examples": ["read -r line", "IFS= read -r line"],
+      "mistakes": [
+        "Without `-r`, backslashes in input can be interpreted as escape characters.",
+        "By default, `read` uses IFS to split input and may trim leading or trailing IFS whitespace; set `IFS=` when you need to preserve it."
+      ]
+    },
+    {
+      "name": "Print output",
+      "syntax": "printf 'format\\n' arguments",
+      "short": "Write formatted output",
+      "description": "Write formatted text to standard output. Use format specifiers such as `%s` for values and `\\n` for a newline.",
+      "category": "Input & Output",
+      "tags": ["output", "printf"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-printf",
+      "examples": [
+        "printf '%s\\n' \"Hello, world!\"",
+        "printf 'Hello, %s!\\n' \"$name\""
+      ],
+      "mistakes": [
+        "Pass variable data as an argument with `%s`; do not let user-provided text become the format string.",
+        "`printf` does not add a newline automatically; include `\\n` in the format when needed."
+      ]
+    },
+    {
+      "name": "Read with a prompt",
+      "syntax": "read -r -p \"Prompt: \" variable",
+      "short": "Prompt before reading input",
+      "description": "The `-p` option displays a prompt before reading a line into the variable.",
+      "category": "Input & Output",
+      "tags": ["input", "prompt", "read"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
+      "examples": [
+        "read -r -p \"What is your name? \" name\nprintf 'Hello, %s!\\n' \"$name\""
+      ],
+      "mistakes": [
+        "Use `-r` to preserve backslashes literally.",
+        "The prompt is written to standard error; use `printf` separately if you need different prompt formatting."
+      ]
+    },
+    {
+      "name": "Read silently",
+      "syntax": "read -r -s -p \"Prompt: \" variable",
+      "short": "Read input without echoing it",
+      "description": "The `-s` option prevents terminal input from being echoed, which is useful for secrets such as passwords. Print a newline after reading so the next terminal output starts on a new line.",
+      "category": "Input & Output",
+      "tags": ["input", "read", "silent", "password"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
+      "examples": ["read -r -s -p \"Password: \" password\nprintf '\\n'"],
+      "mistakes": [
+        "Do not print or log the variable after reading a secret.",
+        "The `-s` option suppresses terminal echo; it does not encrypt the input or protect the variable in memory."
+      ]
+    },
+    {
+      "name": "Declare an array",
+      "syntax": "array=(value1 value2 ...)",
+      "short": "Create an indexed array",
+      "description": "Assign values to a Bash indexed array using parentheses. Quote each value that contains whitespace.",
+      "category": "Arrays",
+      "tags": ["array", "assignment"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+      "examples": ["names=(Ada \"Grace Hopper\" Lin)", "empty=()"],
+      "mistakes": [
+        "Do not put spaces around the assignment operator: write `names=(a b)`, not `names = (a b)`.",
+        "Quote array elements containing spaces so each stays a single element."
+      ]
+    },
+    {
+      "name": "Access array elements",
+      "syntax": "${array[index]}",
+      "short": "Read or assign one element",
+      "description": "Use a zero-based index inside braces to expand an element. Assign to an element with `array[index]=value`.",
+      "category": "Arrays",
+      "tags": ["array", "index"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+      "examples": [
+        "names=(Ada \"Grace Hopper\")\nprintf '%s\\n' \"${names[0]}\"",
+        "names[2]=Lin"
+      ],
+      "mistakes": [
+        "Bash indexed arrays start at index 0.",
+        "Use braces in expansions, such as `${names[0]}`, to clearly delimit the array reference."
+      ]
+    },
+    {
+      "name": "Array length",
+      "syntax": "${#array[@]}",
+      "short": "Count array elements",
+      "description": "Prefix the array expansion with `#` to get the number of set elements. `[@]` counts all elements, including when indices are sparse.",
+      "category": "Arrays",
+      "tags": ["array", "length"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+      "examples": [
+        "names=()\nnames[0]=Ada\n   names[5]=Lin\nprintf '%s\n' \"${#names[@]}\"  # 2"
+      ],
+      "mistakes": [
+        "Use `${#array[@]}` for the number of elements; `${#array[0]}` gives the length of element 0.",
+        "Quote the expansion when passing the count as an argument."
+      ]
+    },
+    {
+      "name": "Iterate over an array",
+      "syntax": "for item in \"${array[@]}\"; do\n  commands\ndone",
+      "short": "Visit each array element",
+      "description": "Expand the array as `\"${array[@]}\"` so each element remains a separate word, then process each value in a for loop.",
+      "category": "Arrays",
+      "tags": ["array", "loop", "for"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
+      "examples": [
+        "names=(Ada \"Grace Hopper\" Lin)\nfor name in \"${names[@]}\"; do\n  printf '%s\\n' \"$name\"\ndone"
+      ],
+      "mistakes": [
+        "Quote the whole expansion as `\"${array[@]}\"`; unquoted expansion can split elements and expand wildcards.",
+        "Do not use `${array[*]}` when you need separate elements; inside quotes it joins them into one word."
+      ]
+    },
+    {
+      "name": "String length",
+      "syntax": "${#string}",
+      "short": "Get a string's character count",
+      "description": "Use the `#` length operator in parameter expansion to get the length of a string.",
+      "category": "String Manipulation",
+      "tags": ["string", "length", "parameter-expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": ["text=\"Bash\"\nprintf '%s\\n' \"${#text}\""],
+      "mistakes": [
+        "Use `${#name}` for the length of a scalar string; `${#array[@]}` instead counts array elements.",
+        "The character count can depend on the current locale."
+      ]
+    },
+    {
+      "name": "Substring extraction",
+      "syntax": "${string:offset:length}",
+      "short": "Extract part of a string",
+      "description": "Use the substring form of parameter expansion to extract text starting at a zero-based offset. The length is optional.",
+      "category": "String Manipulation",
+      "tags": ["string", "substring", "parameter-expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": ["text=\"Bash shell\"\nprintf '%s\\n' \"${text:5:5}\""],
+      "mistakes": [
+        "Offsets start at 0, so `${text:0:1}` extracts the first character.",
+        "Keep the expansion quoted when using the result as an argument."
+      ]
+    },
+    {
+      "name": "String replacement",
+      "syntax": "${string/pattern/replacement}",
+      "short": "Replace matching text",
+      "description": "Use parameter expansion to replace the first match of a shell pattern. Add another slash (`//`) to replace every match; an empty replacement removes matches.",
+      "category": "String Manipulation",
+      "tags": ["string", "replacement", "parameter-expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": [
+        "text=\"red blue red\"\nprintf '%s\\n' \"${text/red/green}\"",
+        "printf '%s\\n' \"${text//red/green}\""
+      ],
+      "mistakes": [
+        "The pattern uses shell pattern matching, not regular expressions.",
+        "`${string/pattern/replacement}` replaces only the first match; use `//` to replace all matches."
+      ]
+    },
+    {
+      "name": "Default values",
+      "syntax": "${parameter:-default}",
+      "short": "Provide a fallback in an expansion",
+      "description": "Use `${parameter:-word}` to expand to a default when the parameter is unset or empty. `${parameter-word}` uses the default only when it is unset. These are parameter expansions and do not run external commands.",
+      "category": "String Manipulation",
+      "tags": ["string", "default", "parameter-expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": [
+        "display_name=${name:-Guest}",
+        "config_path=${CONFIG_PATH-$HOME/.config/app}"
+      ],
+      "mistakes": [
+        "The colon matters: `:-` treats both unset and empty as missing, while `-` treats only unset as missing.",
+        "A default expansion does not assign the fallback to the original variable; use `${parameter:=word}` when assignment is intended."
+      ]
+    },
+    {
+      "name": "Output redirection",
+      "syntax": "command > file",
+      "short": "Write standard output to a file",
+      "description": "Redirect a command's standard output (file descriptor 1) to a file. The file is created if needed and truncated if it already exists.",
+      "category": "Redirections & Pipelines",
+      "tags": ["redirection", "stdout", "files"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+      "examples": ["printf '%s\\n' \"Hello\" > greeting.txt"],
+      "mistakes": [
+        "A single `>` truncates an existing file; use `>>` to append instead.",
+        "Quote a file path containing spaces, for example `> \"$output_file\"`."
+      ]
+    },
+    {
+      "name": "Append output",
+      "syntax": "command >> file",
+      "short": "Append standard output to a file",
+      "description": "Redirect standard output to the end of a file without removing its existing contents. The file is created if it does not exist.",
+      "category": "Redirections & Pipelines",
+      "tags": ["redirection", "stdout", "append", "files"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+      "examples": ["printf '%s\\n' \"New log entry\" >> app.log"],
+      "mistakes": [
+        "Use `>>` to append; `>` replaces the file contents.",
+        "Only standard output is redirected; standard error remains unchanged unless redirected separately."
+      ]
+    },
+    {
+      "name": "Input redirection",
+      "syntax": "command < file",
+      "short": "Read standard input from a file",
+      "description": "Provide a file as a command's standard input (file descriptor 0).",
+      "category": "Redirections & Pipelines",
+      "tags": ["redirection", "stdin", "files"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+      "examples": [
+        "while IFS= read -r line; do\n  printf '%s\\n' \"$line\"\ndone < input.txt"
+      ],
+      "mistakes": [
+        "The file must exist and be readable or the redirection fails before the command runs.",
+        "Use `IFS= read -r` when reading lines to preserve whitespace and backslashes."
+      ]
+    },
+    {
+      "name": "Pipelines",
+      "syntax": "command1 | command2",
+      "short": "Pass output to another command",
+      "description": "Connect the first command's standard output to the second command's standard input. Add more commands with additional `|` operators.",
+      "category": "Redirections & Pipelines",
+      "tags": ["pipeline", "stdout", "stdin"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
+      "examples": [
+        "printf '%s\\n' apple pear plum | sort",
+        "printf '%s\\n' \"$PATH\" | tr ':' '\\n'"
+      ],
+      "mistakes": [
+        "A pipe connects standard output, not standard error; redirect stderr separately if needed.",
+        "By default, a pipeline's status is the status of its last command; `set -o pipefail` makes a pipeline fail if a command in it fails."
+      ]
+    },
+    {
+      "name": "Standard error redirection",
+      "syntax": "command 2> file",
+      "short": "Redirect error output",
+      "description": "File descriptor 2 is standard error. Redirect it separately, or combine it with standard output using `> file 2>&1`.",
+      "category": "Redirections & Pipelines",
+      "tags": ["redirection", "stderr", "files"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+      "examples": ["command 2> errors.log", "command > all.log 2>&1"],
+      "mistakes": [
+        "Write `2>` without whitespace between `2` and `>` so the shell recognizes the file descriptor.",
+        "Redirection order matters: `> all.log 2>&1` sends both streams to the file, while `2>&1 > all.log` leaves standard error directed to the original standard output."
+      ]
+    }
+  ]
+}
