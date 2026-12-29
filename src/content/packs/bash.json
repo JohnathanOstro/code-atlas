@@ -431,6 +431,76 @@
         "Use `local` inside a function; it is not a general variable-declaration command at the top level.",
         "Do not rely on locals being lexically scoped: a called function can see a caller's local variable with the same name."
       ]
+    },
+    {
+      "name": "Read a line",
+      "syntax": "read -r variable",
+      "short": "Read a line from standard input",
+      "description": "Read a line from standard input and assign it to a variable. Use `-r` so backslashes are treated literally.",
+      "category": "Input & Output",
+      "tags": ["input", "read"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
+      "examples": [
+        "read -r line",
+        "IFS= read -r line"
+      ],
+      "mistakes": [
+        "Without `-r`, backslashes in input can be interpreted as escape characters.",
+        "By default, `read` uses IFS to split input and may trim leading or trailing IFS whitespace; set `IFS=` when you need to preserve it."
+      ]
+    },
+    {
+      "name": "Print output",
+      "syntax": "printf 'format\\n' arguments",
+      "short": "Write formatted output",
+      "description": "Write formatted text to standard output. Use format specifiers such as `%s` for values and `\\n` for a newline.",
+      "category": "Input & Output",
+      "tags": ["output", "printf"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-printf",
+      "examples": [
+        "printf '%s\\n' \"Hello, world!\"",
+        "printf 'Hello, %s!\\n' \"$name\""
+      ],
+      "mistakes": [
+        "Pass variable data as an argument with `%s`; do not let user-provided text become the format string.",
+        "`printf` does not add a newline automatically; include `\\n` in the format when needed."
+      ]
+    },
+    {
+      "name": "Read with a prompt",
+      "syntax": "read -r -p \"Prompt: \" variable",
+      "short": "Prompt before reading input",
+      "description": "The `-p` option displays a prompt before reading a line into the variable.",
+      "category": "Input & Output",
+      "tags": ["input", "prompt", "read"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
+      "examples": [
+        "read -r -p \"What is your name? \" name\nprintf 'Hello, %s!\\n' \"$name\""
+      ],
+      "mistakes": [
+        "Use `-r` to preserve backslashes literally.",
+        "The prompt is written to standard error; use `printf` separately if you need different prompt formatting."
+      ]
+    },
+    {
+      "name": "Read silently",
+      "syntax": "read -r -s -p \"Prompt: \" variable",
+      "short": "Read input without echoing it",
+      "description": "The `-s` option prevents terminal input from being echoed, which is useful for secrets such as passwords. Print a newline after reading so the next terminal output starts on a new line.",
+      "category": "Input & Output",
+      "tags": ["input", "read", "silent", "password"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
+      "examples": [
+        "read -r -s -p \"Password: \" password\nprintf '\\n'"
+      ],
+      "mistakes": [
+        "Do not print or log the variable after reading a secret.",
+        "The `-s` option suppresses terminal echo; it does not encrypt the input or protect the variable in memory."
+      ]
     }
   ]
 }
