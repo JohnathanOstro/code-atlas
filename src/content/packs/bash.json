@@ -571,6 +571,76 @@
         "Quote the whole expansion as `\"${array[@]}\"`; unquoted expansion can split elements and expand wildcards.",
         "Do not use `${array[*]}` when you need separate elements; inside quotes it joins them into one word."
       ]
+    },
+    {
+      "name": "String length",
+      "syntax": "${#string}",
+      "short": "Get a string's character count",
+      "description": "Use the `#` length operator in parameter expansion to get the length of a string.",
+      "category": "String Manipulation",
+      "tags": ["string", "length", "parameter-expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": [
+        "text=\"Bash\"\nprintf '%s\\n' \"${#text}\""
+      ],
+      "mistakes": [
+        "Use `${#name}` for the length of a scalar string; `${#array[@]}` instead counts array elements.",
+        "The character count can depend on the current locale."
+      ]
+    },
+    {
+      "name": "Substring extraction",
+      "syntax": "${string:offset:length}",
+      "short": "Extract part of a string",
+      "description": "Use the substring form of parameter expansion to extract text starting at a zero-based offset. The length is optional.",
+      "category": "String Manipulation",
+      "tags": ["string", "substring", "parameter-expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": [
+        "text=\"Bash shell\"\nprintf '%s\\n' \"${text:5:5}\""
+      ],
+      "mistakes": [
+        "Offsets start at 0, so `${text:0:1}` extracts the first character.",
+        "Keep the expansion quoted when using the result as an argument."
+      ]
+    },
+    {
+      "name": "String replacement",
+      "syntax": "${string/pattern/replacement}",
+      "short": "Replace matching text",
+      "description": "Use parameter expansion to replace the first match of a shell pattern. Add another slash (`//`) to replace every match; an empty replacement removes matches.",
+      "category": "String Manipulation",
+      "tags": ["string", "replacement", "parameter-expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": [
+        "text=\"red blue red\"\nprintf '%s\\n' \"${text/red/green}\"",
+        "printf '%s\\n' \"${text//red/green}\""
+      ],
+      "mistakes": [
+        "The pattern uses shell pattern matching, not regular expressions.",
+        "`${string/pattern/replacement}` replaces only the first match; use `//` to replace all matches."
+      ]
+    },
+    {
+      "name": "Default values",
+      "syntax": "${parameter:-default}",
+      "short": "Provide a fallback in an expansion",
+      "description": "Use `${parameter:-word}` to expand to a default when the parameter is unset or empty. `${parameter-word}` uses the default only when it is unset. These are parameter expansions and do not run external commands.",
+      "category": "String Manipulation",
+      "tags": ["string", "default", "parameter-expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": [
+        "display_name=${name:-Guest}",
+        "config_path=${CONFIG_PATH-$HOME/.config/app}"
+      ],
+      "mistakes": [
+        "The colon matters: `:-` treats both unset and empty as missing, while `-` treats only unset as missing.",
+        "A default expansion does not assign the fallback to the original variable; use `${parameter:=word}` when assignment is intended."
+      ]
     }
   ]
 }
