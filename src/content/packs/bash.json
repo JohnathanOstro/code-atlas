@@ -242,7 +242,6 @@
         "Unlike `[[ ... ]]`, `[ ... ]` performs normal word splitting and pathname expansion, so quote variable expansions."
       ]
     },
-    ,
     {
       "name": "for loop",
       "syntax": "for item in list; do\n  commands\ndone",
@@ -344,6 +343,93 @@
       "mistakes": [
         "`continue` skips the current iteration but does not exit the loop.",
         "A `continue` outside a loop is an error."
+      ]
+    },
+    {
+      "name": "Define a function",
+      "syntax": "function_name() {\n  commands\n}",
+      "short": "Group commands under a reusable name",
+      "description": "Define a Bash function by writing its name, parentheses, and a command body in braces. The body runs when the function is called.",
+      "category": "Functions",
+      "tags": ["function", "definition"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+      "examples": [
+        "greet() {\n  printf '%s\\n' \"Hello!\"\n}"
+      ],
+      "mistakes": [
+        "Put spaces around the function body braces and separate commands as usual.",
+        "Defining a function does not run it; call it by name."
+      ]
+    },
+    {
+      "name": "Call a function",
+      "syntax": "function_name",
+      "short": "Run a function",
+      "description": "Invoke a function by writing its name as a command. Do not add parentheses when calling it in Bash.",
+      "category": "Functions",
+      "tags": ["function", "call"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+      "examples": [
+        "greet() { printf '%s\\n' \"Hello!\"; }\ngreet"
+      ],
+      "mistakes": [
+        "Write `greet`, not `greet()`; parentheses belong in the definition syntax, not the call.",
+        "The function must be defined or sourced before it is called."
+      ]
+    },
+    {
+      "name": "Function arguments",
+      "syntax": "function_name \"$arg1\" \"$arg2\"",
+      "short": "Pass and read positional arguments",
+      "description": "Pass arguments as words after the function name. Inside the function, `$1`, `$2`, and so on access individual arguments; `\"$@\"` expands to all arguments as separate words and `$#` is their count.",
+      "category": "Functions",
+      "tags": ["function", "arguments", "parameters"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
+      "examples": [
+        "greet() { printf 'Hello, %s!\\n' \"$1\"; }\ngreet \"Ada Lovelace\"",
+        "show_all() { printf '<%s>\\n' \"$@\"; }\nshow_all \"one value\" two"
+      ],
+      "mistakes": [
+        "Quote arguments at the call site and use `\"$@\"` when forwarding all arguments so values containing spaces stay intact.",
+        "Use `$#` for the argument count; `$0` is the shell or script name, not the first function argument."
+      ]
+    },
+    {
+      "name": "Function return values",
+      "syntax": "return status",
+      "short": "Return an exit status",
+      "description": "A function's return value is its exit status: 0 conventionally means success, and a nonzero status indicates failure. Use standard output to produce text or other data.",
+      "category": "Functions",
+      "tags": ["function", "return", "status"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-return",
+      "examples": [
+        "is_readable() {\n  [[ -r \"$1\" ]]\n}\nif is_readable \"$file\"; then\n  printf '%s\\n' \"Readable\"\nfi",
+        "get_name() { printf '%s' \"Ada\"; }\nname=$(get_name)"
+      ],
+      "mistakes": [
+        "`return` returns a status code, not an arbitrary string; print data and capture it with command substitution.",
+        "Use `return` only inside a function or a sourced script."
+      ]
+    },
+    {
+      "name": "Local variables",
+      "syntax": "local variable=value",
+      "short": "Limit a variable to a function",
+      "description": "Declare a variable local to the current function with `local`; it is unavailable outside that function. Bash locals are dynamically scoped to called functions.",
+      "category": "Functions",
+      "tags": ["function", "variables", "scope"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-local",
+      "examples": [
+        "greet() {\n  local name=\"$1\"\n  printf 'Hello, %s!\\n' \"$name\"\n}"
+      ],
+      "mistakes": [
+        "Use `local` inside a function; it is not a general variable-declaration command at the top level.",
+        "Do not rely on locals being lexically scoped: a called function can see a caller's local variable with the same name."
       ]
     }
   ]
