@@ -17,10 +17,7 @@
       "tags": ["variables", "assignment"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html",
-      "examples": [
-        "name=\"Ada\"",
-        "count=3"
-      ],
+      "examples": ["name=\"Ada\"", "count=3"],
       "mistakes": [
         "Do not put spaces around =; `name = Ada` is parsed as a command with arguments.",
         "Quote values containing spaces, for example `message=\"hello world\"`."
@@ -35,10 +32,7 @@
       "tags": ["variables", "expansion"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
-      "examples": [
-        "printf '%s\\n' \"$name\"",
-        "file=\"${name}.txt\""
-      ],
+      "examples": ["printf '%s\\n' \"$name\"", "file=\"${name}.txt\""],
       "mistakes": [
         "Quote expansions such as `\"$name\"` to prevent word splitting and wildcard expansion.",
         "Use `${name}` when characters immediately follow the variable name, or Bash may treat them as part of the name."
@@ -53,10 +47,7 @@
       "tags": ["variables", "command-substitution"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Command-Substitution.html",
-      "examples": [
-        "current_dir=$(pwd)",
-        "today=$(date +%F)"
-      ],
+      "examples": ["current_dir=$(pwd)", "today=$(date +%F)"],
       "mistakes": [
         "Command substitution removes trailing newline characters from the output.",
         "Quote the substituted value when using it as an argument, for example `printf '%s\\n' \"$current_dir\"`."
@@ -71,10 +62,7 @@
       "tags": ["variables", "environment"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Environment.html",
-      "examples": [
-        "printf '%s\\n' \"$HOME\"",
-        "printf '%s\\n' \"$PATH\""
-      ],
+      "examples": ["printf '%s\\n' \"$HOME\"", "printf '%s\\n' \"$PATH\""],
       "mistakes": [
         "Variable names are case-sensitive; use `$PATH`, not `$Path`.",
         "Quote expansions to keep the value as a single argument."
@@ -107,10 +95,7 @@
       "tags": ["variables", "unset"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-unset",
-      "examples": [
-        "unset name",
-        "unset temporary_value"
-      ],
+      "examples": ["unset name", "unset temporary_value"],
       "mistakes": [
         "Do not write `unset $name`; expansion passes the variable's value instead of its name.",
         "Unsetting a variable in a child shell does not remove it from the parent shell."
@@ -285,9 +270,7 @@
       "tags": ["loop", "until", "condition"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
-      "examples": [
-        "until [[ -f \"$ready_file\" ]]; do\n  sleep 1\ndone"
-      ],
+      "examples": ["until [[ -f \"$ready_file\" ]]; do\n  sleep 1\ndone"],
       "mistakes": [
         "Unlike `while`, `until` keeps running when the condition has a nonzero exit status and stops when it returns 0.",
         "Make sure the condition can eventually succeed, or the loop may run forever."
@@ -336,9 +319,7 @@
       "tags": ["function", "definition"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
-      "examples": [
-        "greet() {\n  printf '%s\\n' \"Hello!\"\n}"
-      ],
+      "examples": ["greet() {\n  printf '%s\\n' \"Hello!\"\n}"],
       "mistakes": [
         "Put spaces around the function body braces and separate commands as usual.",
         "Defining a function does not run it; call it by name."
@@ -353,9 +334,7 @@
       "tags": ["function", "call"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html",
-      "examples": [
-        "greet() { printf '%s\\n' \"Hello!\"; }\ngreet"
-      ],
+      "examples": ["greet() { printf '%s\\n' \"Hello!\"; }\ngreet"],
       "mistakes": [
         "Write `greet`, not `greet()`; parentheses belong in the definition syntax, not the call.",
         "The function must be defined or sourced before it is called."
@@ -423,10 +402,7 @@
       "tags": ["input", "read"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
-      "examples": [
-        "read -r line",
-        "IFS= read -r line"
-      ],
+      "examples": ["read -r line", "IFS= read -r line"],
       "mistakes": [
         "Without `-r`, backslashes in input can be interpreted as escape characters.",
         "By default, `read` uses IFS to split input and may trim leading or trailing IFS whitespace; set `IFS=` when you need to preserve it."
@@ -476,9 +452,7 @@
       "tags": ["input", "read", "silent", "password"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
-      "examples": [
-        "read -r -s -p \"Password: \" password\nprintf '\\n'"
-      ],
+      "examples": ["read -r -s -p \"Password: \" password\nprintf '\\n'"],
       "mistakes": [
         "Do not print or log the variable after reading a secret.",
         "The `-s` option suppresses terminal echo; it does not encrypt the input or protect the variable in memory."
@@ -493,10 +467,7 @@
       "tags": ["array", "assignment"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html",
-      "examples": [
-        "names=(Ada \"Grace Hopper\" Lin)",
-        "empty=()"
-      ],
+      "examples": ["names=(Ada \"Grace Hopper\" Lin)", "empty=()"],
       "mistakes": [
         "Do not put spaces around the assignment operator: write `names=(a b)`, not `names = (a b)`.",
         "Quote array elements containing spaces so each stays a single element."
@@ -563,9 +534,7 @@
       "tags": ["string", "length", "parameter-expansion"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
-      "examples": [
-        "text=\"Bash\"\nprintf '%s\\n' \"${#text}\""
-      ],
+      "examples": ["text=\"Bash\"\nprintf '%s\\n' \"${#text}\""],
       "mistakes": [
         "Use `${#name}` for the length of a scalar string; `${#array[@]}` instead counts array elements.",
         "The character count can depend on the current locale."
@@ -580,9 +549,7 @@
       "tags": ["string", "substring", "parameter-expansion"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
-      "examples": [
-        "text=\"Bash shell\"\nprintf '%s\\n' \"${text:5:5}\""
-      ],
+      "examples": ["text=\"Bash shell\"\nprintf '%s\\n' \"${text:5:5}\""],
       "mistakes": [
         "Offsets start at 0, so `${text:0:1}` extracts the first character.",
         "Keep the expansion quoted when using the result as an argument."
@@ -633,9 +600,7 @@
       "tags": ["redirection", "stdout", "files"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
-      "examples": [
-        "printf '%s\\n' \"Hello\" > greeting.txt"
-      ],
+      "examples": ["printf '%s\\n' \"Hello\" > greeting.txt"],
       "mistakes": [
         "A single `>` truncates an existing file; use `>>` to append instead.",
         "Quote a file path containing spaces, for example `> \"$output_file\"`."
@@ -650,9 +615,7 @@
       "tags": ["redirection", "stdout", "append", "files"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
-      "examples": [
-        "printf '%s\\n' \"New log entry\" >> app.log"
-      ],
+      "examples": ["printf '%s\\n' \"New log entry\" >> app.log"],
       "mistakes": [
         "Use `>>` to append; `>` replaces the file contents.",
         "Only standard output is redirected; standard error remains unchanged unless redirected separately."
@@ -702,10 +665,7 @@
       "tags": ["redirection", "stderr", "files"],
       "section": "core",
       "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
-      "examples": [
-        "command 2> errors.log",
-        "command > all.log 2>&1"
-      ],
+      "examples": ["command 2> errors.log", "command > all.log 2>&1"],
       "mistakes": [
         "Write `2>` without whitespace between `2` and `>` so the shell recognizes the file descriptor.",
         "Redirection order matters: `> all.log 2>&1` sends both streams to the file, while `2>&1 > all.log` leaves standard error directed to the original standard output."
