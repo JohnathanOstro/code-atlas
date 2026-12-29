@@ -241,6 +241,110 @@
         "Do not put `&&` or `||` inside a single `[ ... ]`; join separate tests with shell operators, as in `[ -f \"$file\" ] && [ -r \"$file\" ]`.",
         "Unlike `[[ ... ]]`, `[ ... ]` performs normal word splitting and pathname expansion, so quote variable expansions."
       ]
+    },
+    ,
+    {
+      "name": "for loop",
+      "syntax": "for item in list; do\n  commands\ndone",
+      "short": "Loop over a list of values",
+      "description": "Assign each word from the list to the loop variable in turn and run the body once for each value.",
+      "category": "Loops",
+      "tags": ["loop", "for"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+      "examples": [
+        "for file in *.txt; do\n  printf '%s\\n' \"$file\"\ndone",
+        "for name in Ada Lin; do\n  printf 'Hello, %s\\n' \"$name\"\ndone"
+      ],
+      "mistakes": [
+        "Close the loop body with `done`.",
+        "Quote `\"$item\"` when using a loop value so it remains one argument."
+      ]
+    },
+    {
+      "name": "C-style for loop",
+      "syntax": "for (( init; condition; step )); do\n  commands\ndone",
+      "short": "Loop with arithmetic clauses",
+      "description": "Use arithmetic expressions to initialize a counter, test it before each iteration, and update it after each iteration.",
+      "category": "Loops",
+      "tags": ["loop", "for", "arithmetic"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+      "examples": [
+        "for ((i = 0; i < 5; i++)); do\n  printf '%s\\n' \"$i\"\ndone"
+      ],
+      "mistakes": [
+        "Use double parentheses and separate the three arithmetic clauses with semicolons.",
+        "The loop condition is arithmetic: a nonzero value is true and zero is false."
+      ]
+    },
+    {
+      "name": "while loop",
+      "syntax": "while condition; do\n  commands\ndone",
+      "short": "Repeat while a condition succeeds",
+      "description": "Run the body while the condition command succeeds. In shell terms, success means exit status 0; a nonzero status is false and ends the loop.",
+      "category": "Loops",
+      "tags": ["loop", "while", "condition"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+      "examples": [
+        "while [[ \"$count\" -lt 3 ]]; do\n  printf '%s\\n' \"$count\"\n  ((++count))\ndone"
+      ],
+      "mistakes": [
+        "The condition is checked before each iteration, so a false condition at the start means the body never runs.",
+        "Make sure the loop body changes something that can eventually make the condition fail, or the loop may run forever."
+      ]
+    },
+    {
+      "name": "until loop",
+      "syntax": "until condition; do\n  commands\ndone",
+      "short": "Repeat until a condition succeeds",
+      "description": "Run the body while the condition command fails. A nonzero exit status is false, so the loop continues; status 0 is true and ends the loop.",
+      "category": "Loops",
+      "tags": ["loop", "until", "condition"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+      "examples": [
+        "until [[ -f \"$ready_file\" ]]; do\n  sleep 1\ndone"
+      ],
+      "mistakes": [
+        "Unlike `while`, `until` keeps running when the condition has a nonzero exit status and stops when it returns 0.",
+        "Make sure the condition can eventually succeed, or the loop may run forever."
+      ]
+    },
+    {
+      "name": "break",
+      "syntax": "break",
+      "short": "Exit a loop",
+      "description": "Immediately exit the innermost enclosing `for`, `while`, or `until` loop. An optional number exits that many nested loops.",
+      "category": "Loops",
+      "tags": ["loop", "break"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-break",
+      "examples": [
+        "for file in *.log; do\n  [[ -s \"$file\" ]] && break\ndone"
+      ],
+      "mistakes": [
+        "`break` exits a loop; use `continue` to skip to the next iteration.",
+        "A `break` outside a loop is an error."
+      ]
+    },
+    {
+      "name": "continue",
+      "syntax": "continue",
+      "short": "Skip to the next loop iteration",
+      "description": "Skip the rest of the current iteration and continue with the next iteration of the innermost enclosing loop. An optional number targets an outer nested loop.",
+      "category": "Loops",
+      "tags": ["loop", "continue"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-continue",
+      "examples": [
+        "for file in *.log; do\n  [[ -s \"$file\" ]] || continue\n  printf '%s\\n' \"$file\"\ndone"
+      ],
+      "mistakes": [
+        "`continue` skips the current iteration but does not exit the loop.",
+        "A `continue` outside a loop is an error."
+      ]
     }
   ]
 }
