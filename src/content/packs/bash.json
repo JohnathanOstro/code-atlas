@@ -117,24 +117,6 @@
       ]
     },
     {
-      "name": "Read input",
-      "syntax": "read -r variable",
-      "short": "Read a line from input",
-      "description": "Read a line from standard input and assign its fields to one or more variables. Use -r to treat backslashes literally.",
-      "category": "Input and output",
-      "tags": ["input", "read"],
-      "section": "core",
-      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
-      "examples": [
-        "read -r name",
-        "read -r -p \"Name: \" name"
-      ],
-      "mistakes": [
-        "Without `-r`, backslashes in input can be interpreted as escape characters.",
-        "Quote the variable when using its value, for example `printf '%s\\n' \"$name\"`."
-      ]
-    },
-    {
       "name": "if statement",
       "syntax": "if [[ condition ]]; then\n  commands\nfi",
       "short": "Run commands when a condition is true",
