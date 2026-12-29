@@ -6,5 +6,133 @@
   "language": "Bash",
   "layer": "language",
   "version": 1,
-  "description": "Core Bash syntax, scripting fundamentals, and shell features."
+  "description": "Core Bash syntax, scripting fundamentals, and shell features.",
+  "entries": [
+    {
+      "name": "Declare a variable",
+      "syntax": "name=value",
+      "short": "Assign a shell variable",
+      "description": "Assign a value with no spaces around the equals sign. Variables are local to the current shell unless exported.",
+      "category": "Variables",
+      "tags": ["variables", "assignment"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html",
+      "examples": [
+        "name=\"Ada\"",
+        "count=3"
+      ],
+      "mistakes": [
+        "Do not put spaces around =; `name = Ada` is parsed as a command with arguments.",
+        "Quote values containing spaces, for example `message=\"hello world\"`."
+      ]
+    },
+    {
+      "name": "Expand a variable",
+      "syntax": "$variable",
+      "short": "Use a variable's value",
+      "description": "Prefix a variable name with $ to expand its value. Use braces to mark the name boundary when adding adjacent text.",
+      "category": "Variables",
+      "tags": ["variables", "expansion"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html",
+      "examples": [
+        "printf '%s\\n' \"$name\"",
+        "file=\"${name}.txt\""
+      ],
+      "mistakes": [
+        "Quote expansions such as `\"$name\"` to prevent word splitting and wildcard expansion.",
+        "Use `${name}` when characters immediately follow the variable name, or Bash may treat them as part of the name."
+      ]
+    },
+    {
+      "name": "Command substitution",
+      "syntax": "$(command)",
+      "short": "Store command output",
+      "description": "Run a command and substitute its standard output into the surrounding command or assignment.",
+      "category": "Variables",
+      "tags": ["variables", "command-substitution"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Command-Substitution.html",
+      "examples": [
+        "current_dir=$(pwd)",
+        "today=$(date +%F)"
+      ],
+      "mistakes": [
+        "Command substitution removes trailing newline characters from the output.",
+        "Quote the substituted value when using it as an argument, for example `printf '%s\\n' \"$current_dir\"`."
+      ]
+    },
+    {
+      "name": "Environment variables",
+      "syntax": "$PATH\n$HOME",
+      "short": "Read variables from the environment",
+      "description": "Bash exposes environment variables such as PATH, which lists command-search directories, and HOME, the user's home directory.",
+      "category": "Variables",
+      "tags": ["variables", "environment"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Environment.html",
+      "examples": [
+        "printf '%s\\n' \"$HOME\"",
+        "printf '%s\\n' \"$PATH\""
+      ],
+      "mistakes": [
+        "Variable names are case-sensitive; use `$PATH`, not `$Path`.",
+        "Quote expansions to keep the value as a single argument."
+      ]
+    },
+    {
+      "name": "Export a variable",
+      "syntax": "export NAME=value",
+      "short": "Pass a variable to child processes",
+      "description": "Mark a shell variable for inclusion in the environment of commands started by this shell.",
+      "category": "Variables",
+      "tags": ["variables", "environment", "export"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-export",
+      "examples": [
+        "export GREETING=\"hello world\"",
+        "export PATH=\"$HOME/bin:$PATH\""
+      ],
+      "mistakes": [
+        "Exporting affects child processes, not the parent shell that started Bash.",
+        "Quote values with spaces and preserve existing PATH entries when extending PATH."
+      ]
+    },
+    {
+      "name": "Unset a variable",
+      "syntax": "unset variable",
+      "short": "Remove a variable",
+      "description": "Remove a shell variable and its value from the current shell. Use the variable name without a leading $.",
+      "category": "Variables",
+      "tags": ["variables", "unset"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-unset",
+      "examples": [
+        "unset name",
+        "unset temporary_value"
+      ],
+      "mistakes": [
+        "Do not write `unset $name`; expansion passes the variable's value instead of its name.",
+        "Unsetting a variable in a child shell does not remove it from the parent shell."
+      ]
+    },
+    {
+      "name": "Read input",
+      "syntax": "read -r variable",
+      "short": "Read a line from input",
+      "description": "Read a line from standard input and assign its fields to one or more variables. Use -r to treat backslashes literally.",
+      "category": "Input and output",
+      "tags": ["input", "read"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-read",
+      "examples": [
+        "read -r name",
+        "read -r -p \"Name: \" name"
+      ],
+      "mistakes": [
+        "Without `-r`, backslashes in input can be interpreted as escape characters.",
+        "Quote the variable when using its value, for example `printf '%s\\n' \"$name\"`."
+      ]
+    }
+  ]
 }
