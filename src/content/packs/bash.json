@@ -641,6 +641,93 @@
         "The colon matters: `:-` treats both unset and empty as missing, while `-` treats only unset as missing.",
         "A default expansion does not assign the fallback to the original variable; use `${parameter:=word}` when assignment is intended."
       ]
+    },
+    {
+      "name": "Output redirection",
+      "syntax": "command > file",
+      "short": "Write standard output to a file",
+      "description": "Redirect a command's standard output (file descriptor 1) to a file. The file is created if needed and truncated if it already exists.",
+      "category": "Redirections & Pipelines",
+      "tags": ["redirection", "stdout", "files"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+      "examples": [
+        "printf '%s\\n' \"Hello\" > greeting.txt"
+      ],
+      "mistakes": [
+        "A single `>` truncates an existing file; use `>>` to append instead.",
+        "Quote a file path containing spaces, for example `> \"$output_file\"`."
+      ]
+    },
+    {
+      "name": "Append output",
+      "syntax": "command >> file",
+      "short": "Append standard output to a file",
+      "description": "Redirect standard output to the end of a file without removing its existing contents. The file is created if it does not exist.",
+      "category": "Redirections & Pipelines",
+      "tags": ["redirection", "stdout", "append", "files"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+      "examples": [
+        "printf '%s\\n' \"New log entry\" >> app.log"
+      ],
+      "mistakes": [
+        "Use `>>` to append; `>` replaces the file contents.",
+        "Only standard output is redirected; standard error remains unchanged unless redirected separately."
+      ]
+    },
+    {
+      "name": "Input redirection",
+      "syntax": "command < file",
+      "short": "Read standard input from a file",
+      "description": "Provide a file as a command's standard input (file descriptor 0).",
+      "category": "Redirections & Pipelines",
+      "tags": ["redirection", "stdin", "files"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+      "examples": [
+        "while IFS= read -r line; do\n  printf '%s\\n' \"$line\"\ndone < input.txt"
+      ],
+      "mistakes": [
+        "The file must exist and be readable or the redirection fails before the command runs.",
+        "Use `IFS= read -r` when reading lines to preserve whitespace and backslashes."
+      ]
+    },
+    {
+      "name": "Pipelines",
+      "syntax": "command1 | command2",
+      "short": "Pass output to another command",
+      "description": "Connect the first command's standard output to the second command's standard input. Add more commands with additional `|` operators.",
+      "category": "Redirections & Pipelines",
+      "tags": ["pipeline", "stdout", "stdin"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
+      "examples": [
+        "printf '%s\\n' apple pear plum | sort",
+        "printf '%s\\n' \"$PATH\" | tr ':' '\\n'"
+      ],
+      "mistakes": [
+        "A pipe connects standard output, not standard error; redirect stderr separately if needed.",
+        "By default, a pipeline's status is the status of its last command; `set -o pipefail` makes a pipeline fail if a command in it fails."
+      ]
+    },
+    {
+      "name": "Standard error redirection",
+      "syntax": "command 2> file",
+      "short": "Redirect error output",
+      "description": "File descriptor 2 is standard error. Redirect it separately, or combine it with standard output using `> file 2>&1`.",
+      "category": "Redirections & Pipelines",
+      "tags": ["redirection", "stderr", "files"],
+      "section": "core",
+      "docsUrl": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+      "examples": [
+        "command 2> errors.log",
+        "command > all.log 2>&1"
+      ],
+      "mistakes": [
+        "Write `2>` without whitespace between `2` and `>` so the shell recognizes the file descriptor.",
+        "Redirection order matters: `> all.log 2>&1` sends both streams to the file, while `2>&1 > all.log` leaves standard error directed to the original standard output."
+      ]
     }
   ]
 }
