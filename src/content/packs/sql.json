@@ -607,6 +607,110 @@
         "ON CONFLICT is PostgreSQL-specific syntax; other database systems may use different syntax.",
         "The conflict target needs a matching unique constraint or index; EXCLUDED refers to the proposed inserted row."
       ]
+    },
+    {
+      "name": "CREATE TABLE",
+      "syntax": "CREATE TABLE table_name (\n  column_name data_type,\n  another_column data_type\n);",
+      "short": "Create a table and define its columns",
+      "description": "CREATE TABLE creates a new table with named columns and data types. Constraints such as primary keys and foreign keys can also be declared as part of its definition.",
+      "category": "Table & Database Definition",
+      "tags": ["create-table", "ddl", "schema"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-createtable.html",
+      "examples": [
+        "CREATE TABLE customers (\n  id INTEGER,\n  name VARCHAR(100),\n  email VARCHAR(255)\n);"
+      ],
+      "mistakes": [
+        "Choose data types and constraints that match the values the table should store.",
+        "Table and column naming rules can vary by database; quote identifiers appropriately when needed."
+      ]
+    },
+    {
+      "name": "ALTER TABLE",
+      "syntax": "ALTER TABLE table_name\nADD COLUMN column_name data_type;",
+      "short": "Change a table definition",
+      "description": "ALTER TABLE modifies an existing table's structure, for example by adding, changing, or removing columns and constraints. Supported operations and syntax vary by database.",
+      "category": "Table & Database Definition",
+      "tags": ["alter-table", "ddl", "schema"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "examples": [
+        "ALTER TABLE customers\nADD COLUMN phone VARCHAR(30);"
+      ],
+      "mistakes": [
+        "A structural change can affect existing application queries and data.",
+        "Some changes require a default or migration plan when the table already contains rows."
+      ]
+    },
+    {
+      "name": "DROP TABLE",
+      "syntax": "DROP TABLE table_name;",
+      "short": "Remove a table and its definition",
+      "description": "DROP TABLE removes the table itself, including its stored rows and dependent table definition objects. Unlike DELETE or TRUNCATE, the table no longer exists afterward.",
+      "category": "Table & Database Definition",
+      "tags": ["drop-table", "ddl", "destructive"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-droptable.html",
+      "examples": [
+        "DROP TABLE temporary_import;"
+      ],
+      "mistakes": [
+        "DROP TABLE is not a way to clear rows while keeping a table; use DELETE or TRUNCATE for that.",
+        "Dropping a table can break dependent objects or remove data permanently; verify the target before running it."
+      ]
+    },
+    {
+      "name": "PRIMARY KEY",
+      "syntax": "CREATE TABLE table_name (\n  id INTEGER PRIMARY KEY,\n  column_name data_type\n);",
+      "short": "Uniquely identify each row",
+      "description": "A primary key constraint identifies rows in a table. Its values must be unique and cannot be NULL; a table has one primary key, which may consist of multiple columns.",
+      "category": "Table & Database Definition",
+      "tags": ["primary-key", "constraint", "schema"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS",
+      "examples": [
+        "CREATE TABLE order_items (\n  order_id INTEGER,\n  item_number INTEGER,\n  PRIMARY KEY (order_id, item_number)\n);"
+      ],
+      "mistakes": [
+        "A primary key is unique and non-NULL; use a UNIQUE constraint instead when NULLs or multiple unique constraints are appropriate.",
+        "A composite primary key identifies a row using the combination of its key columns."
+      ]
+    },
+    {
+      "name": "FOREIGN KEY",
+      "syntax": "CREATE TABLE child_table (\n  parent_id INTEGER REFERENCES parent_table(id)\n);",
+      "short": "Enforce a relationship between tables",
+      "description": "A foreign key constraint requires each non-NULL referencing value to match a key in the referenced table, preserving referential integrity. NULL is allowed unless the column is also declared NOT NULL.",
+      "category": "Table & Database Definition",
+      "tags": ["foreign-key", "constraint", "relationships"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK",
+      "examples": [
+        "CREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  customer_id INTEGER REFERENCES customers(id)\n);"
+      ],
+      "mistakes": [
+        "The referenced column must have a suitable unique or primary-key constraint.",
+        "Deleting or changing a referenced parent key may be restricted unless an appropriate ON DELETE or ON UPDATE action is defined."
+      ]
+    },
+    {
+      "name": "DELETE vs TRUNCATE vs DROP TABLE",
+      "syntax": "DELETE FROM table_name WHERE condition;\nTRUNCATE TABLE table_name;\nDROP TABLE table_name;",
+      "short": "Choose whether to remove rows or the table",
+      "description": "DELETE removes rows (optionally selected with WHERE) but keeps the table. TRUNCATE removes all rows while keeping the table structure and cannot select rows with WHERE. DROP TABLE removes the table definition and its data. Details such as transaction, trigger, and identity behavior for TRUNCATE vary by database.",
+      "category": "Table & Database Definition",
+      "tags": ["delete", "truncate", "drop-table", "ddl", "dml"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-truncate.html",
+      "examples": [
+        "DELETE FROM logs WHERE created_at < DATE '2026-01-01';",
+        "TRUNCATE TABLE staging_logs;",
+        "DROP TABLE old_staging_logs;"
+      ],
+      "mistakes": [
+        "DELETE without WHERE removes every row, but leaves the table; TRUNCATE also clears all rows, but is a distinct command with database-specific behavior.",
+        "DROP TABLE removes the table itself, not just its rows; make sure this is intended before running it."
+      ]
     }
   ]
 }
