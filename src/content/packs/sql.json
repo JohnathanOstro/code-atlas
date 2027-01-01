@@ -383,6 +383,75 @@
         "NULL values are ignored; MAX() returns NULL if there are no non-NULL values.",
         "For text, the maximum follows the database's collation and comparison rules."
       ]
+    },
+    {
+      "name": "GROUP BY",
+      "syntax": "SELECT group_column, aggregate_function(value_column)\nFROM table_name\nGROUP BY group_column;",
+      "short": "Group rows for aggregate calculations",
+      "description": "GROUP BY collects rows with matching values into groups so aggregate functions can calculate a result for each group. WHERE filters individual rows before grouping; HAVING filters groups after grouping.",
+      "category": "Grouping & Having",
+      "tags": ["group-by", "grouping", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP",
+      "examples": [
+        "SELECT department, COUNT(*)\nFROM employees\nGROUP BY department;",
+        "SELECT department, AVG(salary)\nFROM employees\nWHERE active = TRUE\nGROUP BY department;"
+      ],
+      "mistakes": [
+        "In standard SQL, selected columns must be grouped or used inside an aggregate function.",
+        "Use WHERE to remove rows before they contribute to groups; use HAVING to filter the resulting groups."
+      ]
+    },
+    {
+      "name": "HAVING",
+      "syntax": "SELECT group_column, aggregate_function(value_column)\nFROM table_name\nGROUP BY group_column\nHAVING aggregate_condition;",
+      "short": "Filter groups after aggregation",
+      "description": "HAVING keeps or removes groups after GROUP BY and aggregate calculations. WHERE filters rows before grouping, while HAVING filters groups after grouping.",
+      "category": "Grouping & Having",
+      "tags": ["having", "group-by", "filter", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP",
+      "examples": [
+        "SELECT department, COUNT(*)\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 5;"
+      ],
+      "mistakes": [
+        "Use WHERE for row-level conditions before grouping, not for conditions on aggregate results.",
+        "HAVING can be used without GROUP BY in some SQL systems, but behavior and portability may vary."
+      ]
+    },
+    {
+      "name": "GROUP BY multiple columns",
+      "syntax": "SELECT column_a, column_b, aggregate_function(value_column)\nFROM table_name\nGROUP BY column_a, column_b;",
+      "short": "Group by combinations of values",
+      "description": "Listing multiple columns in GROUP BY creates a group for each distinct combination of their values.",
+      "category": "Grouping & Having",
+      "tags": ["group-by", "grouping", "multiple-columns"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP",
+      "examples": [
+        "SELECT department, job_title, COUNT(*)\nFROM employees\nGROUP BY department, job_title;"
+      ],
+      "mistakes": [
+        "Separate grouping columns with commas.",
+        "A group is defined by the combination of all listed columns, not by each column independently."
+      ]
+    },
+    {
+      "name": "Aggregate functions with GROUP BY",
+      "syntax": "SELECT group_column, COUNT(*), SUM(value_column), AVG(value_column)\nFROM table_name\nGROUP BY group_column;",
+      "short": "Calculate aggregates for each group",
+      "description": "When used with GROUP BY, aggregate functions such as COUNT(), SUM(), AVG(), MIN(), and MAX() calculate a separate result for each group.",
+      "category": "Grouping & Having",
+      "tags": ["aggregate", "group-by", "count", "sum", "avg", "min", "max"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT category, COUNT(*) AS product_count, AVG(price) AS average_price\nFROM products\nGROUP BY category;"
+      ],
+      "mistakes": [
+        "An aggregate without GROUP BY summarizes all rows into one result; adding GROUP BY produces one result per group.",
+        "Use HAVING to filter on aggregate results, such as HAVING COUNT(*) > 1."
+      ]
     }
   ]
 }
