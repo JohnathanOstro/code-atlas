@@ -97,6 +97,130 @@
         "SELECT * returns all columns, which can include data the caller does not need.",
         "Prefer naming required columns in application queries so results stay predictable as table schemas change."
       ]
+    },
+    {
+      "name": "WHERE",
+      "syntax": "SELECT column_name\nFROM table_name\nWHERE condition;",
+      "short": "Filter rows by a condition",
+      "description": "WHERE keeps only rows for which its condition evaluates to TRUE; rows evaluating to FALSE or UNKNOWN are excluded.",
+      "category": "Filtering & Conditions",
+      "tags": ["where", "filter", "condition"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE",
+      "examples": ["SELECT name\nFROM customers\nWHERE country = 'Canada';"],
+      "mistakes": [
+        "Put WHERE after FROM and before later clauses such as GROUP BY and ORDER BY.",
+        "Use IS NULL, not = NULL, to test for a NULL value."
+      ]
+    },
+    {
+        "name": "Comparison operators",
+        "syntax": "value = value\nvalue <> value\nvalue != value\nvalue < value\nvalue > value\nvalue <= value\nvalue >= value",
+        "short": "Compare values in a condition",
+        "description": "Comparison operators test whether values are equal, unequal, or ordered. The standard SQL not-equal operator is <>; many databases also accept !=.",
+        "category": "Filtering & Conditions",
+        "tags": ["comparison", "operators"],
+        "section": "core",
+        "docsUrl": "https://www.postgresql.org/docs/current/functions-comparison.html",
+        "examples": [
+            "SELECT * FROM products WHERE price >= 10;",
+            "SELECT * FROM tasks WHERE status <> 'done';"
+        ],
+        "mistakes": [
+            "Use = for equality; == is not the standard SQL equality operator.",
+            "Ordinary comparisons with NULL do not test for NULL; use IS NULL or IS NOT NULL."
+        ]
+    },
+    {
+      "name": "Logical operators",
+      "syntax": "condition AND condition\ncondition OR condition\nNOT condition",
+      "short": "Combine or negate conditions",
+      "description": "AND requires both conditions to be TRUE, OR requires at least one, and NOT negates a condition. Use parentheses to make mixed conditions explicit.",
+      "category": "Filtering & Conditions",
+      "tags": ["logical"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-logical.html",
+      "examples": [
+        "SELECT * FROM products WHERE price < 50 AND in_stock = TRUE;",
+        "SELECT * FROM customers WHERE country = 'Canada' OR country = 'Mexico';",
+        "SELECT * FROM tasks WHERE NOT (status = 'done');"
+      ],
+      "mistakes": [
+        "AND has higher precedence than OR; use parentheses when a mixed condition should be grouped differently.",
+        "Conditions involving NULL can evaluate to UNKNOWN, which WHERE filters out."
+      ]
+    },
+    {
+      "name": "BETWEEN",
+      "syntax": "value BETWEEN lower_bound AND upper_bound",
+      "short": "Check an inclusive range",
+      "description": "BETWEEN is TRUE when a value falls within the range, including both the lower and upper bounds.",
+      "category": "Filtering & Conditions",
+      "tags": ["between", "range"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-comparison.html",
+      "examples": [
+        "SELECT * FROM products WHERE price BETWEEN 10 AND 50;",
+        "SELECT * FROM events WHERE event_date BETWEEN DATE '2026-01-01' AND DATE '2026-12-31';"
+      ],
+      "mistakes": [
+        "BETWEEN includes both endpoints; use < or > when an endpoint should be excluded.",
+        "The lower bound must come before the upper bound."
+      ]
+    },
+    {
+      "name": "IN",
+      "syntax": "value IN (value1, value2, ...)",
+      "short": "Match any value in a list",
+      "description": "IN is TRUE when the value equals at least one value in the parenthesized list; it can also use a subquery.",
+      "category": "Filtering & Conditions",
+      "tags": ["list", "where"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-comparisons.html",
+      "examples": [
+        "SELECT * FROM customers WHERE country IN ('Canada', 'Mexico');",
+        "SELECT * FROM products WHERE category_id IN (SELECT id FROM categories WHERE active = TRUE);"
+      ],
+      "mistakes": [
+        "Separate list values with commas and enclose the list in parentheses.",
+        "A NULL in the list can make a non-match evaluate to UNKNOWN; use IS NULL to explicitly match NULL values."
+      ]
+    },
+    {
+      "name": "LIKE",
+      "syntax": "column_name LIKE 'pattern'",
+      "short": "Match a text pattern",
+      "description": "LIKE compares text against a pattern: % matches any sequence of characters and _ matches any single character.",
+      "category": "Filtering & Conditions",
+      "tags": ["like", "pattern"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-matching.html",
+      "examples": [
+        "SELECT * FROM customers WHERE name LIKE 'A%';",
+        "SELECT * FROM products WHERE sku LIKE 'AB_1';"
+      ],
+      "mistakes": [
+        "Use % or _ as wildcards; * and ? are not LIKE wildcards.",
+        "LIKE is case-sensitive in PostgreSQL; use ILIKE there for case-insensitive matching."
+      ]
+    },
+    {
+      "name": "NULL and IS NULL",
+      "syntax": "column_name IS NULL\ncolumn_name IS NOT NULL",
+      "short": "Test whether a value is missing",
+      "description": "NULL represents an unknown or missing value. Use IS NULL or IS NOT NULL to test it; comparisons such as column_name = NULL evaluate to UNKNOWN, not TRUE.",
+      "category": "Filtering & Conditions",
+      "tags": ["null", "is-null"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-comparison.html",
+      "examples": [
+        "SELECT * FROM customers WHERE phone IS NULL;",
+        "SELECT * FROM customers WHERE phone IS NOT NULL;"
+      ],
+      "mistakes": [
+        "Do not use = NULL or != NULL; use IS NULL or IS NOT NULL.",
+        "A NULL value is not the same as zero or an empty string."
+      ]
     }
   ]
 }
