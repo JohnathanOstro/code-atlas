@@ -13,12 +13,13 @@ import pip from '@/content/packs/pip.json'
 import uv from '@/content/packs/uv.json'
 import linux from '@/content/packs/linux.json'
 import bash from '@/content/packs/bash.json'
+import sql from '@/content/packs/sql.json'
 import { packFileSchema, type CheatEntry, type PackFile } from '@/domain/schemas'
 import { nowIso, slugify, uid, uniq } from '@/lib/utils'
 import { parseJsonText, validate, type Result } from '@/lib/validation'
 
 /** Premade pack data lives in src/content/packs, separate from UI code. */
-export const PREMADE_PACKS: PackFile[] = [python, pillow, pytest, git, c, cpp, csharp, dotnetBcl, dotnetCli, docker, pip, uv, linux, bash].map((p) => packFileSchema.parse(p))
+export const PREMADE_PACKS: PackFile[] = [python, pillow, pytest, git, c, cpp, csharp, dotnetBcl, dotnetCli, docker, pip, uv, linux, bash, sql].map((p) => packFileSchema.parse(p))
 
 export const CUSTOM_PACK_IDS = { pl: 'custom-pl', cli: 'custom-cli' } as const
 
