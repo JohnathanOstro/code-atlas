@@ -521,6 +521,92 @@
         "The result can contain rows equal to the product of the input row counts, so it may grow very quickly.",
         "CROSS JOIN does not match rows by key and does not add NULLs for unmatched rows."
       ]
+    },
+    {
+      "name": "INSERT INTO",
+      "syntax": "INSERT INTO table_name (column1, column2)\nVALUES (value1, value2);",
+      "short": "Add a row to a table",
+      "description": "INSERT INTO adds one or more rows. Listing the target columns makes the values explicit and avoids relying on the table's column order.",
+      "category": "Data Manipulation",
+      "tags": ["insert", "dml", "rows"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "examples": [
+        "INSERT INTO customers (name, email)\nVALUES ('Ada Lovelace', 'ada@example.com');",
+        "INSERT INTO products (name, price)\nVALUES ('Notebook', 4.50), ('Pen', 1.25);"
+      ],
+      "mistakes": [
+        "Match each value to the corresponding column and provide values required by the table's constraints.",
+        "Use single quotes for SQL string values."
+      ]
+    },
+    {
+      "name": "UPDATE",
+      "syntax": "UPDATE table_name\nSET column_name = value\nWHERE condition;",
+      "short": "Change values in existing rows",
+      "description": "UPDATE changes the specified columns in every row that matches the WHERE condition.",
+      "category": "Data Manipulation",
+      "tags": ["update", "dml", "rows"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-update.html",
+      "examples": [
+        "UPDATE customers\nSET email = 'ada@example.com'\nWHERE id = 1;"
+      ],
+      "mistakes": [
+        "Without WHERE, UPDATE changes the specified columns in every row in the table.",
+        "Check the WHERE condition with a SELECT first when unsure which rows it will match."
+      ]
+    },
+    {
+      "name": "DELETE",
+      "syntax": "DELETE FROM table_name\nWHERE condition;",
+      "short": "Remove rows from a table",
+      "description": "DELETE removes every row that matches the WHERE condition while leaving the table itself in place.",
+      "category": "Data Manipulation",
+      "tags": ["delete", "dml", "rows"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-delete.html",
+      "examples": [
+        "DELETE FROM sessions\nWHERE expires_at < CURRENT_TIMESTAMP;"
+      ],
+      "mistakes": [
+        "Without WHERE, DELETE removes every row from the table.",
+        "Confirm the target rows before deleting; use a transaction when you need the option to roll back."
+      ]
+    },
+    {
+      "name": "INSERT INTO ... SELECT",
+      "syntax": "INSERT INTO target_table (column1, column2)\nSELECT source_column1, source_column2\nFROM source_table\nWHERE condition;",
+      "short": "Insert rows selected from another query",
+      "description": "INSERT INTO ... SELECT inserts the rows returned by a SELECT statement into a target table.",
+      "category": "Data Manipulation",
+      "tags": ["insert", "select", "dml"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "examples": [
+        "INSERT INTO archived_customers (id, name)\nSELECT id, name\nFROM customers\nWHERE inactive = TRUE;"
+      ],
+      "mistakes": [
+        "The SELECT must return the same number of columns as the INSERT target list, in the corresponding order, with compatible types.",
+        "The SELECT can insert many rows, so inspect its results before running the INSERT when appropriate."
+      ]
+    },
+    {
+      "name": "ON CONFLICT (PostgreSQL)",
+      "syntax": "INSERT INTO table_name (key_column, value_column)\nVALUES (key_value, value)\nON CONFLICT (key_column) DO NOTHING;\n\nINSERT INTO table_name (key_column, value_column)\nVALUES (key_value, value)\nON CONFLICT (key_column) DO UPDATE\nSET value_column = EXCLUDED.value_column;",
+      "short": "Handle PostgreSQL insert conflicts",
+      "description": "PostgreSQL's ON CONFLICT handles a uniqueness conflict during INSERT: DO NOTHING skips the conflicting row, while DO UPDATE changes the existing row. The conflict target must identify a usable unique constraint or index.",
+      "category": "Data Manipulation",
+      "tags": ["on-conflict", "postgresql", "upsert", "insert"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "examples": [
+        "INSERT INTO users (email, name)\nVALUES ('ada@example.com', 'Ada')\nON CONFLICT (email) DO UPDATE\nSET name = EXCLUDED.name;"
+      ],
+      "mistakes": [
+        "ON CONFLICT is PostgreSQL-specific syntax; other database systems may use different syntax.",
+        "The conflict target needs a matching unique constraint or index; EXCLUDED refers to the proposed inserted row."
+      ]
     }
   ]
 }
