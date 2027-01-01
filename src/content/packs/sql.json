@@ -452,6 +452,75 @@
         "An aggregate without GROUP BY summarizes all rows into one result; adding GROUP BY produces one result per group.",
         "Use HAVING to filter on aggregate results, such as HAVING COUNT(*) > 1."
       ]
+    },
+    {
+      "name": "INNER JOIN",
+      "syntax": "SELECT columns\nFROM table_a\nINNER JOIN table_b ON table_a.key = table_b.key;",
+      "short": "Return rows with matching keys in both tables",
+      "description": "INNER JOIN returns only row pairs for which the ON condition is TRUE. Rows without a matching row in the other table are omitted; NULL join-key values do not match using = because that comparison is UNKNOWN.",
+      "category": "Joins",
+      "tags": ["inner-join", "join", "tables"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN",
+      "examples": [
+        "SELECT customers.name, orders.order_id\nFROM customers\nINNER JOIN orders ON customers.id = orders.customer_id;"
+      ],
+      "mistakes": [
+        "Use ON to specify how rows relate; omitting a valid join condition can produce unintended combinations.",
+        "An unmatched row is not returned by an inner join."
+      ]
+    },
+    {
+      "name": "LEFT and RIGHT JOIN",
+      "syntax": "SELECT columns\nFROM table_a\nLEFT JOIN table_b ON table_a.key = table_b.key;\n\nSELECT columns\nFROM table_a\nRIGHT JOIN table_b ON table_a.key = table_b.key;",
+      "short": "Keep all rows from one side of a join",
+      "description": "LEFT JOIN keeps every row from the left table, and RIGHT JOIN keeps every row from the right. When a preserved row has no match, columns from the other table are returned as NULL; matching rows are combined as usual.",
+      "category": "Joins",
+      "tags": ["left-join", "right-join", "outer-join"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN",
+      "examples": [
+        "SELECT customers.name, orders.order_id\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id;",
+        "SELECT customers.name, orders.order_id\nFROM customers\nRIGHT JOIN orders ON customers.id = orders.customer_id;"
+      ],
+      "mistakes": [
+        "NULLs in the result for the non-preserved side indicate no matching row was found; they are not necessarily stored NULL values.",
+        "A WHERE condition on a nullable-side column can remove unmatched rows and make a LEFT JOIN behave like an INNER JOIN."
+      ]
+    },
+    {
+      "name": "FULL OUTER JOIN",
+      "syntax": "SELECT columns\nFROM table_a\nFULL OUTER JOIN table_b ON table_a.key = table_b.key;",
+      "short": "Keep matching and unmatched rows from both tables",
+      "description": "FULL OUTER JOIN combines matching rows and also keeps every unmatched row from either table. For an unmatched row, columns from the other table are filled with NULL.",
+      "category": "Joins",
+      "tags": ["full-outer-join", "outer-join", "join"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN",
+      "examples": [
+        "SELECT employees.name, departments.name AS department\nFROM employees\nFULL OUTER JOIN departments ON employees.department_id = departments.id;"
+      ],
+      "mistakes": [
+        "Use IS NULL on a non-nullable key from the other table to identify unmatched rows.",
+        "NULL values produced for missing-side columns are different from a matched row whose stored column value is NULL."
+      ]
+    },
+    {
+      "name": "CROSS JOIN",
+      "syntax": "SELECT columns\nFROM table_a\nCROSS JOIN table_b;",
+      "short": "Return every possible row pair",
+      "description": "CROSS JOIN forms the Cartesian product: every row from the first table is paired with every row from the second. It does not use a matching condition; if either table is empty, the result is empty.",
+      "category": "Joins",
+      "tags": ["cross-join", "cartesian-product", "join"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN",
+      "examples": [
+        "SELECT colors.name, sizes.label\nFROM colors\nCROSS JOIN sizes;"
+      ],
+      "mistakes": [
+        "The result can contain rows equal to the product of the input row counts, so it may grow very quickly.",
+        "CROSS JOIN does not match rows by key and does not add NULLs for unmatched rows."
+      ]
     }
   ]
 }
