@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "sql",
+  "tab": "pl",
+  "name": "SQL",
+  "language": "SQL",
+  "layer": "language",
+  "version": 1,
+  "description": "Core SQL syntax, queries, data manipulation, and database operations."
+}
