@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 1,
+  "id": "sql",
+  "tab": "pl",
+  "name": "SQL",
+  "language": "SQL",
+  "layer": "language",
+  "version": 1,
+  "description": "Core SQL syntax, queries, data manipulation, and database operations.",
+  "entries": [
+    {
+      "name": "SELECT",
+      "syntax": "SELECT column_name\nFROM table_name;",
+      "short": "Choose columns to return",
+      "description": "The SELECT clause lists the columns or expressions that appear in a query's result.",
+      "category": "Basic Queries",
+      "tags": ["select", "query", "columns"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT name\nFROM customers;", "SELECT name, email\nFROM customers;"],
+      "mistakes": [
+        "Separate multiple column names with commas.",
+        "A SELECT statement can omit FROM when no table or other data source is needed."
+      ]
+    },
+    {
+      "name": "SELECT DISTINCT",
+      "syntax": "SELECT DISTINCT column_name\nFROM table_name;",
+      "short": "Return unique values or rows",
+      "description": "DISTINCT removes duplicate result rows. When selecting multiple columns, it compares the full combination of selected values.",
+      "category": "Basic Queries",
+      "tags": ["select", "distinct", "query"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT DISTINCT country\nFROM customers;", "SELECT DISTINCT country, city\nFROM customers;"],
+      "mistakes": [
+        "DISTINCT applies to the complete selected row, not independently to each column.",
+        "Use DISTINCT only when duplicate results should be removed; it may require extra query work."
+      ]
+    },
+    {
+      "name": "FROM",
+      "syntax": "FROM table_name",
+      "short": "Choose the source table",
+      "description": "The FROM clause specifies the table or tables from which a query reads rows.",
+      "category": "Basic Queries",
+      "tags": ["from", "query", "table"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-select.html",
+      "examples": ["SELECT name\nFROM customers;", "SELECT order_id, total\nFROM orders;"],
+      "mistakes": [
+        "Put FROM after the SELECT list.",
+        "Use the actual table name (or a declared table alias) in the clause."
+      ]
+    },
+    {
+      "name": "SELECT AS",
+      "syntax": "SELECT column_name AS alias_name\nFROM table_name;",
+      "short": "Name a result column",
+      "description": "AS assigns a readable label to a selected column or expression in the query result.",
+      "category": "Basic Queries",
+      "tags": ["select", "alias", "as"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT first_name AS name\nFROM customers;", "SELECT price * quantity AS subtotal\nFROM order_items;"],
+      "mistakes": [
+        "An alias changes the result's column label; it does not rename the underlying table column.",
+        "Use identifier quoting, rather than string quotes, if an alias needs spaces or special characters."
+      ]
+    },
+    {
+      "name": "SELECT expressions",
+      "syntax": "SELECT expression\nFROM table_name;",
+      "short": "Calculate values in a query",
+      "description": "A SELECT list can contain expressions, including arithmetic, functions, and constants, as well as column names.",
+      "category": "Basic Queries",
+      "tags": ["select", "expressions", "functions"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT price * quantity\nFROM order_items;", "SELECT UPPER(name)\nFROM customers;"],
+      "mistakes": [
+        "Check that arithmetic operands have compatible types.",
+        "An expression involving NULL generally evaluates to NULL; use a null-handling function when a substitute is needed."
+      ]
+    },
+    {
+      "name": "SELECT *",
+      "syntax": "SELECT *\nFROM table_name;",
+      "short": "Return every column",
+      "description": "The asterisk selects all columns from the table in the FROM clause.",
+      "category": "Basic Queries",
+      "tags": ["select", "all-columns", "asterisk"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT *\nFROM customers;"],
+      "mistakes": [
+        "SELECT * returns all columns, which can include data the caller does not need.",
+        "Prefer naming required columns in application queries so results stay predictable as table schemas change."
+      ]
+    },
+    {
+      "name": "WHERE",
+      "syntax": "SELECT column_name\nFROM table_name\nWHERE condition;",
+      "short": "Filter rows by a condition",
+      "description": "WHERE keeps only rows for which its condition evaluates to TRUE; rows evaluating to FALSE or UNKNOWN are excluded.",
+      "category": "Filtering & Conditions",
+      "tags": ["where", "filter", "condition"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-WHERE",
+      "examples": ["SELECT name\nFROM customers\nWHERE country = 'Canada';"],
+      "mistakes": [
+        "Put WHERE after FROM and before later clauses such as GROUP BY and ORDER BY.",
+        "Use IS NULL, not = NULL, to test for a NULL value."
+      ]
+    },
+    {
+        "name": "Comparison operators",
+        "syntax": "value = value\nvalue <> value\nvalue != value\nvalue < value\nvalue > value\nvalue <= value\nvalue >= value",
+        "short": "Compare values in a condition",
+        "description": "Comparison operators test whether values are equal, unequal, or ordered. The standard SQL not-equal operator is <>; many databases also accept !=.",
+        "category": "Filtering & Conditions",
+        "tags": ["comparison", "operators"],
+        "section": "core",
+        "docsUrl": "https://www.postgresql.org/docs/current/functions-comparison.html",
+        "examples": [
+            "SELECT * FROM products WHERE price >= 10;",
+            "SELECT * FROM tasks WHERE status <> 'done';"
+        ],
+        "mistakes": [
+            "Use = for equality; == is not the standard SQL equality operator.",
+            "Ordinary comparisons with NULL do not test for NULL; use IS NULL or IS NOT NULL."
+        ]
+    },
+    {
+      "name": "Logical operators",
+      "syntax": "condition AND condition\ncondition OR condition\nNOT condition",
+      "short": "Combine or negate conditions",
+      "description": "AND requires both conditions to be TRUE, OR requires at least one, and NOT negates a condition. Use parentheses to make mixed conditions explicit.",
+      "category": "Filtering & Conditions",
+      "tags": ["logical"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-logical.html",
+      "examples": [
+        "SELECT * FROM products WHERE price < 50 AND in_stock = TRUE;",
+        "SELECT * FROM customers WHERE country = 'Canada' OR country = 'Mexico';",
+        "SELECT * FROM tasks WHERE NOT (status = 'done');"
+      ],
+      "mistakes": [
+        "AND has higher precedence than OR; use parentheses when a mixed condition should be grouped differently.",
+        "Conditions involving NULL can evaluate to UNKNOWN, which WHERE filters out."
+      ]
+    },
+    {
+      "name": "BETWEEN",
+      "syntax": "value BETWEEN lower_bound AND upper_bound",
+      "short": "Check an inclusive range",
+      "description": "BETWEEN is TRUE when a value falls within the range, including both the lower and upper bounds.",
+      "category": "Filtering & Conditions",
+      "tags": ["between", "range"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-comparison.html",
+      "examples": [
+        "SELECT * FROM products WHERE price BETWEEN 10 AND 50;",
+        "SELECT * FROM events WHERE event_date BETWEEN DATE '2026-01-01' AND DATE '2026-12-31';"
+      ],
+      "mistakes": [
+        "BETWEEN includes both endpoints; use < or > when an endpoint should be excluded.",
+        "The lower bound must come before the upper bound."
+      ]
+    },
+    {
+      "name": "IN",
+      "syntax": "value IN (value1, value2, ...)",
+      "short": "Match any value in a list",
+      "description": "IN is TRUE when the value equals at least one value in the parenthesized list; it can also use a subquery.",
+      "category": "Filtering & Conditions",
+      "tags": ["list", "where"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-comparisons.html",
+      "examples": [
+        "SELECT * FROM customers WHERE country IN ('Canada', 'Mexico');",
+        "SELECT * FROM products WHERE category_id IN (SELECT id FROM categories WHERE active = TRUE);"
+      ],
+      "mistakes": [
+        "Separate list values with commas and enclose the list in parentheses.",
+        "A NULL in the list can make a non-match evaluate to UNKNOWN; use IS NULL to explicitly match NULL values."
+      ]
+    },
+    {
+      "name": "LIKE",
+      "syntax": "column_name LIKE 'pattern'",
+      "short": "Match a text pattern",
+      "description": "LIKE compares text against a pattern: % matches any sequence of characters and _ matches any single character.",
+      "category": "Filtering & Conditions",
+      "tags": ["like", "pattern"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-matching.html",
+      "examples": [
+        "SELECT * FROM customers WHERE name LIKE 'A%';",
+        "SELECT * FROM products WHERE sku LIKE 'AB_1';"
+      ],
+      "mistakes": [
+        "Use % or _ as wildcards; * and ? are not LIKE wildcards.",
+        "LIKE is case-sensitive in PostgreSQL; use ILIKE there for case-insensitive matching."
+      ]
+    },
+    {
+      "name": "NULL and IS NULL",
+      "syntax": "column_name IS NULL\ncolumn_name IS NOT NULL",
+      "short": "Test whether a value is missing",
+      "description": "NULL represents an unknown or missing value. Use IS NULL or IS NOT NULL to test it; comparisons such as column_name = NULL evaluate to UNKNOWN, not TRUE.",
+      "category": "Filtering & Conditions",
+      "tags": ["null", "is-null"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-comparison.html",
+      "examples": [
+        "SELECT * FROM customers WHERE phone IS NULL;",
+        "SELECT * FROM customers WHERE phone IS NOT NULL;"
+      ],
+      "mistakes": [
+        "Do not use = NULL or != NULL; use IS NULL or IS NOT NULL.",
+        "A NULL value is not the same as zero or an empty string."
+      ]
+    },
+    {
+      "name": "ORDER BY",
+      "syntax": "SELECT column_name\nFROM table_name\nORDER BY column_name;",
+      "short": "Sort query results",
+      "description": "ORDER BY sorts the rows in a query result by one or more expressions. Add ASC or DESC to choose the direction for each sort key.",
+      "category": "Sorting & Limiting",
+      "tags": ["order-by", "sorting", "query"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-order.html",
+      "examples": [
+        "SELECT name, created_at\nFROM customers\nORDER BY created_at;",
+        "SELECT name, score\nFROM players\nORDER BY score DESC, name ASC;"
+      ],
+      "mistakes": [
+        "Without ORDER BY, row order is not guaranteed.",
+        "When sorting by multiple expressions, later expressions break ties from earlier ones."
+      ]
+    },
+    {
+      "name": "ASC and DESC",
+      "syntax": "ORDER BY column_name ASC\nORDER BY column_name DESC",
+      "short": "Choose ascending or descending order",
+      "description": "ASC sorts from lower to higher (or A to Z) and is the default. DESC sorts from higher to lower (or Z to A).",
+      "category": "Sorting & Limiting",
+      "tags": ["asc", "desc", "sorting"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-order.html",
+      "examples": [
+        "SELECT name FROM customers ORDER BY name ASC;",
+        "SELECT price FROM products ORDER BY price DESC;"
+      ],
+      "mistakes": [
+        "The keyword is ASC, not ACS.",
+        "Specify the direction after each sort expression when a query has multiple sort keys."
+      ]
+    },
+    {
+      "name": "LIMIT",
+      "syntax": "SELECT column_name\nFROM table_name\nLIMIT row_count;",
+      "short": "Cap the number of returned rows",
+      "description": "LIMIT restricts a query result to at most the specified number of rows. Combine it with ORDER BY when you need a predictable subset.",
+      "category": "Sorting & Limiting",
+      "tags": ["limit", "rows", "query"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "examples": [
+        "SELECT name FROM customers ORDER BY name LIMIT 10;",
+        "SELECT * FROM products ORDER BY price DESC LIMIT 5;"
+      ],
+      "mistakes": [
+        "Without ORDER BY, the rows included by LIMIT are not predictable.",
+        "LIMIT syntax is common but not universal across SQL database systems."
+      ]
+    },
+    {
+      "name": "OFFSET",
+      "syntax": "SELECT column_name\nFROM table_name\nORDER BY column_name\nLIMIT row_count OFFSET rows_to_skip;",
+      "short": "Skip rows before returning results",
+      "description": "OFFSET skips the specified number of rows before the query returns results. It is often combined with LIMIT for pagination.",
+      "category": "Sorting & Limiting",
+      "tags": ["offset", "pagination", "query"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "examples": [
+        "SELECT name FROM customers ORDER BY name LIMIT 10 OFFSET 20;"
+      ],
+      "mistakes": [
+        "Use ORDER BY with OFFSET so the skipped rows are consistently defined.",
+        "Large offsets may be inefficient; keyset pagination can be a better fit for deep pages."
+      ]
+    },
+    {
+      "name": "COUNT()",
+      "syntax": "COUNT(*)\nCOUNT(column_name)",
+      "short": "Count rows or non-NULL values",
+      "description": "COUNT(*) counts every input row, including rows with NULL values. COUNT(column_name) counts only rows where that column is not NULL.",
+      "category": "Aggregate Functions",
+      "tags": ["count", "aggregate", "null"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT COUNT(*) FROM orders;",
+        "SELECT COUNT(phone) FROM customers;",
+        "SELECT COUNT(DISTINCT country) FROM customers;"
+      ],
+      "mistakes": [
+        "Use COUNT(*) to count rows; COUNT(column_name) skips rows where that column is NULL.",
+        "COUNT(DISTINCT column_name) counts distinct non-NULL values, not all rows."
+      ]
+    },
+    {
+      "name": "SUM()",
+      "syntax": "SUM(expression)",
+      "short": "Add non-NULL numeric values",
+      "description": "SUM() returns the total of the non-NULL input values for a numeric expression.",
+      "category": "Aggregate Functions",
+      "tags": ["sum", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT SUM(amount) FROM payments;",
+        "SELECT SUM(quantity * unit_price) FROM order_items;"
+      ],
+      "mistakes": [
+        "NULL inputs are ignored; SUM() returns NULL when there are no non-NULL input values.",
+        "Use a numeric expression and consider COALESCE if an empty result should display as zero."
+      ]
+    },
+    {
+      "name": "AVG()",
+      "syntax": "AVG(expression)",
+      "short": "Calculate the average of non-NULL values",
+      "description": "AVG() returns the arithmetic mean of non-NULL input values for a numeric expression.",
+      "category": "Aggregate Functions",
+      "tags": ["avg", "average", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT AVG(score) FROM exam_results;",
+        "SELECT AVG(price) FROM products;"
+      ],
+      "mistakes": [
+        "NULL inputs are ignored and do not count in the average's denominator.",
+        "The result's precision and type can depend on the database and input type."
+      ]
+    },
+    {
+      "name": "MIN()",
+      "syntax": "MIN(expression)",
+      "short": "Find the smallest non-NULL value",
+      "description": "MIN() returns the smallest non-NULL value in a set; it can be used with values such as numbers, dates, and text.",
+      "category": "Aggregate Functions",
+      "tags": ["min", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT MIN(price) FROM products;",
+        "SELECT MIN(created_at) FROM orders;"
+      ],
+      "mistakes": [
+        "NULL values are ignored; MIN() returns NULL if there are no non-NULL values.",
+        "For text, the minimum follows the database's collation and comparison rules."
+      ]
+    },
+    {
+      "name": "MAX()",
+      "syntax": "MAX(expression)",
+      "short": "Find the largest non-NULL value",
+      "description": "MAX() returns the largest non-NULL value in a set; it can be used with values such as numbers, dates, and text.",
+      "category": "Aggregate Functions",
+      "tags": ["max", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT MAX(price) FROM products;",
+        "SELECT MAX(created_at) FROM orders;"
+      ],
+      "mistakes": [
+        "NULL values are ignored; MAX() returns NULL if there are no non-NULL values.",
+        "For text, the maximum follows the database's collation and comparison rules."
+      ]
+    },
+    {
+      "name": "GROUP BY",
+      "syntax": "SELECT group_column, aggregate_function(value_column)\nFROM table_name\nGROUP BY group_column;",
+      "short": "Group rows for aggregate calculations",
+      "description": "GROUP BY collects rows with matching values into groups so aggregate functions can calculate a result for each group. WHERE filters individual rows before grouping; HAVING filters groups after grouping.",
+      "category": "Grouping & Having",
+      "tags": ["group-by", "grouping", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP",
+      "examples": [
+        "SELECT department, COUNT(*)\nFROM employees\nGROUP BY department;",
+        "SELECT department, AVG(salary)\nFROM employees\nWHERE active = TRUE\nGROUP BY department;"
+      ],
+      "mistakes": [
+        "In standard SQL, selected columns must be grouped or used inside an aggregate function.",
+        "Use WHERE to remove rows before they contribute to groups; use HAVING to filter the resulting groups."
+      ]
+    },
+    {
+      "name": "HAVING",
+      "syntax": "SELECT group_column, aggregate_function(value_column)\nFROM table_name\nGROUP BY group_column\nHAVING aggregate_condition;",
+      "short": "Filter groups after aggregation",
+      "description": "HAVING keeps or removes groups after GROUP BY and aggregate calculations. WHERE filters rows before grouping, while HAVING filters groups after grouping.",
+      "category": "Grouping & Having",
+      "tags": ["having", "group-by", "filter", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP",
+      "examples": [
+        "SELECT department, COUNT(*)\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 5;"
+      ],
+      "mistakes": [
+        "Use WHERE for row-level conditions before grouping, not for conditions on aggregate results.",
+        "HAVING can be used without GROUP BY in some SQL systems, but behavior and portability may vary."
+      ]
+    },
+    {
+      "name": "GROUP BY multiple columns",
+      "syntax": "SELECT column_a, column_b, aggregate_function(value_column)\nFROM table_name\nGROUP BY column_a, column_b;",
+      "short": "Group by combinations of values",
+      "description": "Listing multiple columns in GROUP BY creates a group for each distinct combination of their values.",
+      "category": "Grouping & Having",
+      "tags": ["group-by", "grouping", "multiple-columns"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP",
+      "examples": [
+        "SELECT department, job_title, COUNT(*)\nFROM employees\nGROUP BY department, job_title;"
+      ],
+      "mistakes": [
+        "Separate grouping columns with commas.",
+        "A group is defined by the combination of all listed columns, not by each column independently."
+      ]
+    },
+    {
+      "name": "Aggregate functions with GROUP BY",
+      "syntax": "SELECT group_column, COUNT(*), SUM(value_column), AVG(value_column)\nFROM table_name\nGROUP BY group_column;",
+      "short": "Calculate aggregates for each group",
+      "description": "When used with GROUP BY, aggregate functions such as COUNT(), SUM(), AVG(), MIN(), and MAX() calculate a separate result for each group.",
+      "category": "Grouping & Having",
+      "tags": ["aggregate", "group-by", "count", "sum", "avg", "min", "max"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT category, COUNT(*) AS product_count, AVG(price) AS average_price\nFROM products\nGROUP BY category;"
+      ],
+      "mistakes": [
+        "An aggregate without GROUP BY summarizes all rows into one result; adding GROUP BY produces one result per group.",
+        "Use HAVING to filter on aggregate results, such as HAVING COUNT(*) > 1."
+      ]
+    },
+    {
+      "name": "INNER JOIN",
+      "syntax": "SELECT columns\nFROM table_a\nINNER JOIN table_b ON table_a.key = table_b.key;",
+      "short": "Return rows with matching keys in both tables",
+      "description": "INNER JOIN returns only row pairs for which the ON condition is TRUE. Rows without a matching row in the other table are omitted; NULL join-key values do not match using = because that comparison is UNKNOWN.",
+      "category": "Joins",
+      "tags": ["inner-join", "join", "tables"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN",
+      "examples": [
+        "SELECT customers.name, orders.order_id\nFROM customers\nINNER JOIN orders ON customers.id = orders.customer_id;"
+      ],
+      "mistakes": [
+        "Use ON to specify how rows relate; omitting a valid join condition can produce unintended combinations.",
+        "An unmatched row is not returned by an inner join."
+      ]
+    },
+    {
+      "name": "LEFT and RIGHT JOIN",
+      "syntax": "SELECT columns\nFROM table_a\nLEFT JOIN table_b ON table_a.key = table_b.key;\n\nSELECT columns\nFROM table_a\nRIGHT JOIN table_b ON table_a.key = table_b.key;",
+      "short": "Keep all rows from one side of a join",
+      "description": "LEFT JOIN keeps every row from the left table, and RIGHT JOIN keeps every row from the right. When a preserved row has no match, columns from the other table are returned as NULL; matching rows are combined as usual.",
+      "category": "Joins",
+      "tags": ["left-join", "right-join", "outer-join"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN",
+      "examples": [
+        "SELECT customers.name, orders.order_id\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id;",
+        "SELECT customers.name, orders.order_id\nFROM customers\nRIGHT JOIN orders ON customers.id = orders.customer_id;"
+      ],
+      "mistakes": [
+        "NULLs in the result for the non-preserved side indicate no matching row was found; they are not necessarily stored NULL values.",
+        "A WHERE condition on a nullable-side column can remove unmatched rows and make a LEFT JOIN behave like an INNER JOIN."
+      ]
+    },
+    {
+      "name": "FULL OUTER JOIN",
+      "syntax": "SELECT columns\nFROM table_a\nFULL OUTER JOIN table_b ON table_a.key = table_b.key;",
+      "short": "Keep matching and unmatched rows from both tables",
+      "description": "FULL OUTER JOIN combines matching rows and also keeps every unmatched row from either table. For an unmatched row, columns from the other table are filled with NULL.",
+      "category": "Joins",
+      "tags": ["full-outer-join", "outer-join", "join"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN",
+      "examples": [
+        "SELECT employees.name, departments.name AS department\nFROM employees\nFULL OUTER JOIN departments ON employees.department_id = departments.id;"
+      ],
+      "mistakes": [
+        "Use IS NULL on a non-nullable key from the other table to identify unmatched rows.",
+        "NULL values produced for missing-side columns are different from a matched row whose stored column value is NULL."
+      ]
+    },
+    {
+      "name": "CROSS JOIN",
+      "syntax": "SELECT columns\nFROM table_a\nCROSS JOIN table_b;",
+      "short": "Return every possible row pair",
+      "description": "CROSS JOIN forms the Cartesian product: every row from the first table is paired with every row from the second. It does not use a matching condition; if either table is empty, the result is empty.",
+      "category": "Joins",
+      "tags": ["cross-join", "cartesian-product", "join"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN",
+      "examples": [
+        "SELECT colors.name, sizes.label\nFROM colors\nCROSS JOIN sizes;"
+      ],
+      "mistakes": [
+        "The result can contain rows equal to the product of the input row counts, so it may grow very quickly.",
+        "CROSS JOIN does not match rows by key and does not add NULLs for unmatched rows."
+      ]
+    },
+    {
+      "name": "INSERT INTO",
+      "syntax": "INSERT INTO table_name (column1, column2)\nVALUES (value1, value2);",
+      "short": "Add a row to a table",
+      "description": "INSERT INTO adds one or more rows. Listing the target columns makes the values explicit and avoids relying on the table's column order.",
+      "category": "Data Manipulation",
+      "tags": ["insert", "dml", "rows"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "examples": [
+        "INSERT INTO customers (name, email)\nVALUES ('Ada Lovelace', 'ada@example.com');",
+        "INSERT INTO products (name, price)\nVALUES ('Notebook', 4.50), ('Pen', 1.25);"
+      ],
+      "mistakes": [
+        "Match each value to the corresponding column and provide values required by the table's constraints.",
+        "Use single quotes for SQL string values."
+      ]
+    },
+    {
+      "name": "UPDATE",
+      "syntax": "UPDATE table_name\nSET column_name = value\nWHERE condition;",
+      "short": "Change values in existing rows",
+      "description": "UPDATE changes the specified columns in every row that matches the WHERE condition.",
+      "category": "Data Manipulation",
+      "tags": ["update", "dml", "rows"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-update.html",
+      "examples": [
+        "UPDATE customers\nSET email = 'ada@example.com'\nWHERE id = 1;"
+      ],
+      "mistakes": [
+        "Without WHERE, UPDATE changes the specified columns in every row in the table.",
+        "Check the WHERE condition with a SELECT first when unsure which rows it will match."
+      ],
+      "dangerous": true,
+      "danger": "Without a WHERE clause, UPDATE changes every row in the table. Always verify the condition before executing."
+    },
+    {
+      "name": "DELETE",
+      "syntax": "DELETE FROM table_name\nWHERE condition;",
+      "short": "Remove rows from a table",
+      "description": "DELETE removes every row that matches the WHERE condition while leaving the table itself in place.",
+      "category": "Data Manipulation",
+      "tags": ["delete", "dml", "rows"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-delete.html",
+      "examples": [
+        "DELETE FROM sessions\nWHERE expires_at < CURRENT_TIMESTAMP;"
+      ],
+      "mistakes": [
+        "Without WHERE, DELETE removes every row from the table.",
+        "Confirm the target rows before deleting; use a transaction when you need the option to roll back."
+      ],
+      "dangerous": true,
+      "danger": "Without a WHERE clause, DELETE removes every row from the table. Always verify the condition before executing."
+    },
+    {
+      "name": "INSERT INTO ... SELECT",
+      "syntax": "INSERT INTO target_table (column1, column2)\nSELECT source_column1, source_column2\nFROM source_table\nWHERE condition;",
+      "short": "Insert rows selected from another query",
+      "description": "INSERT INTO ... SELECT inserts the rows returned by a SELECT statement into a target table.",
+      "category": "Data Manipulation",
+      "tags": ["insert", "select", "dml"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "examples": [
+        "INSERT INTO archived_customers (id, name)\nSELECT id, name\nFROM customers\nWHERE inactive = TRUE;"
+      ],
+      "mistakes": [
+        "The SELECT must return the same number of columns as the INSERT target list, in the corresponding order, with compatible types.",
+        "The SELECT can insert many rows, so inspect its results before running the INSERT when appropriate."
+      ]
+    },
+    {
+      "name": "ON CONFLICT (PostgreSQL)",
+      "syntax": "INSERT INTO table_name (key_column, value_column)\nVALUES (key_value, value)\nON CONFLICT (key_column) DO NOTHING;\n\nINSERT INTO table_name (key_column, value_column)\nVALUES (key_value, value)\nON CONFLICT (key_column) DO UPDATE\nSET value_column = EXCLUDED.value_column;",
+      "short": "Handle PostgreSQL insert conflicts",
+      "description": "PostgreSQL's ON CONFLICT handles a uniqueness conflict during INSERT: DO NOTHING skips the conflicting row, while DO UPDATE changes the existing row. The conflict target must identify a usable unique constraint or index.",
+      "category": "Data Manipulation",
+      "tags": ["on-conflict", "postgresql", "upsert", "insert"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "examples": [
+        "INSERT INTO users (email, name)\nVALUES ('ada@example.com', 'Ada')\nON CONFLICT (email) DO UPDATE\nSET name = EXCLUDED.name;"
+      ],
+      "mistakes": [
+        "ON CONFLICT is PostgreSQL-specific syntax; other database systems may use different syntax.",
+        "The conflict target needs a matching unique constraint or index; EXCLUDED refers to the proposed inserted row."
+      ]
+    },
+    {
+      "name": "CREATE TABLE",
+      "syntax": "CREATE TABLE table_name (\n  column_name data_type,\n  another_column data_type\n);",
+      "short": "Create a table and define its columns",
+      "description": "CREATE TABLE creates a new table with named columns and data types. Constraints such as primary keys and foreign keys can also be declared as part of its definition.",
+      "category": "Table & Database Definition",
+      "tags": ["create-table", "ddl", "schema"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-createtable.html",
+      "examples": [
+        "CREATE TABLE customers (\n  id INTEGER,\n  name VARCHAR(100),\n  email VARCHAR(255)\n);"
+      ],
+      "mistakes": [
+        "Choose data types and constraints that match the values the table should store.",
+        "Table and column naming rules can vary by database; quote identifiers appropriately when needed."
+      ]
+    },
+    {
+      "name": "ALTER TABLE",
+      "syntax": "ALTER TABLE table_name\nADD COLUMN column_name data_type;",
+      "short": "Change a table definition",
+      "description": "ALTER TABLE modifies an existing table's structure, for example by adding, changing, or removing columns and constraints. Supported operations and syntax vary by database.",
+      "category": "Table & Database Definition",
+      "tags": ["alter-table", "ddl", "schema"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "examples": [
+        "ALTER TABLE customers\nADD COLUMN phone VARCHAR(30);"
+      ],
+      "mistakes": [
+        "A structural change can affect existing application queries and data.",
+        "Some changes require a default or migration plan when the table already contains rows."
+      ]
+    },
+    {
+      "name": "DROP TABLE",
+      "syntax": "DROP TABLE table_name;",
+      "short": "Remove a table and its definition",
+      "description": "DROP TABLE removes the table itself, including its stored rows and dependent table definition objects. Unlike DELETE or TRUNCATE, the table no longer exists afterward.",
+      "category": "Table & Database Definition",
+      "tags": ["drop-table", "ddl", "destructive"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-droptable.html",
+      "examples": [
+        "DROP TABLE temporary_import;"
+      ],
+      "mistakes": [
+        "DROP TABLE is not a way to clear rows while keeping a table; use DELETE or TRUNCATE for that.",
+        "Dropping a table can break dependent objects or remove data permanently; verify the target before running it."
+      ],
+      "dangerous": true,
+      "danger": "Permanently removes the table and its data. Verify the table name and make sure you have a backup before executing."
+    },
+    {
+      "name": "PRIMARY KEY",
+      "syntax": "CREATE TABLE table_name (\n  id INTEGER PRIMARY KEY,\n  column_name data_type\n);",
+      "short": "Uniquely identify each row",
+      "description": "A primary key constraint identifies rows in a table. Its values must be unique and cannot be NULL; a table has one primary key, which may consist of multiple columns.",
+      "category": "Table & Database Definition",
+      "tags": ["primary-key", "constraint", "schema"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS",
+      "examples": [
+        "CREATE TABLE order_items (\n  order_id INTEGER,\n  item_number INTEGER,\n  PRIMARY KEY (order_id, item_number)\n);"
+      ],
+      "mistakes": [
+        "A primary key is unique and non-NULL; use a UNIQUE constraint instead when NULLs or multiple unique constraints are appropriate.",
+        "A composite primary key identifies a row using the combination of its key columns."
+      ]
+    },
+    {
+      "name": "FOREIGN KEY",
+      "syntax": "CREATE TABLE child_table (\n  parent_id INTEGER REFERENCES parent_table(id)\n);",
+      "short": "Enforce a relationship between tables",
+      "description": "A foreign key constraint requires each non-NULL referencing value to match a key in the referenced table, preserving referential integrity. NULL is allowed unless the column is also declared NOT NULL.",
+      "category": "Table & Database Definition",
+      "tags": ["foreign-key", "constraint", "relationships"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK",
+      "examples": [
+        "CREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  customer_id INTEGER REFERENCES customers(id)\n);"
+      ],
+      "mistakes": [
+        "The referenced column must have a suitable unique or primary-key constraint.",
+        "Deleting or changing a referenced parent key may be restricted unless an appropriate ON DELETE or ON UPDATE action is defined."
+      ]
+    },
+    {
+      "name": "DELETE vs TRUNCATE vs DROP TABLE",
+      "syntax": "DELETE FROM table_name WHERE condition;\nTRUNCATE TABLE table_name;\nDROP TABLE table_name;",
+      "short": "Choose whether to remove rows or the table",
+      "description": "DELETE removes rows (optionally selected with WHERE) but keeps the table. TRUNCATE removes all rows while keeping the table structure and cannot select rows with WHERE. DROP TABLE removes the table definition and its data. Details such as transaction, trigger, and identity behavior for TRUNCATE vary by database.",
+      "category": "Table & Database Definition",
+      "tags": ["delete", "truncate", "drop-table", "ddl", "dml"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-truncate.html",
+      "examples": [
+        "DELETE FROM logs WHERE created_at < DATE '2026-01-01';",
+        "TRUNCATE TABLE staging_logs;",
+        "DROP TABLE old_staging_logs;"
+      ],
+      "mistakes": [
+        "DELETE without WHERE removes every row, but leaves the table; TRUNCATE also clears all rows, but is a distinct command with database-specific behavior.",
+        "DROP TABLE removes the table itself, not just its rows; make sure this is intended before running it."
+      ],
+      "dangerous": true,
+      "danger": "These statements remove data or database structures. DELETE and TRUNCATE remove rows, while DROP TABLE removes the entire table. Verify the target and ensure you have a backup." 
+    }
+  ]
+}
