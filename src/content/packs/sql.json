@@ -6,5 +6,97 @@
   "language": "SQL",
   "layer": "language",
   "version": 1,
-  "description": "Core SQL syntax, queries, data manipulation, and database operations."
+  "description": "Core SQL syntax, queries, data manipulation, and database operations.",
+  "entries": [
+    {
+      "name": "SELECT",
+      "syntax": "SELECT column_name\nFROM table_name;",
+      "short": "Choose columns to return",
+      "description": "The SELECT clause lists the columns or expressions that appear in a query's result.",
+      "category": "Basic Queries",
+      "tags": ["select", "query", "columns"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT name\nFROM customers;", "SELECT name, email\nFROM customers;"],
+      "mistakes": [
+        "Separate multiple column names with commas.",
+        "A SELECT statement can omit FROM when no table or other data source is needed."
+      ]
+    },
+    {
+      "name": "SELECT DISTINCT",
+      "syntax": "SELECT DISTINCT column_name\nFROM table_name;",
+      "short": "Return unique values or rows",
+      "description": "DISTINCT removes duplicate result rows. When selecting multiple columns, it compares the full combination of selected values.",
+      "category": "Basic Queries",
+      "tags": ["select", "distinct", "query"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT DISTINCT country\nFROM customers;", "SELECT DISTINCT country, city\nFROM customers;"],
+      "mistakes": [
+        "DISTINCT applies to the complete selected row, not independently to each column.",
+        "Use DISTINCT only when duplicate results should be removed; it may require extra query work."
+      ]
+    },
+    {
+      "name": "FROM",
+      "syntax": "FROM table_name",
+      "short": "Choose the source table",
+      "description": "The FROM clause specifies the table or tables from which a query reads rows.",
+      "category": "Basic Queries",
+      "tags": ["from", "query", "table"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/sql-select.html",
+      "examples": ["SELECT name\nFROM customers;", "SELECT order_id, total\nFROM orders;"],
+      "mistakes": [
+        "Put FROM after the SELECT list.",
+        "Use the actual table name (or a declared table alias) in the clause."
+      ]
+    },
+    {
+      "name": "SELECT AS",
+      "syntax": "SELECT column_name AS alias_name\nFROM table_name;",
+      "short": "Name a result column",
+      "description": "AS assigns a readable label to a selected column or expression in the query result.",
+      "category": "Basic Queries",
+      "tags": ["select", "alias", "as"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT first_name AS name\nFROM customers;", "SELECT price * quantity AS subtotal\nFROM order_items;"],
+      "mistakes": [
+        "An alias changes the result's column label; it does not rename the underlying table column.",
+        "Use identifier quoting, rather than string quotes, if an alias needs spaces or special characters."
+      ]
+    },
+    {
+      "name": "SELECT expressions",
+      "syntax": "SELECT expression\nFROM table_name;",
+      "short": "Calculate values in a query",
+      "description": "A SELECT list can contain expressions, including arithmetic, functions, and constants, as well as column names.",
+      "category": "Basic Queries",
+      "tags": ["select", "expressions", "functions"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT price * quantity\nFROM order_items;", "SELECT UPPER(name)\nFROM customers;"],
+      "mistakes": [
+        "Check that arithmetic operands have compatible types.",
+        "An expression involving NULL generally evaluates to NULL; use a null-handling function when a substitute is needed."
+      ]
+    },
+    {
+      "name": "SELECT *",
+      "syntax": "SELECT *\nFROM table_name;",
+      "short": "Return every column",
+      "description": "The asterisk selects all columns from the table in the FROM clause.",
+      "category": "Basic Queries",
+      "tags": ["select", "all-columns", "asterisk"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+      "examples": ["SELECT *\nFROM customers;"],
+      "mistakes": [
+        "SELECT * returns all columns, which can include data the caller does not need.",
+        "Prefer naming required columns in application queries so results stay predictable as table schemas change."
+      ]
+    }
+  ]
 }
