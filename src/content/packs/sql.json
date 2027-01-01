@@ -221,6 +221,77 @@
         "Do not use = NULL or != NULL; use IS NULL or IS NOT NULL.",
         "A NULL value is not the same as zero or an empty string."
       ]
+    },
+    {
+      "name": "ORDER BY",
+      "syntax": "SELECT column_name\nFROM table_name\nORDER BY column_name;",
+      "short": "Sort query results",
+      "description": "ORDER BY sorts the rows in a query result by one or more expressions. Add ASC or DESC to choose the direction for each sort key.",
+      "category": "Sorting & Limiting",
+      "tags": ["order-by", "sorting", "query"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-order.html",
+      "examples": [
+        "SELECT name, created_at\nFROM customers\nORDER BY created_at;",
+        "SELECT name, score\nFROM players\nORDER BY score DESC, name ASC;"
+      ],
+      "mistakes": [
+        "Without ORDER BY, row order is not guaranteed.",
+        "When sorting by multiple expressions, later expressions break ties from earlier ones."
+      ]
+    },
+    {
+      "name": "ASC and DESC",
+      "syntax": "ORDER BY column_name ASC\nORDER BY column_name DESC",
+      "short": "Choose ascending or descending order",
+      "description": "ASC sorts from lower to higher (or A to Z) and is the default. DESC sorts from higher to lower (or Z to A).",
+      "category": "Sorting & Limiting",
+      "tags": ["asc", "desc", "sorting"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-order.html",
+      "examples": [
+        "SELECT name FROM customers ORDER BY name ASC;",
+        "SELECT price FROM products ORDER BY price DESC;"
+      ],
+      "mistakes": [
+        "The keyword is ASC, not ACS.",
+        "Specify the direction after each sort expression when a query has multiple sort keys."
+      ]
+    },
+    {
+      "name": "LIMIT",
+      "syntax": "SELECT column_name\nFROM table_name\nLIMIT row_count;",
+      "short": "Cap the number of returned rows",
+      "description": "LIMIT restricts a query result to at most the specified number of rows. Combine it with ORDER BY when you need a predictable subset.",
+      "category": "Sorting & Limiting",
+      "tags": ["limit", "rows", "query"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "examples": [
+        "SELECT name FROM customers ORDER BY name LIMIT 10;",
+        "SELECT * FROM products ORDER BY price DESC LIMIT 5;"
+      ],
+      "mistakes": [
+        "Without ORDER BY, the rows included by LIMIT are not predictable.",
+        "LIMIT syntax is common but not universal across SQL database systems."
+      ]
+    },
+    {
+      "name": "OFFSET",
+      "syntax": "SELECT column_name\nFROM table_name\nORDER BY column_name\nLIMIT row_count OFFSET rows_to_skip;",
+      "short": "Skip rows before returning results",
+      "description": "OFFSET skips the specified number of rows before the query returns results. It is often combined with LIMIT for pagination.",
+      "category": "Sorting & Limiting",
+      "tags": ["offset", "pagination", "query"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/queries-limit.html",
+      "examples": [
+        "SELECT name FROM customers ORDER BY name LIMIT 10 OFFSET 20;"
+      ],
+      "mistakes": [
+        "Use ORDER BY with OFFSET so the skipped rows are consistently defined.",
+        "Large offsets may be inefficient; keyset pagination can be a better fit for deep pages."
+      ]
     }
   ]
 }
