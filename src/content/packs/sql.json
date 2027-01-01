@@ -555,7 +555,9 @@
       "mistakes": [
         "Without WHERE, UPDATE changes the specified columns in every row in the table.",
         "Check the WHERE condition with a SELECT first when unsure which rows it will match."
-      ]
+      ],
+      "dangerous": true,
+      "danger": "Without a WHERE clause, UPDATE changes every row in the table. Always verify the condition before executing."
     },
     {
       "name": "DELETE",
@@ -572,7 +574,9 @@
       "mistakes": [
         "Without WHERE, DELETE removes every row from the table.",
         "Confirm the target rows before deleting; use a transaction when you need the option to roll back."
-      ]
+      ],
+      "dangerous": true,
+      "danger": "Without a WHERE clause, DELETE removes every row from the table. Always verify the condition before executing."
     },
     {
       "name": "INSERT INTO ... SELECT",
@@ -657,7 +661,9 @@
       "mistakes": [
         "DROP TABLE is not a way to clear rows while keeping a table; use DELETE or TRUNCATE for that.",
         "Dropping a table can break dependent objects or remove data permanently; verify the target before running it."
-      ]
+      ],
+      "dangerous": true,
+      "danger": "Permanently removes the table and its data. Verify the table name and make sure you have a backup before executing."
     },
     {
       "name": "PRIMARY KEY",
@@ -710,7 +716,9 @@
       "mistakes": [
         "DELETE without WHERE removes every row, but leaves the table; TRUNCATE also clears all rows, but is a distinct command with database-specific behavior.",
         "DROP TABLE removes the table itself, not just its rows; make sure this is intended before running it."
-      ]
+      ],
+      "dangerous": true,
+      "danger": "These statements remove data or database structures. DELETE and TRUNCATE remove rows, while DROP TABLE removes the entire table. Verify the target and ensure you have a backup." 
     }
   ]
 }
