@@ -549,15 +549,15 @@
       "tags": ["update", "dml", "rows"],
       "section": "core",
       "docsUrl": "https://www.postgresql.org/docs/current/sql-update.html",
-      "dangerous": true,
-      "danger": "Without a WHERE clause, UPDATE changes every row in the table. Always verify the condition before executing.",
       "examples": [
         "UPDATE customers\nSET email = 'ada@example.com'\nWHERE id = 1;"
       ],
       "mistakes": [
         "Without WHERE, UPDATE changes the specified columns in every row in the table.",
         "Check the WHERE condition with a SELECT first when unsure which rows it will match."
-      ]
+      ],
+      "dangerous": true,
+      "danger": "Without a WHERE clause, UPDATE changes every row in the table. Always verify the condition before executing."
     },
     {
       "name": "DELETE",
