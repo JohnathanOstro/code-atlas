@@ -292,6 +292,97 @@
         "Use ORDER BY with OFFSET so the skipped rows are consistently defined.",
         "Large offsets may be inefficient; keyset pagination can be a better fit for deep pages."
       ]
+    },
+    {
+      "name": "COUNT()",
+      "syntax": "COUNT(*)\nCOUNT(column_name)",
+      "short": "Count rows or non-NULL values",
+      "description": "COUNT(*) counts every input row, including rows with NULL values. COUNT(column_name) counts only rows where that column is not NULL.",
+      "category": "Aggregate Functions",
+      "tags": ["count", "aggregate", "null"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT COUNT(*) FROM orders;",
+        "SELECT COUNT(phone) FROM customers;",
+        "SELECT COUNT(DISTINCT country) FROM customers;"
+      ],
+      "mistakes": [
+        "Use COUNT(*) to count rows; COUNT(column_name) skips rows where that column is NULL.",
+        "COUNT(DISTINCT column_name) counts distinct non-NULL values, not all rows."
+      ]
+    },
+    {
+      "name": "SUM()",
+      "syntax": "SUM(expression)",
+      "short": "Add non-NULL numeric values",
+      "description": "SUM() returns the total of the non-NULL input values for a numeric expression.",
+      "category": "Aggregate Functions",
+      "tags": ["sum", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT SUM(amount) FROM payments;",
+        "SELECT SUM(quantity * unit_price) FROM order_items;"
+      ],
+      "mistakes": [
+        "NULL inputs are ignored; SUM() returns NULL when there are no non-NULL input values.",
+        "Use a numeric expression and consider COALESCE if an empty result should display as zero."
+      ]
+    },
+    {
+      "name": "AVG()",
+      "syntax": "AVG(expression)",
+      "short": "Calculate the average of non-NULL values",
+      "description": "AVG() returns the arithmetic mean of non-NULL input values for a numeric expression.",
+      "category": "Aggregate Functions",
+      "tags": ["avg", "average", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT AVG(score) FROM exam_results;",
+        "SELECT AVG(price) FROM products;"
+      ],
+      "mistakes": [
+        "NULL inputs are ignored and do not count in the average's denominator.",
+        "The result's precision and type can depend on the database and input type."
+      ]
+    },
+    {
+      "name": "MIN()",
+      "syntax": "MIN(expression)",
+      "short": "Find the smallest non-NULL value",
+      "description": "MIN() returns the smallest non-NULL value in a set; it can be used with values such as numbers, dates, and text.",
+      "category": "Aggregate Functions",
+      "tags": ["min", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT MIN(price) FROM products;",
+        "SELECT MIN(created_at) FROM orders;"
+      ],
+      "mistakes": [
+        "NULL values are ignored; MIN() returns NULL if there are no non-NULL values.",
+        "For text, the minimum follows the database's collation and comparison rules."
+      ]
+    },
+    {
+      "name": "MAX()",
+      "syntax": "MAX(expression)",
+      "short": "Find the largest non-NULL value",
+      "description": "MAX() returns the largest non-NULL value in a set; it can be used with values such as numbers, dates, and text.",
+      "category": "Aggregate Functions",
+      "tags": ["max", "aggregate"],
+      "section": "core",
+      "docsUrl": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "examples": [
+        "SELECT MAX(price) FROM products;",
+        "SELECT MAX(created_at) FROM orders;"
+      ],
+      "mistakes": [
+        "NULL values are ignored; MAX() returns NULL if there are no non-NULL values.",
+        "For text, the maximum follows the database's collation and comparison rules."
+      ]
     }
   ]
 }
