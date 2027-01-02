@@ -1,0 +1,15 @@
+export default {
+  'settings.languageHint': 'Choose the interface language. Dates and times follow the selected language and region.',
+  'settings.backupReminders': 'Show occasional backup reminders',
+  'backup.reminder.never': 'You have not exported a backup yet. Everything is stored only in this browser.',
+  'backup.reminder.old': 'Your last backup is more than 30 days old. Everything is stored only in this browser.',
+  'backup.reminder.export': 'Export now',
+  'backup.reminder.later': 'Remind me later',
+  'backup.reminder.off': 'Don’t remind me again',
+  'storage.persistent': 'Persistent storage',
+  'storage.persistent.yes': 'Granted: the browser is less likely to remove this data automatically.',
+  'storage.persistent.no': 'Not granted: the browser may remove data when disk space is low. A backup is the only real protection.',
+  'storage.persistent.unsupported': 'Not supported by this browser.',
+  'storage.lastBackup': 'Last full backup',
+  'storage.never': 'never',
+} as Record<string, string>
