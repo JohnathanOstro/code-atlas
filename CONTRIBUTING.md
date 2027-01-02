@@ -81,6 +81,10 @@ When adding a new premade pack, follow these steps:
 4. **Test the pack in the application**
    - Verify that the pack appears in the Cheat Sheets section.
    - Check that its entries, categories, search, and documentation links work correctly.
+  
+5. **Update the pack version**
+   - Whenever you modify the contents of an existing premade pack, increment its `version` field in the JSON file.
+   - The application uses this version to determine whether a stored pack in IndexedDB needs to be updated. Without a version increment, existing users may continue seeing outdated pack data.
 
 **Important:** Adding a JSON file to `src/content/packs/` alone is not sufficient. The pack must also be imported and registered in `PREMADE_PACKS` in order to appear in the application.
 

@@ -192,12 +192,16 @@ nothing is loaded from external font services.
 
 > The translations for the newer languages were prepared with AI assistance and have not yet been reviewed by native speakers. Corrections are very welcome as pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Cheat sheet packs
+## Cheat Sheet Packs
 
-| Tab | Packs |
-| --- | --- |
-| **PL** (programming languages) | Python, Pillow, pytest · C · C++ · C# Language, .NET Base Class Library |
-| **CLI Tools** | Git · .NET CLI · Docker · pip · uv |
+Code Atlas provides built-in cheat sheets that help developers quickly find useful programming references and keep commonly used information organized in one place.
+
+- **Programming Languages:** Python, C/C++, C#, Bash and more.
+- **Development Tools:** Git, Docker, Linux and more.
+
+Each pack provides quick references for common syntax, commands, functions and workflows, with examples and documentation links.
+
+Packs are stored as JSON files and can be selected per project. See [`src/content/packs/`](src/content/packs) for the available packs and [`CONTRIBUTING.md`](CONTRIBUTING.md) for instructions on adding new ones.
 
 The C pack covers `stdio.h`, `stdlib.h`, `string.h`, `stdbool.h`, `stdint.h`, `stddef.h`, `time.h`, `math.h`, `ctype.h`, `assert.h` and `errno.h`, plus GCC and Clang commands. The C++ pack covers the common standard library headers (`iostream`, `string`, `vector`, `array`, `map`, `unordered_map`, `set`, `algorithm`, `filesystem`, `fstream`, `sstream`, `memory`, `thread`, `mutex`, `chrono`) and `g++` / `clang++` with `-I` and `-l`. Packs are plain JSON in [`src/content/packs/`](src/content/packs), validated against [`schemas/cheatsheet-pack.schema.json`](schemas/cheatsheet-pack.schema.json). Existing projects keep their current pack selection; add the new packs in Project Settings.
 

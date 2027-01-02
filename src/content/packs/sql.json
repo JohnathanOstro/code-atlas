@@ -5,7 +5,7 @@
   "name": "SQL",
   "language": "SQL",
   "layer": "language",
-  "version": 1,
+  "version": 2,
   "description": "Core SQL syntax, queries, data manipulation, and database operations.",
   "entries": [
     {
