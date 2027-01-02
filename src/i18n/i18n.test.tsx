@@ -27,6 +27,7 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
   fr: ['app.name', 'common.description', 'common.notes', 'common.type', 'nav.notes', 'search.kind.note', 'cheat.tab.pl', 'cheat.layer.framework', 'settings.motion', 'trash.kind.note', 'notes.edit', 'learning.minutes', 'learning.sessions', 'prerelease.alpha'],
   it: ['app.name', 'nav.dashboard', 'nav.roadmap', 'search.kind.roadmap', 'search.kind.release', 'cheat.tab.pl', 'cheat.layer.framework', 'task.milestone', 'task.release', 'noteType.idea', 'learning.minutes', 'release.title', 'release.checklist', 'prerelease.alpha', 'prerelease.beta', 'prerelease.rc'],
   es: ['app.name', 'priority.normal', 'cheat.tab.pl', 'cheat.layer.framework', 'icon.color', 'noteType.idea', 'learning.minutes', 'prerelease.beta'],
+  ru: ['app.name']
 }
 
 describe('locale registry', () => {
