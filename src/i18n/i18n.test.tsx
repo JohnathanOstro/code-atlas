@@ -31,7 +31,7 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
 
 describe('locale registry', () => {
   it('lists the eight supported locales with standard identifiers and directions', () => {
-    expect(LOCALES.map((l) => l.id)).toEqual(['he', 'ar', 'en-US', 'en-GB', 'de', 'fr', 'it', 'es'])
+    expect(LOCALES.map((l) => l.id)).toEqual(['he', 'ar', 'en-US', 'en-GB', 'de', 'fr', 'it', 'es', 'ru'])
     for (const l of LOCALES) {
       expect(l.language).toMatch(/^[a-z]{2}$/) // ISO 639-1
       if (l.region) expect(l.region).toMatch(/^[A-Z]{2}$/) // ISO 3166-1 alpha-2
@@ -146,7 +146,7 @@ describe('language selector', () => {
     expect(button).toHaveAttribute('aria-expanded', 'true')
     const menu = screen.getByRole('menu', { name: 'Language' })
     const items = within(menu).getAllByRole('menuitemradio')
-    expect(items.map((i) => i.textContent)).toEqual(['עברית', 'العربية', 'English (US)', 'English (UK)', 'Deutsch', 'Français', 'Italiano', 'Español'])
+    expect(items.map((i) => i.textContent)).toEqual(['עברית', 'العربية', 'English (US)', 'English (UK)', 'Deutsch', 'Français', 'Italiano', 'Español', 'Русский'])
     expect(items.filter((i) => i.getAttribute('aria-checked') === 'true').map((i) => i.textContent)).toEqual(['English (US)'])
     for (const img of menu.querySelectorAll('img')) {
       expect(img).toHaveAttribute('alt', '')
