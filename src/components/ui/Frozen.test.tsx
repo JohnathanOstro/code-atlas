@@ -28,7 +28,7 @@ describe('"Blocked" is shown as "Frozen"', () => {
   })
 
   it('every locale uses its own word for frozen', () => {
-    const expected: Record<string, string> = { he: 'מוקפאת', ar: 'مجمّدة', de: 'Eingefroren', fr: 'Gelée', it: 'Congelata', es: 'Congelada', 'en-US': 'Frozen', 'en-GB': 'Frozen' }
+    const expected: Record<string, string> = { he: 'מוקפאת', ar: 'مجمّدة', de: 'Eingefroren', fr: 'Gelée', it: 'Congelata', es: 'Congelada', 'en-US': 'Frozen', 'en-GB': 'Frozen', ru: 'Заморожена' }
     for (const l of LOCALES) expect(translations[l.id]['task.blocked'], l.id).toBe(expected[l.id])
   })
 

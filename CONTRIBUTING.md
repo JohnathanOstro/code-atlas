@@ -25,17 +25,29 @@ When changing existing behavior or introducing new features, keep the documentat
 
 ## Before you open a pull request
 
-Run everything that CI runs:
+Run the project's checks:
 
 ```bash
 npm run lint
 npm run typecheck
 npm test
 npm run build
-npm run test:e2e        # needs the browsers once: npm run test:e2e:install
+npm run test:e2e        # requires browser installation
 ```
 
-You can run a single browser with `npm run test:e2e -- --project=firefox`. The smoke tests always use an empty browser profile and ignore any local demo data.
+Install the Playwright browsers once with:
+
+```bash
+npm run test:e2e:install
+```
+
+You can run a single browser with:
+
+```bash
+npm run test:e2e -- --project=firefox
+```
+
+The smoke tests always use an empty browser profile and ignore any local demo data.
 
 Keep changes focused: one idea per commit and per pull request, with a clear message that says what changed and why.
 
@@ -47,16 +59,35 @@ Keep changes focused: one idea per commit and per pull request, with a clear mes
 - **Change data through `src/db/`.** Services there enforce task rules, write activity events and keep imports atomic. UI code should not write to Dexie tables directly for those entities.
 - **Imports must be atomic.** Validate first, preview, snapshot before Replace, and leave existing data unchanged on failure.
 - **Never execute cheat sheet commands.** They are displayed and copied only.
-- **Localization.** Every user-facing string goes through i18next. Add each key to `src/i18n/en/` and to every other locale folder (`he`, `ar`, `de`, `fr`, `it`, `es`); tests check that all locales have the same keys and placeholders. English (UK) only overrides spelling in `src/i18n/en-GB/`. Avoid sentences that depend on plural forms; prefer the "Label: {{count}}" form. Use logical CSS properties (`ms-*`, `pe-*`, `border-s`, …) so RTL works, and keep code, commands, URLs, IDs and JSON left-to-right.
+- **Localization.** Every user-facing string goes through i18next. Add each key to `src/i18n/en/` and every supported locale folder (`he`, `ar`, `de`, `fr`, `it`, `es`, `ru`). Tests check that all locales have the same keys and placeholders. English (UK) only overrides spelling in `src/i18n/en-GB/`. Avoid sentences that depend on plural forms; prefer the "Label: {{count}}" form. Use logical CSS properties (`ms-*`, `pe-*`, `border-s`, …) so RTL works, and keep code, commands, URLs, IDs and JSON left-to-right.
 - **Accessibility.** Everything must work with the keyboard, keep a visible focus ring, and never rely on color alone. Flags are decorative only.
 - **Schemas.** After changing a Zod schema in `src/domain/schemas.ts`, run `npm run schemas` and commit the regenerated files in `schemas/`.
 
 ### Adding or improving a language
 
-1. Add one entry to `src/i18n/locales.ts` (identifier, ISO codes, `Intl` tag, direction, native name and flag).
-2. Copy `src/i18n/en/` to `src/i18n/<id>/` and translate every value. Keep every `{{placeholder}}` unchanged and do not leave English text behind (the tests list anything that is still identical to English).
-3. For a right-to-left language, check mixed-direction text (numbers, code, URLs) in the app.
-4. Run `npm test`. Fixes to existing translations are welcome too; please mention if you are a native speaker.
+When adding a new language:
+
+1. **Register the locale**
+   - Add the language identifier to `LocaleId` and register it in `src/i18n/locales.ts`.
+   - Include its language code, `Intl` locale identifier, text direction, first day of the week, weekend days, native name and flag.
+   - Add the language's flag asset and import it where the other flags are registered.
+
+2. **Add translation files**
+   - Create `src/i18n/<id>/` by copying the files from `src/i18n/en/`.
+   - Translate every value in all translation files.
+   - Register the new translation files in `src/i18n/index.ts`.
+   - Keep all translation keys and `{{placeholders}}` identical to English. Do not remove or rename keys.
+
+3. **Review the translations**
+   - Keep product names, brand names, programming terms and other intentionally untranslated strings consistent.
+   - Check for leftover English text. If a string is intentionally identical to English, add its key to the appropriate `SAME_AS_ENGLISH` list in the i18n tests.
+   - For right-to-left languages, check mixed-direction text such as numbers, code, URLs and commands.
+
+4. **Test the language**
+   - Run `npm test` and fix any translation or locale-related failures.
+   - Check the language selector, date picker, navigation and other main UI areas.
+   - Verify text direction, layout, text wrapping and keyboard navigation.
+   - Fixes to existing translations are welcome too; please mention if you are a native speaker.
 
 ### Adding a Cheat Sheet Pack
 
@@ -92,9 +123,27 @@ When adding a new premade pack, follow these steps:
 
 Add focused tests next to the code they cover (`*.test.ts` / `*.test.tsx`). Database tests run against `fake-indexeddb`; see `src/test/helpers.ts`. Browser-level smoke tests live in `e2e/` (Playwright).
 
+For focused unit tests, use:
+
+```bash
+npx vitest run path/to/file.test.ts
+```
+
 ## Personal data
 
 Never commit exported backups, browser data, `.env` files or demo data. The folders and patterns listed in `.gitignore` (`demo-data/`, `.local-seed/`, `backups/`, `exports/`, `*.local.json`) exist for this reason.
+
+## Pull Requests
+
+Before submitting a pull request:
+
+- Make sure the changes are focused and related to the stated purpose.
+- Run the relevant checks and make sure they pass.
+- Provide a clear description of what changed and why.
+- Include screenshots or recordings when they help demonstrate UI changes.
+- Mention any relevant testing performed and any known limitations.
+
+Keep pull requests easy to review. Avoid combining unrelated features, fixes or refactoring into one pull request.
 
 ## Releases
 
