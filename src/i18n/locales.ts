@@ -6,6 +6,7 @@ import deFlag from 'flag-icons/flags/4x3/de.svg'
 import frFlag from 'flag-icons/flags/4x3/fr.svg'
 import itFlag from 'flag-icons/flags/4x3/it.svg'
 import esFlag from 'flag-icons/flags/4x3/es.svg'
+import ruFlag from 'flag-icons/flags/4x3/ru.svg'
 
 /**
  * Central locale registry. To add an interface language: add one entry here and a translation folder in
@@ -14,7 +15,7 @@ import esFlag from 'flag-icons/flags/4x3/es.svg'
  * Identifiers follow ISO 639-1 (language), ISO 3166-1 alpha-2 (region) and BCP 47 (combined).
  * A region is part of the id only where a regional variant is needed (en-US, en-GB).
  */
-export type LocaleId = 'he' | 'ar' | 'en-US' | 'en-GB' | 'de' | 'fr' | 'it' | 'es'
+export type LocaleId = 'he' | 'ar' | 'en-US' | 'en-GB' | 'de' | 'fr' | 'it' | 'es' | 'ru'
 
 export interface LocaleInfo {
   id: LocaleId
@@ -47,6 +48,7 @@ export const LOCALES: LocaleInfo[] = [
   { id: 'fr', language: 'fr', intl: 'fr-FR', dir: 'ltr', firstDay: 1, weekend: [0, 6], name: 'Français', flag: frFlag },
   { id: 'it', language: 'it', intl: 'it-IT', dir: 'ltr', firstDay: 1, weekend: [0, 6], name: 'Italiano', flag: itFlag },
   { id: 'es', language: 'es', intl: 'es-ES', dir: 'ltr', firstDay: 1, weekend: [0, 6], name: 'Español', flag: esFlag },
+  { id: 'ru', language: 'ru', intl: 'ru-RU', dir: 'ltr', firstDay: 1, weekend: [0, 6], name: 'Русский', flag: ruFlag }
 ]
 
 export const DEFAULT_LOCALE: LocaleId = 'en-US'

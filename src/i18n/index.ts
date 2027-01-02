@@ -20,6 +20,7 @@ export const translations: Record<LocaleId, Dict> = {
   fr: merge(import.meta.glob('./fr/*.ts', { eager: true }) as Mods),
   it: merge(import.meta.glob('./it/*.ts', { eager: true }) as Mods),
   es: merge(import.meta.glob('./es/*.ts', { eager: true }) as Mods),
+  ru: merge(import.meta.glob('./ru/*.ts', { eager: true }) as Mods)
 }
 export const he = translations.he
 
