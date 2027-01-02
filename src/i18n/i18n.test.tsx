@@ -165,7 +165,7 @@ describe('language selector', () => {
     await user.keyboard('{ArrowDown}')
     expect(screen.getByRole('menuitemradio', { name: 'English (UK)' })).toHaveFocus()
     await user.keyboard('{End}')
-    expect(screen.getByRole('menuitemradio', { name: 'Español' })).toHaveFocus()
+    expect(screen.getByRole('menuitemradio', { name: 'Русский' })).toHaveFocus()
     await user.keyboard('{Home}')
     expect(screen.getByRole('menuitemradio', { name: 'עברית' })).toHaveFocus()
     await user.keyboard('{Escape}')
